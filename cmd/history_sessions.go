@@ -40,7 +40,7 @@ func showHistorySessions(cmd *cobra.Command, store *app.FileHistoryStore, limit 
 		}{sessions, len(sessions), limit})
 	}
 	if len(sessions) == 0 {
-		_, err = fmt.Fprintln(cmd.OutOrStdout(), "No chat sessions found.")
+		_, err := fmt.Fprintln(cmd.OutOrStdout(), "No chat sessions found.")
 		return err
 	}
 	w := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 0, 2, ' ', 0)

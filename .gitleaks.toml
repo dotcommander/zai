@@ -1,0 +1,33 @@
+[extend]
+useDefault = true
+
+# The upstream Z.AI snapshot repeats the same curl examples in its full bundle.
+[[rules]]
+id = "curl-auth-header"
+
+[[rules.allowlists]]
+description = "Literal API key placeholders in archived curl examples"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^(YOUR_API_KEY|your-api-key)$''']
+paths = [
+    '''^docs/reference/z-ai/llms-full\.md$''',
+    '''^docs/reference/z-ai/pages/api-reference/introduction\.md$''',
+    '''^docs/reference/z-ai/pages/guides/capabilities/(cache|mcp-call|streaming|thinking)\.md$''',
+    '''^docs/reference/z-ai/pages/guides/develop/http/introduction\.md$''',
+    '''^docs/reference/z-ai/pages/guides/llm/glm-5\.[23]\.md$''',
+    '''^docs/reference/z-ai/pages/guides/overview/quick-start\.md$''',
+]
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Literal sample key in the archived Python SDK introduction"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^abc123\.def456$''']
+paths = [
+    '''^docs/reference/z-ai/llms-full\.md$''',
+    '''^docs/reference/z-ai/pages/guides/develop/python/introduction\.md$''',
+]
