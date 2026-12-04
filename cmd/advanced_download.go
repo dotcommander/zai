@@ -30,30 +30,25 @@ func advancedDownloadTarget(cmd *cobra.Command) string {
 	return target
 }
 
-func validateAdvancedDownload(cmd *cobra.Command, operation string, wait, events bool) error {
+func advancedDownloadLimit(cmd *cobra.Command, operation string, wait, events bool) (int64, error) {
 	if advancedDownloadTarget(cmd) == "" {
-		return nil
+		return 0, nil
 	}
 	switch operation {
 	case "images", "image_async", "videos", "task_get", "agent_run", "agent_result", "agent_conversation":
 	default:
-		return fmt.Errorf("artifact download is unavailable for %s", operation)
+		return 0, fmt.Errorf("artifact download is unavailable for %s", operation)
 	}
 	if events {
-		return fmt.Errorf("artifact download requires a completed JSON result; omit --events")
+		return 0, fmt.Errorf("artifact download requires a completed JSON result; omit --events")
 	}
 	if (operation == "videos" || operation == "image_async" || operation == "agent_run") && !wait {
-		return fmt.Errorf("artifact download of a submitted task requires --wait and --wait-timeout")
+		return 0, fmt.Errorf("artifact download of a submitted task requires --wait and --wait-timeout")
 	}
-	limit, _ := cmd.Flags().GetInt64("max-download-bytes")
-	if limit <= 0 {
-		return fmt.Errorf("--max-download-bytes must be positive")
-	}
-	return nil
+	return mediaDownloadLimit(cmd)
 }
 
-func downloadAdvancedResult(ctx context.Context, cmd *cobra.Command, client advancedAPI, result json.RawMessage) error {
-	target := advancedDownloadTarget(cmd)
+func downloadAdvancedResult(ctx context.Context, target string, limit int64, client advancedAPI, result json.RawMessage) error {
 	if target == "" {
 		return nil
 	}
@@ -65,7 +60,6 @@ func downloadAdvancedResult(ctx context.Context, cmd *cobra.Command, client adva
 	if artifact == "" {
 		return fmt.Errorf("completed response has no HTTP(S) artifact URL")
 	}
-	limit, _ := cmd.Flags().GetInt64("max-download-bytes")
 	var httpClient app.HTTPDoer
 	if transport, ok := client.(interface{ HTTPClient() app.HTTPDoer }); ok {
 		httpClient = transport.HTTPClient()

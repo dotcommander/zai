@@ -6,11 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"math/rand/v2"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -41,8 +40,9 @@ var (
 	audioVideo      string // YouTube video URL to transcribe
 	audioPreprocess bool   // Auto-convert to optimal format (16kHz mono WAV)
 	// Cache options
-	audioResume     bool // Resume from previous partial transcription
-	audioClearCache bool // Clear cached transcription and start fresh
+	audioResume         bool // Resume from previous partial transcription
+	audioClearCache     bool // Clear cached transcription and start fresh
+	audioRetryUncertain bool // Explicitly resubmit chunks with an unknown outcome
 )
 
 var audioCmd = &cobra.Command{
@@ -61,8 +61,7 @@ Examples:
   cat audio.wav | zai audio  # From stdin
 
 Supported formats: .wav, .mp3, .mp4, .m4a, .flac, .aac, .ogg
-Streaming maximum file size: 25 MiB (larger nonstreaming files are chunked)
-Maximum duration: 30 seconds per chunk`,
+Streaming limits: 25 MiB and 30 seconds. Longer or larger recordings are split for nonstreaming transcription.`,
 	Args: cobra.NoArgs,
 	RunE: runAudioTranscription,
 }
@@ -84,6 +83,7 @@ func registerAudioCmd() {
 	audioCmd.Flags().BoolVar(&audioPreprocess, "preprocess", true, "Auto-convert audio to optimal format (16kHz mono WAV)")
 	// Cache flags
 	audioCmd.Flags().BoolVar(&audioResume, "resume", false, "Resume from previous partial transcription")
+	audioCmd.Flags().BoolVar(&audioRetryUncertain, "retry-uncertain", false, "With --resume, resubmit chunks whose previous outcome is unknown")
 	audioCmd.Flags().BoolVar(&audioClearCache, "clear-cache", false, "Clear cached transcription and start fresh")
 }
 
@@ -118,7 +118,17 @@ func checkFFmpeg() error {
 	return nil
 }
 
+func validateAudioResumeOptions() error {
+	if audioRetryUncertain && (!audioResume || audioClearCache) {
+		return errors.New("--retry-uncertain requires --resume and cannot be combined with --clear-cache")
+	}
+	return nil
+}
+
 func runAudioTranscription(cmd *cobra.Command, args []string) error { //nolint:gocognit,gocyclo // TODO: decompose into smaller functions
+	if err := validateAudioResumeOptions(); err != nil {
+		return err
+	}
 	if audioStream && audioJSON {
 		return errors.New("--stream and --json cannot be combined")
 	}
@@ -140,12 +150,6 @@ func runAudioTranscription(cmd *cobra.Command, args []string) error { //nolint:g
 		tempMgr.Add(audioPath)
 	}
 
-	// Validate file exists and get original source path
-	originalSource, err := validateAndGetAudioPath(audioPath)
-	if err != nil {
-		return err
-	}
-
 	if audioStream && shouldChunkFile(audioPath) {
 		return errors.New("streaming audio exceeds 25 MiB; rerun without --stream for chunk processing")
 	}
@@ -156,12 +160,15 @@ func runAudioTranscription(cmd *cobra.Command, args []string) error { //nolint:g
 		return err
 	}
 
-	// Handle large files by chunking
-	if shouldChunkFile(audioPath) {
+	needsChunks, err := preparedAudioNeedsChunks(ctx, audioPath)
+	if err != nil {
+		return err
+	}
+	if needsChunks {
 		if audioStream {
-			return errors.New("streaming audio exceeds 25 MiB; rerun without --stream for chunk processing")
+			return errors.New("streaming audio exceeds 25 MiB or 30 seconds; rerun without --stream for chunk processing")
 		}
-		return handleLargeAudioFile(ctx, audioPath, originalSource, tempMgr)
+		return handleLargeAudioFile(ctx, audioPath, tempMgr)
 	}
 
 	// Perform regular transcription for normal-sized files
@@ -202,17 +209,6 @@ func determineAudioSource(ctx context.Context) (audioSource, error) {
 	}
 }
 
-// validateAndGetAudioPath validates the audio file exists and returns the original source path.
-func validateAndGetAudioPath(audioPath string) (string, error) {
-	// Validate file exists
-	if _, err := os.Stat(audioPath); err != nil {
-		return "", fmt.Errorf("failed to access audio file %s: %w", audioPath, err)
-	}
-
-	// Save original source path for cache key (before preprocessing)
-	return audioPath, nil
-}
-
 // preprocessAudioIfNeeded preprocesses audio if needed and returns the final audio path.
 func preprocessAudioIfNeeded(ctx context.Context, audioPath string, tempMgr *TempFileManager) (string, error) {
 	// Check ffmpeg before any processing that requires it
@@ -244,34 +240,29 @@ func shouldChunkFile(audioPath string) bool {
 	if err != nil {
 		return false
 	}
-	const maxFileSize = 25 * 1024 * 1024
-	return info.Size() > maxFileSize
+	return info.Size() > AudioFileSize
 }
 
 // handleLargeAudioFile handles large audio files by chunking them.
-func handleLargeAudioFile(ctx context.Context, audioPath, originalSource string, tempMgr *TempFileManager) error {
+func handleLargeAudioFile(ctx context.Context, audioPath string, tempMgr *TempFileManager) error {
 	// Check ffmpeg for splitting (required even if preprocessing was skipped)
 	if err := checkFFmpeg(); err != nil {
 		return err
 	}
 
-	// Try to chunk the file
-	info, err := os.Stat(audioPath)
-	if err != nil {
-		return fmt.Errorf("failed to access audio file: %w", err)
-	}
-	fmt.Fprintf(os.Stderr, "File too large (%d MB), splitting into chunks...\n", info.Size()/1024/1024)
-	chunks, err := splitAudio(ctx, audioPath, 25) // 25-second chunks (API limit 30s)
+	fmt.Fprintln(os.Stderr, "Splitting audio into 25-second chunks...")
+	chunks, err := splitValidatedAudio(ctx, audioPath, 25)
 	if err != nil {
 		return fmt.Errorf("failed to chunk audio: %w", err)
 	}
 	tempMgr.AddAll(chunks)
+	tempMgr.Add(filepath.Dir(chunks[0]))
 
 	// Create client once for all chunk processing
 	client := newClientWithoutHistory()
 
 	// Transcribe each chunk and combine
-	return transcribeChunks(ctx, client, chunks, originalSource)
+	return transcribeChunks(ctx, client, chunks)
 }
 
 // performRegularTranscription performs transcription for normal-sized audio files.
@@ -365,157 +356,165 @@ func saveAudioToHistory(resp *app.TranscriptionResponse) {
 
 // chunkResult holds the result of transcribing a single chunk.
 type chunkResult struct {
-	index int
-	text  string
-	err   error
+	index     int
+	text      string
+	err       error
+	uncertain bool
 }
 
-// transcribeChunks transcribes multiple audio chunks with caching, resume, and parallel processing.
-func transcribeChunks(ctx context.Context, client *app.Client, chunks []string, cacheSourcePath string) error { //nolint:gocognit,gocyclo,revive // TODO: decompose into smaller functions
-	// Get cache path using original source file for consistent cache keys
-	cachePath, err := getCachePath(cacheSourcePath)
+// transcribeChunks owns its checkpoint until every worker has stopped and every
+// successful response has been saved, including responses arriving after failure.
+func transcribeChunks(ctx context.Context, client *app.Client, chunks []string) error {
+	opts := buildTranscriptionOptions()
+	opts.Stream = false
+	cachePath, err := audioCheckpointPath(chunks, opts, audioPreprocess, audioVAD, client.AudioEndpoint())
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Warning: Could not determine cache path: %v\n", err)
+		return fmt.Errorf("prepare audio checkpoint: %w", err)
+	}
+	lock, err := lockAudioCheckpoint(cachePath)
+	if err != nil {
+		return err
+	}
+	defer closeFile(lock)
+	cache, err := prepareAudioCheckpoint(cachePath, audioResume, audioClearCache, audioRetryUncertain)
+	if err != nil {
+		return err
 	}
 
-	var cache *AudioCache
-	if cachePath != "" && !audioClearCache {
-		cache, err = loadCache(cachePath)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Warning: Could not load cache: %v\n", err)
-			cache = &AudioCache{Chunks: make(map[int]string)}
-		}
-	} else {
-		cache = &AudioCache{Chunks: make(map[int]string)}
-	}
-
-	// Clear cache if requested
-	if audioClearCache && cachePath != "" {
-		if err := clearAudioCache(cachePath); err != nil {
-			fmt.Fprintf(os.Stderr, "Warning: Could not clear cache: %v\n", err)
-		}
-		fmt.Fprintf(os.Stderr, "Cache cleared.\n")
-		cache = &AudioCache{Chunks: make(map[int]string)}
-	}
-
-	// Find chunks that need transcription (resume support)
 	pending := []int{}
 	for i := range chunks {
 		if _, ok := cache.Chunks[i]; !ok {
 			pending = append(pending, i)
 		}
 	}
-
-	allDone := len(pending) == 0
-	if allDone {
+	if len(pending) == 0 {
 		fmt.Fprintf(os.Stderr, "All %d chunks already transcribed (from cache)\n", len(chunks))
 	} else {
 		fmt.Fprintf(os.Stderr, "Processing %d chunks in parallel...\n", len(pending))
 	}
 
-	// Process pending chunks in parallel
-	if !allDone { //nolint:nestif // TODO: reduce nesting
-		results := transcribeParallel(ctx, client, chunks, pending)
-		for res := range results {
-			if res.err != nil {
-				return fmt.Errorf("chunk %d failed: %w", res.index+1, res.err)
-			}
-			cache.Chunks[res.index] = res.text
-			if cachePath != "" {
-				if err := appendAudioChunk(cachePath, res.index, res.text); err != nil {
-					fmt.Fprintf(os.Stderr, "Warning: Could not save cache: %v\n", err)
+	previousUncertain := maps.Clone(cache.Uncertain)
+	var checkpointMu sync.Mutex
+	before := func(index int) error {
+		checkpointMu.Lock()
+		defer checkpointMu.Unlock()
+		if err := appendAudioRecord(cachePath, audioChunkRecord{Index: index, Pending: true}); err != nil {
+			return fmt.Errorf("record chunk submission: %w", err)
+		}
+		cache.Uncertain[index] = true
+		return nil
+	}
+	var firstErr error
+	for res := range transcribeParallelWithOptions(ctx, client, chunks, pending, opts, before) {
+		if res.err != nil {
+			checkpointMu.Lock()
+			if !res.uncertain && !previousUncertain[res.index] {
+				delete(cache.Uncertain, res.index)
+				if err := appendAudioRecord(cachePath, audioChunkRecord{Index: res.index, Rejected: true}); err != nil {
+					firstErr = errors.Join(firstErr, fmt.Errorf("save rejected chunk %d: %w", res.index+1, err))
 				}
 			}
+			checkpointMu.Unlock()
+			if firstErr == nil {
+				firstErr = fmt.Errorf("chunk %d failed: %w", res.index+1, res.err)
+			}
+			continue
+		}
+		checkpointMu.Lock()
+		cache.Chunks[res.index] = res.text
+		delete(cache.Uncertain, res.index)
+		err := appendAudioChunk(cachePath, res.index, res.text)
+		checkpointMu.Unlock()
+		if err != nil && firstErr == nil {
+			firstErr = fmt.Errorf("save chunk %d checkpoint: %w", res.index+1, err)
 		}
 	}
-
-	if cachePath != "" && !allDone {
+	if len(pending) > 0 {
 		if err := compactAudioCache(cachePath, cache); err != nil {
-			fmt.Fprintf(os.Stderr, "Warning: Could not compact cache: %v\n", err)
+			firstErr = errors.Join(firstErr, fmt.Errorf("save audio checkpoint: %w", err))
 		}
 	}
+	if firstErr != nil {
+		return firstErr
+	}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 
-	// Assemble final text in order
 	var fullText strings.Builder
 	for i := range chunks {
-		if text, ok := cache.Chunks[i]; ok {
-			if fullText.Len() != 0 {
-				fullText.WriteByte('\n')
-			}
-			fullText.WriteString(text)
+		text, ok := cache.Chunks[i]
+		if !ok {
+			return fmt.Errorf("chunk %d has no completed transcription", i+1)
 		}
+		if i != 0 {
+			fullText.WriteByte('\n')
+		}
+		fullText.WriteString(text)
 	}
-
-	// Output results
 	if audioJSON {
-		output := map[string]interface{}{
-			"model": audioModel,
-			"text":  fullText.String(),
+		data, err := json.MarshalIndent(map[string]string{"model": opts.Model, "text": fullText.String()}, "", "  ")
+		if err != nil {
+			return err
 		}
-		data, _ := json.MarshalIndent(output, "", "  ")
 		fmt.Println(string(data))
 	} else {
 		fmt.Println(fullText.String())
 	}
-
 	return nil
 }
 
-// transcribeParallel processes chunks concurrently using a worker pool.
-// Client is shared across workers for connection pooling.
-func transcribeParallel(ctx context.Context, client *app.Client, chunks []string, pendingIndices []int) <-chan chunkResult { //nolint:gocognit,revive // TODO: decompose into smaller functions
-	numWorkers := 5
+// Each chunk is submitted once. Any response error may follow an accepted request,
+// so the worker reports the ambiguity and stops dispatching further work.
+func transcribeParallelWithOptions(ctx context.Context, client app.AudioClient, chunks []string, pendingIndices []int, opts app.TranscriptionOptions, before func(int) error) <-chan chunkResult {
+	workerCtx, cancel := context.WithCancel(ctx)
 	results := make(chan chunkResult, len(pendingIndices))
-	jobs := make(chan int, len(pendingIndices))
-
+	jobs := make(chan int)
 	var wg sync.WaitGroup
-	for range numWorkers {
+	for range 5 {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			opts := buildTranscriptionOptions()
-			opts.Stream = false
-
 			for idx := range jobs {
-				var resp *app.TranscriptionResponse
-				var err error
-
-				// Retry with exponential backoff + jitter (matches Chat pattern)
-				for attempt := 1; attempt <= 3; attempt++ {
-					resp, err = client.TranscribeAudio(ctx, chunks[idx], opts)
-					if err == nil {
-						break
-					}
-					if attempt < 3 {
-						// Exponential backoff: 1s, 2s, 4s
-						backoff := time.Second * time.Duration(1<<uint(attempt-1)) //nolint:gosec // G115: attempt count is small, overflow impossible
-						// Add jitter ±12.5%
-						jitter := time.Duration(float64(backoff) * 0.125 * (2*rand.Float64() - 1)) //nolint:gosec // G404: jitter doesn't need crypto-grade randomness
-						time.Sleep(backoff + jitter)
+				if workerCtx.Err() != nil {
+					return
+				}
+				if before != nil {
+					if err := before(idx); err != nil {
+						results <- chunkResult{index: idx, err: err}
+						cancel()
+						return
 					}
 				}
-
+				resp, err := client.TranscribeAudio(ctx, chunks[idx], opts)
 				if err != nil {
-					results <- chunkResult{index: idx, err: err}
-				} else {
-					results <- chunkResult{index: idx, text: resp.Text}
+					uncertain := audioSubmissionUncertain(err)
+					if uncertain {
+						err = fmt.Errorf("submission outcome may be unknown; no automatic retry: %w", err)
+					}
+					results <- chunkResult{index: idx, err: err, uncertain: uncertain}
+					cancel()
+					return
 				}
+				results <- chunkResult{index: idx, text: resp.Text}
 			}
 		}()
 	}
-
 	go func() {
+		defer close(jobs)
 		for _, idx := range pendingIndices {
-			jobs <- idx
+			select {
+			case jobs <- idx:
+			case <-workerCtx.Done():
+				return
+			}
 		}
-		close(jobs)
 	}()
-
 	go func() {
 		wg.Wait()
+		cancel()
 		close(results)
 	}()
-
 	return results
 }
 
@@ -561,46 +560,6 @@ func preprocessAudio(ctx context.Context, inputPath string, applyVAD bool) (stri
 	return outputPath, nil
 }
 
-// splitAudio splits an audio file into chunks using ffmpeg.
-func splitAudio(ctx context.Context, inputPath string, chunkDuration int) ([]string, error) {
-	// Sanitize input path to prevent command injection
-	sanitizedPath, err := sanitizePath(inputPath)
-	if err != nil {
-		return nil, fmt.Errorf("input path validation failed: %w", err)
-	}
-
-	tempDir := os.TempDir()
-	chunkPattern := filepath.Join(tempDir, fmt.Sprintf("zai-chunk-%d-%%03d.wav", os.Getpid()))
-
-	args := []string{
-		"-hide_banner",
-		"-loglevel", "error",
-		"-i", sanitizedPath,
-		"-f", "segment",
-		"-segment_time", strconv.Itoa(chunkDuration),
-		"-c", "copy",
-		chunkPattern,
-	}
-
-	cmd := exec.CommandContext(ctx, "ffmpeg", args...) //nolint:gosec // G204: ffmpeg binary is hardcoded, args are controlled
-	if runErr := cmd.Run(); runErr != nil {
-		return nil, fmt.Errorf("failed to split audio: %w", runErr)
-	}
-
-	// Find generated chunks
-	basePattern := strings.Replace(chunkPattern, "%03d", "*", 1)
-	chunks, err := filepath.Glob(basePattern)
-	if err != nil {
-		return nil, fmt.Errorf("failed to find chunks: %w", err)
-	}
-
-	if len(chunks) == 0 {
-		return nil, errors.New("no chunks generated")
-	}
-
-	return chunks, nil
-}
-
 // downloadYouTubeAudio downloads audio from a YouTube video using yt-dlp.
 func downloadYouTubeAudio(ctx context.Context, url string) (string, error) {
 	// Check if yt-dlp is available
@@ -639,7 +598,7 @@ func downloadYouTubeAudio(ctx context.Context, url string) (string, error) {
 
 // createTempAudioFile reads stdin and writes to a temp file.
 func createTempAudioFile() (string, func(), error) {
-	limitedReader := io.LimitReader(os.Stdin, AudioFileSize)
+	limitedReader := io.LimitReader(os.Stdin, AudioFileSize+1)
 	data, err := io.ReadAll(limitedReader)
 	if err != nil {
 		return "", nil, fmt.Errorf("failed to read stdin: %w", err)
@@ -647,7 +606,7 @@ func createTempAudioFile() (string, func(), error) {
 	if len(data) == 0 {
 		return "", nil, errors.New("no audio data in stdin")
 	}
-	if len(data) == AudioFileSize {
+	if len(data) > AudioFileSize {
 		return "", nil, fmt.Errorf("audio data exceeds maximum size of %d bytes", AudioFileSize)
 	}
 

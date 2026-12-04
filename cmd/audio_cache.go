@@ -2,8 +2,6 @@ package cmd
 
 import (
 	"bufio"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -14,44 +12,18 @@ import (
 
 // AudioCache stores partial transcription results for resume support.
 type AudioCache struct {
-	Chunks map[int]string `json:"chunks"`
+	Chunks    map[int]string `json:"chunks"`
+	Uncertain map[int]bool   `json:"uncertain,omitempty"`
 }
 
 type audioChunkRecord struct {
-	Index int    `json:"index"`
-	Text  string `json:"text"`
+	Index    int    `json:"index"`
+	Text     string `json:"text"`
+	Pending  bool   `json:"pending,omitempty"`
+	Rejected bool   `json:"rejected,omitempty"`
 }
 
 const maxAudioJournalRecord = 10 * 1024 * 1024
-
-// The cache identity remains the first eight bytes of the source SHA-256.
-func getCachePath(sourcePath string) (string, error) {
-	file, err := os.Open(sourcePath)
-	if err != nil {
-		return "", err
-	}
-	defer closeFile(file)
-	info, err := file.Stat()
-	if err != nil {
-		return "", err
-	}
-	if info.Size() > MaxFileSize {
-		return "", fmt.Errorf("audio cache file exceeds maximum size of %d bytes", MaxFileSize)
-	}
-	hash := sha256.New()
-	n, err := io.Copy(hash, io.LimitReader(file, MaxFileSize+1))
-	if err != nil {
-		return "", err
-	}
-	if n > MaxFileSize {
-		return "", fmt.Errorf("audio cache file exceeds maximum size of %d bytes", MaxFileSize)
-	}
-	cacheDir := filepath.Join(os.Getenv("HOME"), ".cache", "zai", "audio")
-	if err := os.MkdirAll(cacheDir, 0700); err != nil { //nolint:gosec // G703: HOME determines cache location
-		return "", err
-	}
-	return filepath.Join(cacheDir, hex.EncodeToString(hash.Sum(nil)[:8])+".json"), nil
-}
 
 func audioJournalPath(cachePath string) string { return cachePath + ".jsonl" }
 
@@ -96,7 +68,18 @@ func loadCache(cachePath string) (*AudioCache, error) {
 		}
 		var record audioChunkRecord
 		if json.Unmarshal(line, &record) == nil && record.Index >= 0 {
-			cache.Chunks[record.Index] = record.Text
+			if record.Pending {
+				if cache.Uncertain == nil {
+					cache.Uncertain = make(map[int]bool)
+				}
+				cache.Uncertain[record.Index] = true
+				delete(cache.Chunks, record.Index)
+			} else if record.Rejected {
+				delete(cache.Uncertain, record.Index)
+			} else {
+				cache.Chunks[record.Index] = record.Text
+				delete(cache.Uncertain, record.Index)
+			}
 		}
 	}
 }
@@ -123,7 +106,12 @@ func readAudioJournalRecord(reader *bufio.Reader, first []byte) ([]byte, error) 
 }
 
 func appendAudioChunk(cachePath string, index int, value string) error {
-	data, err := json.Marshal(audioChunkRecord{Index: index, Text: value})
+	return appendAudioRecord(cachePath, audioChunkRecord{Index: index, Text: value})
+}
+
+// The caller holds the checkpoint lock for the complete load/write/compact cycle.
+func appendAudioRecord(cachePath string, record audioChunkRecord) error {
+	data, err := json.Marshal(record)
 	if err != nil {
 		return err
 	}

@@ -122,6 +122,17 @@ func (c *Client) operationURL(op Operation, params map[string]string) (string, e
 const maxOperationResponse = 64 << 20
 const maxDiagnostic = 64 << 10
 
+func readProviderResponse(body io.Reader) ([]byte, error) {
+	data, err := io.ReadAll(io.LimitReader(body, maxOperationResponse+1))
+	if err != nil {
+		return nil, err
+	}
+	if len(data) > maxOperationResponse {
+		return nil, errors.New("API response exceeds 64 MiB")
+	}
+	return data, nil
+}
+
 func providerError(resp *http.Response) error {
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxDiagnostic+1))
 	if err != nil {
@@ -246,12 +257,9 @@ func (c *Client) ExecuteOperation(ctx context.Context, input OperationRequest) (
 			if !operationSuccess(op, resp.StatusCode) {
 				return providerError(resp)
 			}
-			data, err := io.ReadAll(io.LimitReader(resp.Body, maxOperationResponse+1))
+			data, err := readProviderResponse(resp.Body)
 			if err != nil {
 				return fmt.Errorf("read %s response: %w", op.Name, err)
-			}
-			if len(data) > maxOperationResponse {
-				return errors.New("API response exceeds 64 MiB")
 			}
 			if !json.Valid(data) {
 				return fmt.Errorf("%s returned invalid JSON", op.Name)

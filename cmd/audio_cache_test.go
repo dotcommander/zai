@@ -1,45 +1,11 @@
 package cmd
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
 )
-
-func TestEfficiencyAudioCacheHashAndLimit(t *testing.T) {
-	// getCachePath uses HOME to choose its directory, so this test cannot run in parallel.
-	home := t.TempDir()
-	t.Setenv("HOME", home)
-	source := filepath.Join(t.TempDir(), "source.wav")
-	content := []byte("audio source content")
-	if err := os.WriteFile(source, content, 0600); err != nil {
-		t.Fatal(err)
-	}
-	path, err := getCachePath(source)
-	if err != nil {
-		t.Fatal(err)
-	}
-	digest := sha256.Sum256(content)
-	want := filepath.Join(home, ".cache", "zai", "audio", hex.EncodeToString(digest[:8])+".json")
-	if path != want {
-		t.Fatalf("cache path = %q, want %q", path, want)
-	}
-	large := filepath.Join(t.TempDir(), "large.wav")
-	file, err := os.Create(large)
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = file.Close() })
-	if err := file.Truncate(MaxFileSize + 1); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := getCachePath(large); err == nil {
-		t.Fatal("oversized source accepted")
-	}
-}
 
 func TestEfficiencyAudioJournalRecoveryAndCompaction(t *testing.T) {
 	t.Parallel()

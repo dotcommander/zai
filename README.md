@@ -130,7 +130,7 @@ zai audio -f lecture.wav --hotwords "k8s,docker"
 
 Supports: .wav, .mp3, .mp4, .m4a, .flac, .aac, .ogg
 
-**Optional dependencies**: `ffmpeg`, `yt-dlp` (for YouTube)
+The audio command uses FFmpeg for preprocessing and splitting, `ffprobe` for duration checks on formats other than PCM WAV, and `yt-dlp` for YouTube.
 
 ### Text to Speech
 
@@ -257,7 +257,7 @@ See [docs/documentation.md](docs/documentation.md) for the full documentation in
 
 ## Requirements
 
-- Go 1.25.4+ (the version declared in `go.mod`)
+- Go 1.26.0+ (the version declared in `go.mod`)
 - Z.AI API key
 
 ## License

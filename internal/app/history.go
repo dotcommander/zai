@@ -40,6 +40,8 @@ type HistoryEntry struct {
 	WebSources []string `json:"web_sources,omitempty"`
 }
 
+const maxHistoryRecordBytes = 1 << 20 // Includes the JSONL newline.
+
 // FileHistoryStore implements HistoryStore with JSONL file storage.
 type FileHistoryStore struct {
 	path string
@@ -85,6 +87,10 @@ func (h *FileHistoryStore) Save(entry HistoryEntry) error {
 		return fmt.Errorf("failed to marshal history entry: %w", err)
 	}
 
+	if len(data)+1 > maxHistoryRecordBytes {
+		return fmt.Errorf("history entry exceeds the %d-byte record limit", maxHistoryRecordBytes)
+	}
+
 	file, err := os.OpenFile(h.path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600)
 	if err != nil {
 		return fmt.Errorf("failed to open history file: %w", err)
@@ -128,7 +134,6 @@ func (h *FileHistoryStore) GetRecent(limit int) ([]HistoryEntry, error) {
 
 // readHistoryEntries bounds each record while allowing later valid records.
 func readHistoryEntries(input io.Reader) ([]HistoryEntry, error) {
-	const maxRecordBytes = 1024 * 1024
 	reader := bufio.NewReaderSize(input, 64*1024)
 	var entries []HistoryEntry
 	var record []byte
@@ -136,7 +141,7 @@ func readHistoryEntries(input io.Reader) ([]HistoryEntry, error) {
 	for {
 		fragment, err := reader.ReadSlice('\n')
 		if !oversized {
-			if len(record)+len(fragment) > maxRecordBytes {
+			if len(record)+len(fragment) > maxHistoryRecordBytes {
 				oversized = true
 				record = nil
 			} else {

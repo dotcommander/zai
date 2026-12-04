@@ -74,13 +74,16 @@ func (c *Client) StreamOperation(ctx context.Context, input OperationRequest, em
 	})
 }
 
+const maxOperationEvent = 8 << 20
+
 func readOperationEvents(ctx context.Context, reader io.Reader, operation string, emit func(Event) error) error {
 	scanner := bufio.NewScanner(reader)
-	scanner.Buffer(make([]byte, 4096), 8<<20)
+	scanner.Buffer(make([]byte, 4096), maxOperationEvent)
 	event := Event{}
 	var data []string
 	hasData := false
 	terminal := false
+	frameBytes := 0
 	dispatch := func() error {
 		if !hasData {
 			event = Event{}
@@ -122,7 +125,12 @@ func readOperationEvents(ctx context.Context, reader io.Reader, operation string
 			if terminal {
 				return nil
 			}
+			frameBytes = 0
 			continue
+		}
+		frameBytes += len(line) + 1
+		if frameBytes > maxOperationEvent {
+			return errors.New("SSE event exceeds 8 MiB")
 		}
 		if strings.HasPrefix(line, ":") {
 			continue

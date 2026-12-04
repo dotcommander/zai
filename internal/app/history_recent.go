@@ -13,7 +13,6 @@ import (
 // size as the forward reader, including its newline when present.
 func readRecentHistoryEntries(file *os.File, limit int) ([]HistoryEntry, error) {
 	const blockSize = 64 * 1024
-	const maxRecordBytes = 1024 * 1024
 	info, err := file.Stat()
 	if err != nil {
 		return nil, err
@@ -43,7 +42,7 @@ func readRecentHistoryEntries(file *os.File, limit int) ([]HistoryEntry, error) 
 			if terminated {
 				recordSize++
 			}
-			if !oversized && recordSize <= maxRecordBytes {
+			if !oversized && recordSize <= maxHistoryRecordBytes {
 				recent = appendRecentHistoryRecord(recent, string(chunk[i+1:end])+string(suffix))
 			}
 			suffix = nil
@@ -63,7 +62,7 @@ func readRecentHistoryEntries(file *os.File, limit int) ([]HistoryEntry, error) 
 			if terminated {
 				recordSize++
 			}
-			if recordSize > maxRecordBytes {
+			if recordSize > maxHistoryRecordBytes {
 				suffix = nil
 				oversized = true
 			} else {

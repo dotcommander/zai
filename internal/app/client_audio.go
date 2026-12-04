@@ -12,6 +12,19 @@ import (
 	"path/filepath"
 )
 
+// AudioRequestError indicates that a transcription failed before HTTP submission.
+type AudioRequestError struct {
+	Err error
+}
+
+func (e *AudioRequestError) Error() string { return e.Err.Error() }
+func (e *AudioRequestError) Unwrap() error { return e.Err }
+
+// AudioEndpoint identifies the provider receiving a transcription.
+func (c *Client) AudioEndpoint() string {
+	return fmt.Sprintf("%s/audio/transcriptions", c.config.BaseURL)
+}
+
 // TranscribeAudio transcribes an audio file using Z.AI's ASR model.
 func (c *Client) TranscribeAudio(ctx context.Context, audioPath string, opts TranscriptionOptions) (*TranscriptionResponse, error) {
 	if opts.Stream {
@@ -19,7 +32,7 @@ func (c *Client) TranscribeAudio(ctx context.Context, audioPath string, opts Tra
 	}
 	req, err := c.audioRequest(ctx, audioPath, opts)
 	if err != nil {
-		return nil, err
+		return nil, &AudioRequestError{Err: err}
 	}
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
@@ -107,8 +120,7 @@ func (c *Client) audioRequest(ctx context.Context, audioPath string, opts Transc
 	}
 
 	// Build request
-	url := fmt.Sprintf("%s/audio/transcriptions", c.config.BaseURL)
-	req, err := http.NewRequestWithContext(ctx, "POST", url, newBody())
+	req, err := http.NewRequestWithContext(ctx, "POST", c.AudioEndpoint(), newBody())
 	if err != nil {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}

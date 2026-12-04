@@ -53,6 +53,9 @@ type StreamReader struct {
 	usage       Usage
 	fullContent strings.Builder
 	done        bool
+	finished    bool
+	err         error
+	event       string
 	model       string
 }
 
@@ -60,6 +63,9 @@ type StreamReader struct {
 // Returns the delta content string and nil on success.
 // Returns "" and io.EOF when the stream is complete.
 func (sr *StreamReader) Next() (string, error) {
+	if sr.err != nil {
+		return "", sr.err
+	}
 	if sr.done {
 		return "", io.EOF
 	}
@@ -68,23 +74,36 @@ func (sr *StreamReader) Next() (string, error) {
 		line := sr.scanner.Text()
 
 		if line == "" {
+			sr.event = ""
 			continue
 		}
 
-		if line == "data: [DONE]" {
+		if strings.HasPrefix(line, "event:") {
+			sr.event = strings.TrimSpace(strings.TrimPrefix(line, "event:"))
+			continue
+		}
+
+		if !strings.HasPrefix(line, "data:") {
+			continue
+		}
+
+		data := strings.TrimPrefix(strings.TrimPrefix(line, "data:"), " ")
+		if data == "[DONE]" && sr.event != "error" {
 			sr.done = true
 			return "", io.EOF
 		}
 
-		if !strings.HasPrefix(line, "data: ") {
-			continue
+		var chunk struct {
+			StreamChunk
+			Error json.RawMessage `json:"error"`
 		}
-
-		data := strings.TrimPrefix(line, "data: ")
-
-		var chunk StreamChunk
 		if err := json.Unmarshal([]byte(data), &chunk); err != nil {
-			continue
+			sr.err = fmt.Errorf("malformed chat stream frame: %w", err)
+			return "", sr.err
+		}
+		if sr.event == "error" || (len(chunk.Error) > 0 && string(chunk.Error) != "null") {
+			sr.err = eventAPIError(Event{Data: data, ID: chunk.ID})
+			return "", sr.err
 		}
 
 		if chunk.Usage != nil {
@@ -95,6 +114,9 @@ func (sr *StreamReader) Next() (string, error) {
 			continue
 		}
 
+		if reason := chunk.Choices[0].FinishReason; reason != nil && *reason != "" {
+			sr.finished = true
+		}
 		content := chunk.Choices[0].Delta.Content
 		if content != "" {
 			sr.fullContent.WriteString(content)
@@ -103,7 +125,12 @@ func (sr *StreamReader) Next() (string, error) {
 	}
 
 	if err := sr.scanner.Err(); err != nil {
-		return "", fmt.Errorf("stream read error: %w", err)
+		sr.err = fmt.Errorf("stream read error: %w", err)
+		return "", sr.err
+	}
+	if !sr.finished {
+		sr.err = io.ErrUnexpectedEOF
+		return "", sr.err
 	}
 
 	sr.done = true
@@ -276,7 +303,7 @@ func (c *Client) doRequest(ctx context.Context, messages []Message, opts ChatOpt
 	if resp.StatusCode != http.StatusOK {
 		return "", Usage{}, providerError(resp)
 	}
-	body, err := io.ReadAll(resp.Body)
+	body, err := readProviderResponse(resp.Body)
 	if err != nil {
 		return "", Usage{}, fmt.Errorf("failed to read response: %w", err)
 	}

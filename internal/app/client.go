@@ -630,7 +630,7 @@ func (c *Client) executeBufferedRequest(ctx context.Context, req *http.Request) 
 	if resp.StatusCode != http.StatusOK {
 		return nil, providerError(resp)
 	}
-	body, err := io.ReadAll(resp.Body)
+	body, err := readProviderResponse(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read response: %w", err)
 	}

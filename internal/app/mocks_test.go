@@ -104,34 +104,6 @@ func (m *MockHistoryStore) Path() string {
 	return args.String(0)
 }
 
-// MockSearchCache is a mock implementation of SearchCache for testing.
-type MockSearchCache struct {
-	mock.Mock
-}
-
-func (m *MockSearchCache) Get(query string, opts SearchOptions) ([]SearchResult, bool) {
-	args := m.Called(query, opts)
-	if args.Get(0) == nil {
-		return nil, args.Bool(1)
-	}
-	return args.Get(0).([]SearchResult), args.Bool(1)
-}
-
-func (m *MockSearchCache) Set(query string, opts SearchOptions, results []SearchResult, ttl int) error {
-	args := m.Called(query, opts, results, ttl)
-	return args.Error(0)
-}
-
-func (m *MockSearchCache) Clear() error {
-	args := m.Called()
-	return args.Error(0)
-}
-
-func (m *MockSearchCache) Cleanup() error {
-	args := m.Called()
-	return args.Error(0)
-}
-
 // Helper function to stringify any value for logging
 func stringify(v any) string {
 	if s, ok := v.(string); ok {

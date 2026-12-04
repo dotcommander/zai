@@ -12,14 +12,6 @@ import (
 	"time"
 )
 
-// SearchCache interface for search caching (ISP compliance).
-type SearchCache interface {
-	Get(query string, opts SearchOptions) ([]SearchResult, bool)
-	Set(query string, opts SearchOptions, results []SearchResult, ttl time.Duration) error
-	Clear() error
-	Cleanup() error // Remove expired entries
-}
-
 // FileSearchCache implements persistent file-based caching.
 type FileSearchCache struct {
 	dir   string

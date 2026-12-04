@@ -76,3 +76,33 @@ func TestEfficiencyHistoryRecentRecordBoundary(t *testing.T) {
 		t.Fatalf("boundary entry not returned: count=%d", len(got))
 	}
 }
+
+func TestHistorySaveRecordBoundary(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "history.jsonl")
+	store := NewFileHistoryStore(path)
+	entry := HistoryEntry{ID: "limit", Response: ""}
+	base, err := json.Marshal(entry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	entry.Prompt = strings.Repeat("x", maxHistoryRecordBytes-len(base)-1)
+	if err := store.Save(entry); err != nil {
+		t.Fatal(err)
+	}
+	tooLarge := entry
+	tooLarge.Prompt += "x"
+	if err := store.Save(tooLarge); err == nil {
+		t.Fatal("accepted a record that history readers skip")
+	}
+	info, err := os.Stat(path)
+	if err != nil || info.Size() != maxHistoryRecordBytes {
+		t.Fatalf("unexpected history size after rejected write: %v, %v", info, err)
+	}
+	for _, limit := range []int{0, 1} {
+		got, err := store.GetRecent(limit)
+		if err != nil || len(got) != 1 || got[0].Prompt != entry.Prompt {
+			t.Fatalf("limit %d: entries=%d, err=%v", limit, len(got), err)
+		}
+	}
+}

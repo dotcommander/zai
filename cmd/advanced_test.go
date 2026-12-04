@@ -210,10 +210,11 @@ func TestAdvancedPositionalRouting(t *testing.T) {
 	cmd := newAdvancedCommand("audio", "audio")
 	cmd.SetContext(context.Background())
 	cmd.SetOut(&bytes.Buffer{})
-	if err := executeAdvanced(cmd, []string{"audio.wav"}, "audio", nil); err != nil {
+	audioPath := writePCMWAVFixture(t, 1)
+	if err := executeAdvanced(cmd, []string{audioPath}, "audio", nil); err != nil {
 		t.Fatal(err)
 	}
-	if fake.req.UploadPath != "audio.wav" || bytes.Contains(fake.req.JSON, []byte(`"prompt"`)) {
+	if fake.req.UploadPath != audioPath || bytes.Contains(fake.req.JSON, []byte(`"prompt"`)) {
 		t.Fatalf("audio path encoded as prompt: %+v", fake.req)
 	}
 }

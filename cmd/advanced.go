@@ -425,16 +425,36 @@ func runAdvanced(cmd *cobra.Command, args []string, operation string, path map[s
 	if wait && events {
 		return fmt.Errorf("--wait and --events cannot be combined")
 	}
+	downloadLimit, err := advancedDownloadLimit(cmd, operation, wait, events)
+	if err != nil {
+		return err
+	}
 	if operation == "audio" {
+		if err := validateAudioResumeOptions(); err != nil {
+			return err
+		}
 		if len(args) > 0 {
 			upload = args[0]
 		}
 		if f := cmd.Flag("file"); f != nil && f.Changed {
 			upload = f.Value.String()
 		}
-	}
-	if err := validateAdvancedDownload(cmd, operation, wait, events); err != nil {
-		return err
+		localJSON := cmd == audioCmd && !events && !cmd.Flags().Changed("request-json") && len(args) == 0
+		if localJSON && (upload == "-" || upload == "") {
+			return runAudioTranscription(cmd, args)
+		}
+		needsChunks, err := advancedAudioNeedsChunks(cmd.Context(), upload, body)
+		if err != nil {
+			return err
+		}
+		if needsChunks {
+			// Plain JSON output can represent the combined transcript. Explicit
+			// API requests and event streams require one provider response.
+			if localJSON {
+				return runAudioTranscription(cmd, args)
+			}
+			return fmt.Errorf("audio exceeds the 25 MiB or 30-second request limit; use zai audio -f FILE for chunked transcription")
+		}
 	}
 	req := app.OperationRequest{Operation: operation, PathParams: path, JSON: body, UploadPath: upload}
 	if language, _ := cmd.Flags().GetString("accept-language"); language != "" {
@@ -465,7 +485,7 @@ func runAdvanced(cmd *cobra.Command, args []string, operation string, path map[s
 	if !json.Valid(result) {
 		return fmt.Errorf("API response is not valid JSON")
 	}
-	if err := downloadAdvancedResult(ctx, cmd, client, result); err != nil {
+	if err := downloadAdvancedResult(ctx, advancedDownloadTarget(cmd), downloadLimit, client, result); err != nil {
 		return err
 	}
 	if wait {

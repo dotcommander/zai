@@ -61,16 +61,16 @@ VAD removes silent segments before sending audio to the API, which reduces both 
 | AAC | `.aac` |
 | Ogg | `.ogg` |
 
-The maximum request file size is 25 MiB. Larger files are automatically split into 25-second chunks and transcribed in parallel without streaming. Local input files are preserved; only generated or downloaded temporary files are removed.
+Each request accepts up to 25 MiB and 30 seconds of audio. The audio command splits recordings that exceed either limit into 25-second chunks and transcribes them in parallel. Local input files are preserved; only generated or downloaded temporary files are removed.
 
-Use `zai audio -f recording.wav --stream` to print transcription text as it arrives. Streaming cannot be combined with `--json` and requires inputs no larger than 25 MiB; rerun without `--stream` to process larger files in parallel chunks.
+Use `zai audio -f recording.wav --stream` to print transcription text as it arrives. Streaming accepts up to 25 MiB and 30 seconds. Omit `--stream` to split a longer recording. Explicit API requests and event streams accept one recording within both limits.
 
 <a name="preprocessing"></a>
 ## Preprocessing
 
 Audio preprocessing is enabled by default. Zai converts files to 16kHz mono WAV, which is the optimal format for the ASR model. This requires [ffmpeg](https://ffmpeg.org/) to be installed.
 
-Disable preprocessing with `--preprocess=false` if your files are already in the correct format.
+Use `--preprocess=false` for files already in the correct format. Zai reads the duration of PCM WAV files directly and uses `ffprobe` (included with FFmpeg) for other formats. Splitting requires `ffmpeg`.
 
 <a name="additional-options"></a>
 ## Additional Options
@@ -87,11 +87,14 @@ zai audio -f speech.mp3 -m glm-asr-2512
 | Flag | Effect |
 |------|--------|
 | `--json` | Output transcription as JSON |
-| `--stream` | Print text deltas as they arrive (up to 25 MiB; incompatible with `--json`) |
+| `--stream` | Print text deltas as they arrive (up to 25 MiB and 30 seconds) |
 | `-l <lang>` | Specify the audio language |
 | `-p <text>` | Provide prior context to improve accuracy |
-| `--resume` | Resume a partial transcription |
+| `--resume` | Reuse completed chunks from the same source, settings, and chunk layout |
+| `--resume --retry-uncertain` | Resubmit chunks whose previous request may already have been accepted. Completed chunks are reused. |
 | `--clear-cache` | Clear cached results and start fresh |
 | `-m <model>` | Override the audio model |
+
+A fresh run transcribes every chunk. Use `--resume` after interruption to reuse matching completed chunks. If the connection failed after submission, the CLI reports the uncertain chunk. Add `--retry-uncertain` only when you accept a possible duplicate charge. Older checkpoints lack request settings, so the first run after upgrading creates a new checkpoint.
 
 For model configuration defaults, see the [configuration documentation](/docs/configuration#api-settings).
