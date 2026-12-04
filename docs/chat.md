@@ -129,28 +129,19 @@ If the path does not resolve to a file, zai falls back to its built-in default p
 <a name="reasoning-mode"></a>
 ## Reasoning Mode
 
-Enable extended reasoning with `--think`. The model takes longer but produces more thorough analysis:
+GLM-5.4 and the GLM-5.3 family always use reasoning. Ordinary requests start with a 32,768-token output budget. Use `--reasoning-effort low|high|max` to control reasoning and `--max-tokens` to bound output. The published GLM-5.4 limit is 128K output tokens. Older models with optional thinking still accept `--think`. [GLM-5.4 guide](https://docs.z.ai/guides/llm/glm-5.4)
 
 ```bash
-zai --think "Prove that the square root of 2 is irrational"
+zai --model glm-5.4 --reasoning-effort low --max-tokens 4096 "Summarize this proposal"
+zai chat --model glm-5.4 --preserve-thinking
 ```
 
-This works in both one-shot and REPL modes:
-
-```bash
-zai chat --think
-```
+Ordinary chat clears earlier reasoning by default. With `--preserve-thinking`, the interactive session keeps the assistant's exact reasoning in memory and sends it back with its answer on subsequent turns. A new session starts fresh. In raw multi-turn JSON requests you supply the previous assistant messages, including their complete `reasoning_content` when requesting preserved thinking.
 
 <a name="coding-api"></a>
 ## Coding API
 
-Use the `-C` (or `--coding`) flag to route requests through the coding-optimized endpoint:
-
-```bash
-zai -C "Write a binary search in Go"
-```
-
-The coding endpoint uses a separate base URL configured as `api.coding_base_url` in your config. For details, see the [configuration documentation](/docs/configuration#api-settings).
+The `-C` or `--coding` flag routes chat to `api.coding_base_url`. For custom applications Z.AI documents Standard API keys. On supported endpoints, new Standard keys use API billing, Personal Plan keys use personal quota, and Team Plan keys follow plan and seat rules. Older Compatible keys retain endpoint-dependent billing. The provider limits Coding Plan use to supported tools. [Key management](https://docs.z.ai/devpack/notice/api-key-management) · [Usage policy](https://docs.z.ai/devpack/usage-policy)
 
 <a name="pipe-detection"></a>
 ## Pipe Detection
@@ -203,12 +194,6 @@ History is stored at `~/.config/zai/history.jsonl`.
 <a name="model-management"></a>
 ## Model Management
 
-List available models from the Z.AI API:
+Run `zai model catalog` to browse documented capabilities and pricing offline. Run `zai model list --json` to compare models returned by your account with local configuration and the documented catalog. A catalog entry alone does not establish access for your key.
 
-```bash
-zai model list
-```
-
-Zai displays each model name and creation date. Add `--json` for machine-readable output.
-
-Each command uses a default model from your configuration, and any command accepts `-m` to override the model for that invocation. For model configuration, see the [configuration documentation](/docs/configuration#api-settings).
+Use `--model` for a one-shot override or `zai chat -m MODEL` for one session. Set `api.model` in your configuration to change the default. [Configuration](configuration.md#api-settings)

@@ -65,7 +65,10 @@ These flags are available on every command:
 |------|-------|-------------|
 | `--file <path>` | `-f` | Include file or URL contents in prompt |
 | `--search` | | Augment prompt with web search results |
-| `--think` | | Enable reasoning mode |
+| `--think` | | Enable optional reasoning |
+| `--reasoning-effort` | | Set reasoning effort (low, high, max) |
+| `--max-tokens` | | Set output token budget |
+| `--preserve-thinking` | | Replay reasoning within a chat session |
 | `--coding` | `-C` | Use coding API endpoint |
 | `--json` | | Output as JSON |
 | `--system <prompt>` | | Custom system prompt (string or file path) |

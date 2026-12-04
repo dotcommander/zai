@@ -104,24 +104,9 @@ func attachAdvanced(cmd *cobra.Command, operation string) {
 		addChatAdvancedFlags(cmd)
 	}
 	run, argsCheck := cmd.RunE, cmd.Args
-	advanced := func(cmd *cobra.Command) bool {
-		events, _ := cmd.Flags().GetBool("events")
-		async, _ := cmd.Flags().GetBool("async")
-		rawJSON := false
-		if flag := cmd.Flag("json"); flag != nil && flag.Changed && flag.Value.String() == "true" {
-			switch operation {
-			case "images", "videos", "search", "reader", "chat":
-				rawJSON = true
-			case "audio":
-				stream, _ := cmd.Flags().GetBool("stream")
-				rawJSON = !stream
-			}
-		}
-		wait, _ := cmd.Flags().GetBool("wait")
-		return cmd.Flags().Changed("request-json") || events || async || rawJSON || wait || cmd.Flags().Changed("tool-stream")
-	}
+
 	cmd.Args = func(cmd *cobra.Command, args []string) error {
-		if advanced(cmd) {
+		if advancedRequested(cmd, operation) {
 			return nil
 		}
 		if argsCheck != nil {
@@ -130,7 +115,7 @@ func attachAdvanced(cmd *cobra.Command, operation string) {
 		return nil
 	}
 	cmd.RunE = func(cmd *cobra.Command, args []string) error {
-		if advanced(cmd) {
+		if advancedRequested(cmd, operation) {
 			async, _ := cmd.Flags().GetBool("async")
 			if async && operation == "images" {
 				return executeAdvanced(cmd, args, "image_async", nil)
@@ -139,6 +124,25 @@ func attachAdvanced(cmd *cobra.Command, operation string) {
 		}
 		return run(cmd, args)
 	}
+}
+
+func advancedRequested(cmd *cobra.Command, operation string) bool {
+	events, _ := cmd.Flags().GetBool("events")
+	async, _ := cmd.Flags().GetBool("async")
+	rawJSON := false
+	if flag := cmd.Flag("json"); flag != nil && flag.Changed && flag.Value.String() == "true" {
+		switch operation {
+		case "chat":
+			rawJSON = cmd.Parent() != nil || cmd.Flags().Changed("accept-language")
+		case "images", "videos", "search", "reader":
+			rawJSON = true
+		case "audio":
+			stream, _ := cmd.Flags().GetBool("stream")
+			rawJSON = !stream
+		}
+	}
+	wait, _ := cmd.Flags().GetBool("wait")
+	return cmd.Flags().Changed("request-json") || events || async || rawJSON || wait || cmd.Flags().Changed("tool-stream")
 }
 
 func readRequestObject(source string, input io.Reader) (map[string]json.RawMessage, error) {
@@ -324,11 +328,26 @@ func applyAdvancedDefaults(cmd *cobra.Command, operation string, body map[string
 		if cmd == visionCmd {
 			key = "api.vision_model"
 		}
-		if key != "" && viper.GetString(key) != "" {
-			body["model"], err = json.Marshal(viper.GetString(key))
+		model := viper.GetString(key)
+		if operation == "chat" && cmd != visionCmd {
+			model = effectiveChatModel("")
+		}
+		if key != "" && model != "" {
+			body["model"], err = json.Marshal(model)
 			if err != nil {
 				return err
 			}
+		}
+	}
+	if operation == "images" || operation == "image_async" {
+		var model string
+		_ = json.Unmarshal(body["model"], &model)
+		if f := cmd.Flag("size"); f != nil && f.Changed {
+			if err := app.ValidateImageSize(model, f.Value.String()); err != nil {
+				return err
+			}
+		} else if source, _ := cmd.Flags().GetString("request-json"); source == "" && model != "" {
+			body["size"], _ = json.Marshal(app.DefaultImageSize(model))
 		}
 	}
 	events, _ := cmd.Flags().GetBool("events")
@@ -363,7 +382,7 @@ func advancedMappings(operation string) map[string]string {
 	case "videos":
 		add("quality", "quality", "size", "size", "fps", "fps", "duration", "duration", "with-audio", "with_audio", "file", "image_url")
 	case "chat":
-		add("temperature", "temperature", "top-p", "top_p", "max-tokens", "max_tokens", "tool-stream", "tool_stream")
+		add("temperature", "temperature", "top-p", "top_p", "max-tokens", "max_tokens", "reasoning-effort", "reasoning_effort", "tool-stream", "tool_stream")
 	case "audio":
 		add("prompt", "prompt", "language", "language", "hotwords", "hotwords", "stream", "stream")
 	case "search":

@@ -2,7 +2,7 @@
 
 The [coverage manifest](api-coverage.json) inventories all 14 operations in the
 [official global OpenAPI](https://docs.z.ai/openapi.json), retrieved on
-2026-10-28. The [unmodified snapshot](openapi.json) preserves the complete source
+2026-12-04. The [unmodified snapshot](openapi.json) preserves the complete source
 schemas, constraints, examples, parameters, security schemes, and reference
 targets. The manifest records request and response media types, original schema
 references, and nested field paths, including array items, maps, and composition
@@ -11,6 +11,36 @@ branches. Its SHA-256 identifies the snapshot used for this inventory.
 This is local transport coverage. It does not establish live endpoint, model,
 account, region, or beta-agent availability. Arbitrary JSON fields are preserved;
 that does not establish that a provider accepts undocumented fields.
+
+## December chat contract
+
+The refreshed schema uses `ChatCompletionLanguageRequest` for text and
+multimodal chat. Its model enum includes `glm-5.4`, `glm-5.3-flash`,
+`glm-5.3-flashx`, and `glm-5.3-flashx-legal`. The operation inventory remains
+14 published routes. GLM-5.4 supports a 1M-token context window and a maximum
+128K-token output. Reasoning is mandatory for GLM-5.4 and the GLM-5.3 family;
+use `reasoning_effort` with `low`, `high`, or `max` to select reasoning depth.
+[Current model guide](https://docs.z.ai/guides/llm/glm-5.4)
+
+The provider default for `thinking.clear_thinking` is `false` for GLM-5.4 and
+later, and `true` for earlier models. Preserved thinking requires the complete,
+unmodified assistant `reasoning_content` in the historical messages. Set
+`clear_thinking: true` when supplying history that contains only visible text.
+[Thinking mode](https://docs.z.ai/guides/capabilities/thinking-mode)
+
+The raw request path supports the complete contract, including multimodal
+content, tool definitions, and reasoning fields. For example, save this as
+`chat.json` and run `zai chat --request-json chat.json --events`:
+
+```json
+{
+  "model": "glm-5.4",
+  "messages": [{"role": "user", "content": "Explain this code"}],
+  "thinking": {"type": "enabled", "clear_thinking": true},
+  "reasoning_effort": "low",
+  "max_tokens": 8192
+}
+```
 
 ## Published operations
 

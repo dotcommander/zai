@@ -318,14 +318,14 @@ components:
                   type: string
                   description: >-
                     The ID returned by the [File Upload
-                    API](/api-reference/agents/file-upload), only GLM-5.3-Flash
-                    series supported.
+                    API](/api-reference/agents/file-upload), only supported by
+                    the `GLM-5.4` and `GLM-5.3-Flash` series.
                 file_url:
                   type: string
                   description: >-
-                    File URL address. Only GLM-5.3-Flash series. Supports
-                    formats such as pdf, txt, word, jsonl, xlsx, pptx, with a
-                    maximum of 50.
+                    File URL address. Only supported by the `GLM-5.4` and
+                    `GLM-5.3-Flash` series. Supports formats such as pdf, txt,
+                    word, jsonl, xlsx, pptx, with a maximum of 50.
                 file_data:
                   type: string
                   description: >-

@@ -13,21 +13,41 @@ import (
 )
 
 func initializeCommandConfig(cmd *cobra.Command, args []string) error {
-	switch cmd.Name() {
-	case "history", "completion", "help", "version":
+	if cmd.Parent() == modelCmd {
+		switch cmd.Name() {
+		case "catalog", "inspect", "set-default":
+			return nil
+		}
+	}
+	bindRootChatFlags(cmd)
+	if cmd.Parent() == historyCmd || rootInputPending(cmd, args) {
 		return nil
 	}
-	pendingRootInput := rootInputPending(cmd, args)
-	noAPI := cmd.Name() == "usage" || pendingRootInput || (cmd.Name() == "model" && len(args) == 0)
-	err := readCommandConfig(noAPI, !pendingRootInput)
+	switch cmd.Name() {
+	case "history", "completion", "help", "version", cobra.ShellCompRequestCmd, cobra.ShellCompNoDescRequestCmd:
+		return nil
+	}
+	noAPI := cmd.Name() == "usage" || (cmd.Name() == "model" && len(args) == 0)
+	err := readCommandConfig(noAPI, true)
 	if err != nil && cmd.Name() == "usage" {
 		return usageFailure(cmd.OutOrStdout(), viper.GetBool("json"), "invalid_response")
 	}
 	return err
 }
 
+func bindRootChatFlags(cmd *cobra.Command) {
+	if cmd.Parent() != nil {
+		return
+	}
+	for _, name := range []string{"think", "search"} {
+		if flag := cmd.Flags().Lookup(name); flag != nil {
+			_ = viper.BindPFlag(name, flag)
+		}
+	}
+}
+
 func rootInputPending(cmd *cobra.Command, args []string) bool {
-	return cmd.Parent() == nil && cmd.Name() == "zai" && len(args) == 0
+	return cmd.Parent() == nil && cmd.Name() == "zai" && len(args) == 0 && !advancedRequested(cmd, "chat")
 }
 
 func initializeRootInputConfig(cmd *cobra.Command, args []string) error {

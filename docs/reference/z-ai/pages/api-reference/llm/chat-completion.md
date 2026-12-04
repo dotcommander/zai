@@ -43,15 +43,11 @@ paths:
         content:
           application/json:
             schema:
-              oneOf:
-                - $ref: '#/components/schemas/ChatCompletionTextRequest'
-                  title: Text Model
-                - $ref: '#/components/schemas/ChatCompletionVisionRequest'
-                  title: Vision Model
+              $ref: '#/components/schemas/ChatCompletionLanguageRequest'
             examples:
               Basic Example:
                 value:
-                  model: glm-5.3
+                  model: glm-5.4
                   messages:
                     - role: system
                       content: You are a helpful coding assistant.
@@ -63,7 +59,7 @@ paths:
                   stream: false
               Stream Example:
                 value:
-                  model: glm-5.3
+                  model: glm-5.4
                   messages:
                     - role: system
                       content: You are a helpful coding assistant.
@@ -75,7 +71,7 @@ paths:
                   stream: true
               Thinking Example:
                 value:
-                  model: glm-5.3
+                  model: glm-5.4
                   messages:
                     - role: system
                       content: You are a helpful coding assistant.
@@ -88,7 +84,7 @@ paths:
                   stream: true
               Multi Conversation:
                 value:
-                  model: glm-5.3
+                  model: glm-5.4
                   messages:
                     - role: system
                       content: You are a professional programming assistant.
@@ -143,7 +139,7 @@ paths:
                           text: What are the files show about?
               Function Call Example:
                 value:
-                  model: glm-5.3
+                  model: glm-5.4
                   messages:
                     - role: user
                       content: >-
@@ -192,7 +188,7 @@ components:
           - en-US,en
       required: false
   schemas:
-    ChatCompletionTextRequest:
+    ChatCompletionLanguageRequest:
       required:
         - model
         - messages
@@ -201,12 +197,16 @@ components:
         model:
           type: string
           description: >-
-            The model code to be called. GLM-5.3, GLM-5.2, GLM-5.1 are the
-            latest flagship model series, foundational models specifically
+            The model code to be called. GLM-5.4, GLM-5.3, GLM-5.2, GLM-5.1 are
+            the latest flagship model series, foundational models specifically
             designed for agent applications.
-          example: glm-5.3
-          default: glm-5.3
+          example: glm-5.4
+          default: glm-5.4
           enum:
+            - glm-5.4
+            - glm-5.3-flashx
+            - glm-5.3-flash
+            - glm-5.3-flashx-legal
             - glm-5.3
             - glm-5.2
             - glm-5.1
@@ -234,6 +234,14 @@ components:
                     default: user
                   content:
                     oneOf:
+                      - type: array
+                        description: >-
+                          Multimodal message content, supports text, images,
+                          video, file. Only supported by the `GLM-5.4` and
+                          `GLM-5.3-Flash` series; other models only support
+                          plain text content (string).
+                        items:
+                          $ref: '#/components/schemas/VisionMultimodalContentItem'
                       - type: string
                         description: Text message content
                         example: >-
@@ -360,11 +368,11 @@ components:
           description: >-
             Controls the model's reasoning effort level, takes effect when
             `thinking` is enabled. Default is `max`, supported by `GLM-5.2` and
-            above. For the `GLM-5.3` `GLM-5.3-FLASH` model, only the `low` /
-            `high` / `max` levels are supported. For the `GLM-5.2` model, for
-            compatibility with other protocols, passing `none` or `minimal` will
-            cause the model to skip thinking; `low` and `medium` will be mapped
-            to `high`; `xhigh` will be mapped to `max`.
+            above. For the `GLM-5.4` `GLM-5.3` `GLM-5.3-FLASH` model, only the
+            `low` / `high` / `max` levels are supported. For the `GLM-5.2`
+            model, for compatibility with other protocols, passing `none` or
+            `minimal` will cause the model to skip thinking; `low` and `medium`
+            will be mapped to `high`; `xhigh` will be mapped to `max`.
           example: max
           default: max
           enum:
@@ -379,9 +387,8 @@ components:
           type: number
           description: >-
             Sampling temperature, controls the randomness of the output, must be
-            a positive number within the range: `[0.0, 1.0]`. The GLM-5.3,
-            GLM-5.2, GLM-5.1, GLM-5, GLM-4.7, GLM-4.6 series default value is
-            `1.0`
+            a positive number within the range: `[0.0, 1.0]`. The default value
+            is `1.0` for all models.
           format: float
           example: 1
           default: 1
@@ -391,8 +398,7 @@ components:
           type: number
           description: >-
             Another method of temperature sampling, value range is: `[0.01,
-            1.0]`. The GLM-5.3, GLM-5.2, GLM-5.1, GLM-5, GLM-4.7, GLM-4.6 series
-            default value is `0.95`.
+            1.0]`. The default value is `0.95` for all models.
           format: float
           example: 0.95
           default: 0.95
@@ -401,9 +407,8 @@ components:
         max_tokens:
           type: integer
           description: >-
-            The maximum number of tokens for model output, the GLM-5.3, GLM-5.2,
-            GLM-5.1, GLM-5, GLM-4.7, GLM-4.6 series supports 128K maximum
-            output.
+            The maximum number of tokens for model output. All models support a
+            maximum output length of 128K.
           example: 1024
           minimum: 1
           maximum: 131072
@@ -413,16 +418,15 @@ components:
           default: false
           description: >-
             Whether to enable streaming response for Function Calls. Default
-            value is false. Only supported by the GLM-5.3, GLM-5.2, GLM-5.1,
-            GLM-5, GLM-4.7, and GLM-4.6 series. Refer to the [Stream Tool
-            Call](/guides/tools/stream-tool)
+            value is false. Only supported by the GLM-5.4, GLM-5.3, GLM-5.2,
+            GLM-5.1, GLM-5, GLM-4.7, and GLM-4.6 series. Refer to the [Stream
+            Tool Call](/guides/tools/stream-tool)
         tools:
           type: array
           description: >
-            A list of tools the model may call. Currently, only functions are
-            supported as a tool. Use this to provide a list of functions the
-            model may generate JSON inputs for. A max of 128 functions are
-            supported.
+            A list of tools the model may call. Use this to provide a list of
+            functions the model may generate JSON inputs for. A max of 128
+            functions are supported.
           items:
             anyOf:
               - $ref: '#/components/schemas/FunctionToolSchema'
@@ -451,8 +455,9 @@ components:
           type: object
           description: >-
             Specifies the response format of the model. Defaults to text. Only
-            text models support this field. `type` converges to three values:
-            `text` (plain text output), `json_object` (JSON output).
+            supported by the `GLM-5.4`, `GLM-5.3-Flash`, and `GLM-5.3` series.
+            `type` supports `text` (plain text output) and `json_object` (JSON
+            output).
           properties:
             type:
               type: string
@@ -465,200 +470,6 @@ components:
                 JSON-formatted output.
           required:
             - type
-        request_id:
-          type: string
-          description: >-
-            Passed by the user side, needs to be unique; used to distinguish
-            each request, 6–64 characters. If not provided by the user side, the
-            platform will generate one by default.
-          minLength: 6
-          maxLength: 64
-        user_id:
-          type: string
-          description: >-
-            Unique ID for the end user, 6–128 characters. Avoid using sensitive
-            information.
-          minLength: 6
-          maxLength: 128
-    ChatCompletionVisionRequest:
-      required:
-        - model
-        - messages
-      type: object
-      properties:
-        model:
-          type: string
-          description: >-
-            The model code to be called. The `GLM-5.3-Flash` series supports
-            visual understanding, delivering excellent multimodal comprehension
-            and tool calling capabilities.
-          example: glm-5.3-flashx
-          default: glm-5.3-flashx
-          enum:
-            - glm-5.3-flashx
-            - glm-5.3-flash
-        messages:
-          type: array
-          description: >-
-            The current conversation message list as the model’s prompt input,
-            provided in JSON array format, e.g.,`{“role”: “user”, “content”:
-            “Hello”}`. Possible message types include system messages, user
-            messages. Note: The input must not consist of system or assistant
-            messages only.
-          items:
-            oneOf:
-              - title: User Message
-                type: object
-                properties:
-                  role:
-                    type: string
-                    enum:
-                      - user
-                    description: Role of the message author
-                    default: user
-                  content:
-                    oneOf:
-                      - type: array
-                        description: >-
-                          Multimodal message content, supports text, images,
-                          video, file
-                        items:
-                          $ref: '#/components/schemas/VisionMultimodalContentItem'
-                      - type: string
-                        description: >-
-                          Text message content (can switch to multimodal message
-                          above)
-                        example: >-
-                          What opportunities and challenges will the Chinese
-                          large model industry face in 2025?
-                required:
-                  - role
-                  - content
-              - title: System Message
-                type: object
-                properties:
-                  role:
-                    type: string
-                    enum:
-                      - system
-                    description: Role of the message author
-                    default: system
-                  content:
-                    oneOf:
-                      - type: string
-                        description: Message text content
-                        example: You are a helpful assistant.
-                required:
-                  - role
-                  - content
-              - title: Assistant Message
-                type: object
-                description: Can include tool calls
-                properties:
-                  role:
-                    type: string
-                    enum:
-                      - assistant
-                    description: Role of the message author
-                    default: assistant
-                  content:
-                    oneOf:
-                      - type: string
-                        description: Text message content
-                        example: I'll help you with that analysis.
-                required:
-                  - role
-          minItems: 1
-        do_sample:
-          type: boolean
-          example: true
-          default: true
-          description: >-
-            When do_sample is true, sampling strategy is enabled; when do_sample
-            is false, sampling strategy parameters such as temperature and top_p
-            will not take effect. Default value is `true`.
-        stream:
-          type: boolean
-          example: false
-          default: false
-          description: >-
-            This parameter should be set to false or omitted when using
-            synchronous call. It indicates that the model returns all content at
-            once after generating all content. Default value is false. If set to
-            true, the model will return the generated content in chunks via
-            standard Event Stream. When the Event Stream ends, a `data: [DONE]`
-            message will be returned.
-        thinking:
-          $ref: '#/components/schemas/ChatThinking'
-        reasoning_effort:
-          type: string
-          description: >-
-            Controls the model's reasoning effort level, takes effect when
-            `thinking` is enabled. Default is `max`.
-          example: max
-          default: max
-          enum:
-            - max
-            - high
-            - low
-        temperature:
-          type: number
-          description: >-
-            Sampling temperature, controls the randomness of the output, must be
-            a positive number within the range: `[0.0, 1.0]`. For
-            `GLM-5.3-Flash` series the default value is `1.0`.
-          format: float
-          example: 1
-          default: 1
-          minimum: 0
-          maximum: 1
-        top_p:
-          type: number
-          description: >-
-            Another method of temperature sampling, value range is: `[0.01,
-            1.0]`. For `GLM-5.3-Flash` series the default value is `0.95`.
-          format: float
-          example: 0.95
-          default: 0.95
-          minimum: 0.01
-          maximum: 1
-        max_tokens:
-          type: integer
-          description: >-
-            The maximum number of tokens for model output. `GLM-5.3-Flash`
-            series supports a maximum output length of 128K.
-          example: 1024
-          minimum: 1
-          maximum: 131072
-        tools:
-          type: array
-          description: >
-            A list of tools the model may call. Only supported by
-            `GLM-5.3-Flash` series.Use this to provide a list of functions the
-            model may generate JSON inputs for. A max of 128 functions are
-            supported.
-          items:
-            anyOf:
-              - $ref: '#/components/schemas/FunctionToolSchema'
-        tool_choice:
-          oneOf:
-            - type: string
-              enum:
-                - auto
-              description: >-
-                Used to control how the model selects which function to call.
-                This is only applicable when the tool type is function. The
-                default value is auto, and only auto is supported.
-          description: Controls how the model selects a tool.
-        stop:
-          type: array
-          description: >-
-            Stop word list. Generation stops when the model encounters any
-            specified string. Currently, only one stop word is supported, in the
-            format ["stop_word1"].
-          items:
-            type: string
-          maxItems: 4
         request_id:
           type: string
           description: >-
@@ -744,80 +555,6 @@ components:
         message:
           type: string
           description: Error message.
-    ChatThinking:
-      type: object
-      description: >-
-        Only supported by GLM-4.6 series and higher models. This parameter is
-        used to control whether the model enable the chain of thought.
-      properties:
-        type:
-          type: string
-          description: >-
-            Whether to enable the chain of thought(`GLM-5.3` `GLM-5.3-FLASH`
-            series can only be enabled, and the thinking depth is controlled by
-            `reasoning_effort`; for other models, when enabled, GLM-5.2 GLM-5.1
-            GLM-5 GLM-4.6 and others will automatically determine whether to
-            think, while GLM-4.7 will think compulsorily), default: enabled
-          default: enabled
-          enum:
-            - enabled
-            - disabled
-        clear_thinking:
-          type: boolean
-          description: >-
-            Default value is True. Controls whether to clear `reasoning_content`
-            from previous conversation turns. View more in [Thinking
-            Mode](/guides/capabilities/thinking-mode). 
-             - `true` (default): For this request, the system ignores/removes `reasoning_content` from prior turns, and only keeps non-reasoning context (e.g., user/assistant visible text, tool calls, and tool results). This is recommended for general chat or lightweight tasks to reduce context length and cost. 
-             - `false`: Retains `reasoning_content` from prior turns and includes it in the context sent to the model. To enable Preserved Thinking, you must forward the full, unmodified, and correctly ordered historical `reasoning_content` in `messages`. Missing, truncated, rewritten, or reordered blocks may degrade performance or prevent the feature from taking effect. 
-             - Notes: This parameter only affects cross-turn historical thinking blocks; it does not change whether the model generates/returns thinking in the current turn.
-          default: true
-          example: true
-    FunctionToolSchema:
-      type: object
-      title: Function Call
-      properties:
-        type:
-          type: string
-          default: function
-          enum:
-            - function
-        function:
-          $ref: '#/components/schemas/FunctionObject'
-      required:
-        - type
-        - function
-      additionalProperties: false
-    RetrievalToolSchema:
-      type: object
-      title: Retrieval
-      properties:
-        type:
-          type: string
-          default: retrieval
-          enum:
-            - retrieval
-        retrieval:
-          $ref: '#/components/schemas/RetrievalObject'
-      required:
-        - type
-        - retrieval
-      additionalProperties: false
-    WebSearchToolSchema:
-      type: object
-      title: Web Search
-      properties:
-        type:
-          type: string
-          default: web_search
-          enum:
-            - web_search
-        web_search:
-          $ref: '#/components/schemas/WebSearchObject'
-      required:
-        - type
-        - web_search
-      additionalProperties: false
     VisionMultimodalContentItem:
       oneOf:
         - title: Text
@@ -910,14 +647,14 @@ components:
                   type: string
                   description: >-
                     The ID returned by the [File Upload
-                    API](/api-reference/agents/file-upload), only GLM-5.3-Flash
-                    series supported.
+                    API](/api-reference/agents/file-upload), only supported by
+                    the `GLM-5.4` and `GLM-5.3-Flash` series.
                 file_url:
                   type: string
                   description: >-
-                    File URL address. Only GLM-5.3-Flash series. Supports
-                    formats such as pdf, txt, word, jsonl, xlsx, pptx, with a
-                    maximum of 50.
+                    File URL address. Only supported by the `GLM-5.4` and
+                    `GLM-5.3-Flash` series. Supports formats such as pdf, txt,
+                    word, jsonl, xlsx, pptx, with a maximum of 50.
                 file_data:
                   type: string
                   description: >-
@@ -931,6 +668,81 @@ components:
             - type
             - file
           additionalProperties: false
+    ChatThinking:
+      type: object
+      description: >-
+        Only supported by GLM-4.6 series and higher models. This parameter is
+        used to control whether the model enable the chain of thought.
+      properties:
+        type:
+          type: string
+          description: >-
+            Whether to enable the chain of thought(`GLM-5.4` `GLM-5.3`
+            `GLM-5.3-FLASH` series can only be enabled, and the thinking depth
+            is controlled by `reasoning_effort`; for other models, when enabled,
+            GLM-5.2 GLM-5.1 GLM-5 GLM-4.6 and others will automatically
+            determine whether to think, while GLM-4.7 will think compulsorily),
+            default: enabled
+          default: enabled
+          enum:
+            - enabled
+            - disabled
+        clear_thinking:
+          type: boolean
+          description: >-
+            Controls whether to clear `reasoning_content` from previous
+            conversation turns. The default value depends on the model: `false`
+            for GLM-5.4 and later, `true` for earlier models. View more in
+            [Thinking Mode](/guides/capabilities/thinking-mode). 
+             - `true` (default for models before GLM-5.4): For this request, the system ignores/removes `reasoning_content` from prior turns, and only keeps non-reasoning context (e.g., user/assistant visible text, tool calls, and tool results). This is recommended for general chat or lightweight tasks to reduce context length and cost. 
+             - `false` (default for GLM-5.4 and later): Retains `reasoning_content` from prior turns and includes it in the context sent to the model. To enable Preserved Thinking, you must forward the full, unmodified, and correctly ordered historical `reasoning_content` in `messages`. Missing, truncated, rewritten, or reordered blocks may degrade performance or prevent the feature from taking effect. 
+             - Notes: This parameter only affects cross-turn historical thinking blocks; it does not change whether the model generates/returns thinking in the current turn.
+          example: true
+    FunctionToolSchema:
+      type: object
+      title: Function Call
+      properties:
+        type:
+          type: string
+          default: function
+          enum:
+            - function
+        function:
+          $ref: '#/components/schemas/FunctionObject'
+      required:
+        - type
+        - function
+      additionalProperties: false
+    RetrievalToolSchema:
+      type: object
+      title: Retrieval
+      properties:
+        type:
+          type: string
+          default: retrieval
+          enum:
+            - retrieval
+        retrieval:
+          $ref: '#/components/schemas/RetrievalObject'
+      required:
+        - type
+        - retrieval
+      additionalProperties: false
+    WebSearchToolSchema:
+      type: object
+      title: Web Search
+      properties:
+        type:
+          type: string
+          default: web_search
+          enum:
+            - web_search
+        web_search:
+          $ref: '#/components/schemas/WebSearchObject'
+      required:
+        - type
+        - web_search
+      additionalProperties: false
     ChatCompletionResponseMessage:
       type: object
       properties:

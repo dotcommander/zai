@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"strings"
 
 	"charm.land/bubbles/v2/textarea"
@@ -12,7 +11,6 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/glamour"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/charmbracelet/x/term"
 
 	"github.com/dotcommander/zai/internal/app"
 )
@@ -48,7 +46,8 @@ type chatModel struct {
 	cancelFn  context.CancelFunc
 
 	// Glamour
-	glamRenderer *glamour.TermRenderer
+	glamRenderer  *glamour.TermRenderer
+	markdownStyle string
 
 	// Layout
 	width  int
@@ -56,9 +55,16 @@ type chatModel struct {
 }
 
 func newChatModel(client *app.Client, opts app.ChatOptions, searchEnabled bool) *chatModel {
+	// Resolve the terminal background before Bubble Tea takes ownership of stdin.
+	dark := lipgloss.HasDarkBackground()
+	style := "light"
+	if dark {
+		style = "dark"
+	}
 	ti := textarea.New()
-	ti.Placeholder = "Type a message..."
-	ti.Prompt = theme.Prompt.Render("you> ")
+	ti.SetStyles(textarea.DefaultStyles(dark))
+	ti.Placeholder = "Write a message…"
+	ti.Prompt = " › "
 	ti.ShowLineNumbers = false
 	ti.SetHeight(1)
 	ti.CharLimit = 0                          // unlimited
@@ -68,50 +74,14 @@ func newChatModel(client *app.Client, opts app.ChatOptions, searchEnabled bool) 
 	vp := viewport.New()
 	vp.SoftWrap = true
 
-	width := 80
-	if w, _, err := term.GetSize(os.Stdout.Fd()); err == nil && w > 0 {
-		width = w
-	}
-
-	gr, _ := glamour.NewTermRenderer(
-		glamour.WithAutoStyle(),
-		glamour.WithWordWrap(width-4),
-	)
-
-	m := &chatModel{
+	return &chatModel{
 		viewport:      vp,
+		markdownStyle: style,
 		input:         ti,
 		client:        client,
 		opts:          opts,
 		searchEnabled: searchEnabled,
-		glamRenderer:  gr,
-		width:         width,
 	}
-
-	// Add welcome banner as first system message
-	m.messages = append(m.messages, chatMessage{
-		role:    "system",
-		content: m.welcomeText(),
-	})
-
-	return m
-}
-
-func (m *chatModel) welcomeText() string {
-	var b strings.Builder
-	b.WriteString(theme.Title.Render(" Z.AI Chat "))
-	b.WriteString("\n\n")
-	if m.opts.FilePath != "" {
-		b.WriteString(theme.Info.Render("  File: ") + theme.Dim.Render(m.opts.FilePath) + "\n")
-	}
-	if m.searchEnabled {
-		b.WriteString(theme.Info.Render("  Search: ") + theme.Dim.Render("enabled") + "\n")
-	}
-	b.WriteString("\n")
-	b.WriteString(theme.HelpText.Render("  Commands: help, history, clear, search <query>, exit"))
-	b.WriteString("\n")
-	b.WriteString(theme.Divider.Render(strings.Repeat("─", 50)))
-	return b.String()
 }
 
 func (m *chatModel) Init() tea.Cmd {
@@ -123,16 +93,7 @@ func (m *chatModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) { //nolint:gocyclo,
 
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
-		m.width = msg.Width
-		m.height = msg.Height
-		inputH := m.input.Height() + 1
-		m.viewport.SetWidth(msg.Width)
-		m.viewport.SetHeight(msg.Height - inputH)
-		m.input.SetWidth(msg.Width)
-		if !m.ready {
-			m.ready = true
-			m.rebuildViewport()
-		}
+		m.resize(msg.Width, msg.Height)
 		return m, nil
 
 	case tea.KeyPressMsg:
@@ -266,7 +227,7 @@ func (m *chatModel) handleUserInput(input string) (tea.Model, tea.Cmd) {
 		return m, tea.Quit
 
 	case "help", "/help", "?":
-		m.appendSystemMessage(m.helpText())
+		m.messages = append(m.messages, chatMessage{role: "help"})
 		m.rebuildViewport()
 		m.viewport.GotoBottom()
 		return m, nil
@@ -278,10 +239,10 @@ func (m *chatModel) handleUserInput(input string) (tea.Model, tea.Cmd) {
 		return m, nil
 
 	case "clear", "/clear":
+		m.opts.SessionID = app.NewSessionID()
 		m.chatCtx = nil
 		m.sessionHist = nil
 		m.messages = m.messages[:0]
-		m.messages = append(m.messages, chatMessage{role: "system", content: m.welcomeText()})
 		m.rebuildViewport()
 		m.viewport.GotoBottom()
 		return m, nil
@@ -379,10 +340,10 @@ func (m *chatModel) finishStream(msg streamDoneMsg) (tea.Model, tea.Cmd) {
 		m.appendAssistantMessage(raw)
 
 		// Save to history and update context
-		m.client.SaveStreamToHistory(msg.input, raw, msg.usage, msg.model)
+		m.client.SaveSessionTurn(m.opts.SessionID, msg.input, raw, msg.usage, msg.model)
 		m.chatCtx = append(m.chatCtx,
-			app.Message{Role: "user", Content: msg.input},
-			app.Message{Role: "assistant", Content: raw},
+			app.Message{Role: "user", Content: msg.requestPrompt},
+			sessionAssistant(msg.assistant, raw),
 		)
 		m.trimContext()
 	}
@@ -461,36 +422,21 @@ func (m *chatModel) handleWebContent(msg webContentMsg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m *chatModel) View() tea.View {
-	if !m.ready {
-		return tea.NewView(theme.Dim.Render("Initializing..."))
-	}
-
-	vpView := m.viewport.View()
-	content := vpView + "\n" + m.input.View()
-
-	v := tea.NewView(content)
-	v.AltScreen = true
-	if !m.streaming {
-		c := m.input.Cursor()
-		if c != nil {
-			c.Y += lipgloss.Height(vpView) + 1
-		}
-		v.Cursor = c
-	}
-	return v
-}
-
 // rebuildViewport re-renders all messages into the viewport content.
 func (m *chatModel) rebuildViewport() {
 	var b strings.Builder
+	if len(m.messages) == 0 {
+		b.WriteString(m.welcomeText())
+	}
 	for _, msg := range m.messages {
 		switch msg.role {
 		case "user":
-			b.WriteString(theme.Prompt.Render("you> ") + msg.content + "\n\n")
+			b.WriteString(theme.Prompt.Render("You") + "\n" + msg.content + "\n\n")
 		case "assistant":
-			b.WriteString(theme.AILabel.Render("AI>") + "\n")
+			b.WriteString(theme.AILabel.Render("Z.AI") + "\n")
 			b.WriteString(msg.rendered + "\n\n")
+		case "help":
+			b.WriteString(m.helpText() + "\n")
 		case "system":
 			b.WriteString(msg.content + "\n\n")
 		}
@@ -499,7 +445,7 @@ func (m *chatModel) rebuildViewport() {
 	// Streaming in-progress content
 	if m.streaming {
 		raw := m.streamBuf.String()
-		b.WriteString(theme.AILabel.Render("AI>") + "\n")
+		b.WriteString(theme.AILabel.Render("Z.AI") + "\n")
 		if raw != "" {
 			b.WriteString(m.renderStreaming(raw))
 		} else {
@@ -508,7 +454,7 @@ func (m *chatModel) rebuildViewport() {
 		b.WriteString("\n")
 	}
 
-	m.viewport.SetContent(b.String())
+	m.viewport.SetContent(strings.TrimRight(b.String(), "\n"))
 }
 
 // renderStreaming renders completed blocks with glamour, trailing block raw.
@@ -570,7 +516,7 @@ func (m *chatModel) trimContext() {
 func (m *chatModel) helpText() string {
 	var b strings.Builder
 	b.WriteString(theme.Section.Render("Commands") + "\n")
-	b.WriteString(theme.Divider.Render(strings.Repeat("─", 40)) + "\n")
+
 	cmds := []struct{ cmd, desc string }{
 		{"help, ?", "Show this help"},
 		{"history", "Show session history"},
@@ -580,10 +526,12 @@ func (m *chatModel) helpText() string {
 		{"web <url>", "Fetch and display web page"},
 		{"exit, quit", "Exit chat"},
 	}
+	width := m.width
+	if width < 1 {
+		width = 80
+	}
 	for _, c := range cmds {
-		fmt.Fprintf(&b, "  %s  %s\n",
-			theme.Info.Render(fmt.Sprintf("%-16s", c.cmd)),
-			theme.Dim.Render(c.desc))
+		fmt.Fprintln(&b, detailRow(theme.Info.Render(c.cmd), c.desc, 18, width))
 	}
 	return b.String()
 }
@@ -594,7 +542,7 @@ func (m *chatModel) historyText() string {
 	}
 	var b strings.Builder
 	b.WriteString(theme.Section.Render(fmt.Sprintf("Session History (%d messages)", len(m.sessionHist))) + "\n")
-	b.WriteString(theme.Divider.Render(strings.Repeat("─", 40)) + "\n")
+
 	for i, msg := range m.sessionHist {
 		fmt.Fprintf(&b, "  %s %s\n",
 			theme.Dim.Render(fmt.Sprintf("%2d.", i+1)),
@@ -604,12 +552,16 @@ func (m *chatModel) historyText() string {
 }
 
 func (m *chatModel) contextText() string {
-	if len(m.chatCtx) == 0 {
+	paths := m.opts.AttachmentPaths()
+	if len(m.chatCtx) == 0 && len(paths) == 0 {
 		return theme.Dim.Render("  No context yet.")
 	}
 	var b strings.Builder
 	b.WriteString(theme.Section.Render(fmt.Sprintf("Conversation Context (%d messages)", len(m.chatCtx))) + "\n")
-	b.WriteString(theme.Divider.Render(strings.Repeat("─", 40)) + "\n")
+
+	for _, path := range paths {
+		fmt.Fprintf(&b, "  File: %s\n", path)
+	}
 	for _, msg := range m.chatCtx {
 		var styledRole string
 		if msg.Role == "user" {
@@ -620,4 +572,12 @@ func (m *chatModel) contextText() string {
 		fmt.Fprintf(&b, "  %s %s\n", styledRole, theme.Dim.Render(truncate(msg.Content, 50)))
 	}
 	return b.String()
+}
+
+// sessionAssistant keeps older internal callers compatible while replaying exact
+// reasoning only when the stream was requested with preserved thinking.
+func sessionAssistant(reply app.Message, content string) app.Message {
+	reply.Role = "assistant"
+	reply.Content = content
+	return reply
 }

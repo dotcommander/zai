@@ -16,33 +16,33 @@ Codex is an AI coding agent from OpenAI that helps you write, review, and debug 
 
 Codex is available in two forms: the **Codex CLI** that runs in your terminal, and the desktop **Codex app**. Choose whichever fits your workflow.
 
-**Install the Codex App**
+> [tab] Install the Codex App
+>
+> 1. Visit the [ChatGPT download page](https://www.chatgpt.com/download) and download the installer for your operating system.
+> 2. Follow the system prompts to complete the installation and launch the app.
+> 3. If you already have Codex CLI installed, you can also launch the desktop app directly from the terminal:
+>    ```
+>    codex app
+>    ```
 
-1. Visit the [ChatGPT download page](https://www.chatgpt.com/download) and download the installer for your operating system.
-2. Follow the system prompts to complete the installation and launch the app.
-3. If you already have Codex CLI installed, you can also launch the desktop app directly from the terminal:
-   ```
-   codex app
-   ```
-
-**Install Codex CLI**
-
-Prerequisites:
-
-* [Node.js 18 or newer](https://nodejs.org/en/download/)
-* macOS users are recommended to install Node.js via [nvm](https://nodejs.org/en/download/). Direct package installation is not recommended (it may cause permission issues later).
-
-Open a terminal and install Codex CLI:
-
-```
-npm install -g @openai/codex
-```
-
-Run the following command to verify the installation. A version number indicates success:
-
-```
-codex --version
-```
+> [tab] Install Codex CLI
+>
+> Prerequisites:
+>
+> * [Node.js 18 or newer](https://nodejs.org/en/download/)
+> * macOS users are recommended to install Node.js via [nvm](https://nodejs.org/en/download/). Direct package installation is not recommended (it may cause permission issues later).
+>
+> Open a terminal and install Codex CLI:
+>
+> ```
+> npm install -g @openai/codex
+> ```
+>
+> Run the following command to verify the installation. A version number indicates success:
+>
+> ```
+> codex --version
+> ```
 
 ## Step 2: Configure GLM Coding Plan
 
@@ -68,102 +68,104 @@ Codex connects via the OpenAI Responses protocol, using the endpoint `https://ap
 >
 > Choose whichever configuration method below suits you.
 
-**Manual Configuration**
-
-Supported on macOS & Linux & Windows. Note that config file paths differ by system. Make sure the file format is correct after editing.
-
-#### 1. Create the Model Catalog File
-
-Create `~/.codex/models.json` to declare GLM model metadata to Codex. If the file or directory does not exist, create it first.
-
-Copy the following content entirely into `~/.codex/models.json`:
-
-```json theme={null}
-{
-    "models": [
-        {
-            "slug": "glm-5.3",
-            "display_name": "glm-5.3",
-            "description": "Z.ai's latest flagship model",
-            "default_reasoning_level": "max",
-            "supported_reasoning_levels": [
-                {
-                    "effort": "low",
-                    "description": "Light reasoning"
-                },
-                {
-                    "effort": "high",
-                    "description": "Enhanced reasoning"
-                },
-                {
-                    "effort": "max",
-                    "description": "Deep reasoning"
-                }
-            ],
-            "shell_type": "shell_command",
-            "visibility": "list",
-            "supported_in_api": true,
-            "priority": 0,
-            "base_instructions": "",
-            "supports_reasoning_summaries": true,
-            "default_reasoning_summary": "none",
-            "support_verbosity": false,
-            "apply_patch_tool_type": "freeform",
-            "truncation_policy": {
-                "mode": "bytes",
-                "limit": 10000
-            },
-            "context_window": 1048576,
-            "max_context_window": 1048576,
-            "effective_context_window_percent": 95,
-            "supports_parallel_tool_calls": true,
-            "experimental_supported_tools": [],
-            "input_modalities": [
-                "text"
-            ]
-        }
-    ]
-}
-```
-
-#### 2. Configure the API Key and Model
-
-Locate the Codex configuration file at the following path. Create it if it does not exist:
-
-* macOS/Linux: `~/.codex/config.toml`
-* Windows: `C:\Users\<YourUsername>\.codex\config.toml`
-
-Copy the following content entirely into `~/.codex/config.toml`, replacing `<Your API Key>` with the API Key you obtained in the previous step:
-
-```toml theme={null}
-model_provider = "ZAI"
-model = "glm-5.3"
-model_reasoning_effort = "max"
-model_catalog_json = "~/.codex/models.json"
-
-[model_providers.ZAI]
-name = "ZAI"
-base_url = "https://api.z.ai/api/v1"
-experimental_bearer_token = "<Your API Key>"
-wire_api = "responses"
-```
-
-> [!NOTE]
+> [tab] Manual Configuration
 >
-> * `wire_api` must be set to `responses`.
-> * `model_catalog_json` points to the model metadata file created in the previous step.
-> * `model` can be switched to `glm-5.3` or any other model declared in `models.json` as needed.
+> Supported on macOS & Linux & Windows. Note that config file paths differ by system. Make sure the file format is correct after editing.
+>
+> #### 1. Create the Model Catalog File
+>
+> Create `~/.codex/models.json` to declare GLM model metadata to Codex. If the file or directory does not exist, create it first.
+>
+> Copy the following content entirely into `~/.codex/models.json`:
+>
+> ```json theme={null}
+> {
+>     "models": [
+>         {
+>             "slug": "glm-5.4",
+>             "display_name": "glm-5.4",
+>             "description": "Z.ai's latest flagship model",
+>             "default_reasoning_level": "max",
+>             "supported_reasoning_levels": [
+>                 {
+>                     "effort": "low",
+>                     "description": "Light reasoning"
+>                 },
+>                 {
+>                     "effort": "high",
+>                     "description": "Enhanced reasoning"
+>                 },
+>                 {
+>                     "effort": "max",
+>                     "description": "Deep reasoning"
+>                 }
+>             ],
+>             "shell_type": "shell_command",
+>             "visibility": "list",
+>             "supported_in_api": true,
+>             "priority": 0,
+>             "base_instructions": "",
+>             "supports_reasoning_summaries": true,
+>             "default_reasoning_summary": "none",
+>             "support_verbosity": false,
+>             "apply_patch_tool_type": "freeform",
+>             "truncation_policy": {
+>                 "mode": "bytes",
+>                 "limit": 10000
+>             },
+>             "context_window": 1048576,
+>             "max_context_window": 1048576,
+>             "effective_context_window_percent": 95,
+>             "supports_parallel_tool_calls": true,
+>             "experimental_supported_tools": [],
+>             "input_modalities": [
+>                 "text",
+>                 "image",
+>                 "audio"
+>             ]
+>         }
+>     ]
+> }
+> ```
+>
+> #### 2. Configure the API Key and Model
+>
+> Locate the Codex configuration file at the following path. Create it if it does not exist:
+>
+> * macOS/Linux: `~/.codex/config.toml`
+> * Windows: `C:\Users\<YourUsername>\.codex\config.toml`
+>
+> Copy the following content entirely into `~/.codex/config.toml`, replacing `<Your API Key>` with the API Key you obtained in the previous step:
+>
+> ```toml theme={null}
+> model_provider = "ZAI"
+> model = "glm-5.4"
+> model_reasoning_effort = "max"
+> model_catalog_json = "~/.codex/models.json"
+>
+> [model_providers.ZAI]
+> name = "ZAI"
+> base_url = "https://api.z.ai/api/v1"
+> experimental_bearer_token = "<Your API Key>"
+> wire_api = "responses"
+> ```
+>
+> > [!NOTE]
+> >
+> > * `wire_api` must be set to `responses`.
+> > * `model_catalog_json` points to the model metadata file created in the previous step.
+> > * `model` can be switched to `glm-5.4` or any other model declared in `models.json` as needed.
 
-**Automated Coding Tool Helper**
-
-Coding Tool Helper is a coding-tool companion that quickly loads **GLM Coding Plan** into your Codex. Install and run it, then follow the on-screen guidance to automatically install tools, configure plan.
-
-```bash theme={null}
-# Run Coding Tool Helper directly in the terminal
-npx @z_ai/coding-helper
-```
-
-For more details, please refer to the [Coding Tool Helper](https://docs.z.ai/devpack/extension/coding-tool-helper.md) documentation.
+> [tab] Automated Coding Tool Helper
+>
+> Coding Tool Helper is a coding-tool companion that quickly loads **GLM Coding Plan** into your Codex. Install and run it, then follow the on-screen guidance to automatically install tools, configure plan.
+>
+> ```bash theme={null}
+> # Run Coding Tool Helper directly in the terminal
+> npx @z_ai/coding-helper
+> ```
+>
+> For more details, please refer to the [Coding Tool Helper](https://docs.z.ai/devpack/extension/coding-tool-helper.md) documentation.
 
 > [!NOTE]
 >

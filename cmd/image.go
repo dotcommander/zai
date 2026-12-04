@@ -29,13 +29,14 @@ var (
 var imageCmd = &cobra.Command{
 	Use:   "image \"description\"",
 	Short: "Generate images using Z.AI's image generation API",
-	Long: `Generate images with Z.AI's CogView-4 model.
+	Long: `Generate images with Z.AI's GLM-Image or CogView models.
+The default size follows the selected model.
 
 Examples:
   zai image "a cat wearing sunglasses"
-  zai image "sunset on mars" --quality hd --size 1024x1024
+  zai image "sunset on mars" --quality hd --size 1280x1280
   zai image "abstract art" --output my-art.png
-  zai image "logo" --copy --size 512x512
+  zai image "logo" --copy --model cogview-4-250304 --size 512x512
   zai image "sunset" --no-enhance    # Skip prompt enhancement`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
@@ -58,7 +59,7 @@ var imageListCmd = &cobra.Command{
 func registerImageCmd() {
 	// Main image command
 	imageCmd.Flags().StringVarP(&imageQuality, "quality", "q", "hd", "Image quality: hd or standard (default: hd)")
-	imageCmd.Flags().StringVarP(&imageSize, "size", "s", "1024x1024", "Image size (default: 1024x1024)")
+	imageCmd.Flags().StringVarP(&imageSize, "size", "s", "", "Image size (default: 1280x1280 for GLM-Image, 1024x1024 for other models)")
 	imageCmd.Flags().StringVarP(&imageOutput, "output", "o", "", "Save image to file path")
 	imageCmd.Flags().BoolVarP(&imageShow, "show", "S", false, "Open image with default viewer after generation")
 	imageCmd.Flags().BoolVarP(&imageCopy, "copy", "c", false, "Copy image to clipboard (macOS, Linux, Windows)")
@@ -166,7 +167,7 @@ func runImageGeneration(prompt string, maxBytes ...int64) error {
 	saveToHistory(prompt, imageData, opts.Model)
 
 	// Display and handle the result
-	return displayImageResult(ctx, imageData, finalPrompt, imageSize, limit)
+	return displayImageResult(ctx, imageData, finalPrompt, opts.Size, limit)
 }
 
 // buildImageOptions creates image options from command line flags and config.
@@ -180,9 +181,12 @@ func buildImageOptions() app.ImageOptions {
 
 	// Use configured model if not overridden
 	if opts.Model == "" {
-		opts.Model = getModelWithDefault("api.image_model", "cogview-4-250304")
+		opts.Model = getModelWithDefault("api.image_model", "glm-image")
 	}
 
+	if opts.Size == "" {
+		opts.Size = app.DefaultImageSize(opts.Model)
+	}
 	return opts
 }
 
@@ -365,7 +369,7 @@ func runImageModelList() error {
 	// Show the image generation model specifically
 	imageModel := viper.GetString("api.image_model")
 	if imageModel == "" {
-		imageModel = "cogview-4-250304"
+		imageModel = "glm-image"
 	}
 
 	fmt.Printf("  %s  (image generation)\n", imageModel)

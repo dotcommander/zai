@@ -10,36 +10,36 @@ Claude Code is an agentic coding tool that lives in your terminal, understands y
 
 > [!TIP]
 >
-> To use the latest GLM-5.3 model, see [How to Switch the Model in Use](https://docs.z.ai/devpack/latest-model.md#switching-models-in-claude-code).
+> To use the latest GLM-5.4 model, see [How to Switch the Model in Use](https://docs.z.ai/devpack/latest-model.md#switching-models-in-claude-code).
 
 ## Step 1: Installing the Claude Code
 
-**Recommended Installation Method**
+> [tab] Recommended Installation Method
+>
+> Prerequisites:
+>
+> * [Node.js 18 or newer](https://nodejs.org/en/download/)
+> * For MacOS, please use [nvm](https://nodejs.org/en/download/) to install Nodejs, if you directly install the package, maybe encounter permission issues
+> * For Windows, please additionally install [Git for Windows](https://git-scm.com/download/win)
+>
+> ```
+> # Install Claude Code
+> npm install -g @anthropic-ai/claude-code
+>
+> # Navigate to your project
+> cd your-awesome-project
+>
+> # Complete
+> claude
+> ```
 
-Prerequisites:
-
-* [Node.js 18 or newer](https://nodejs.org/en/download/)
-* For MacOS, please use [nvm](https://nodejs.org/en/download/) to install Nodejs, if you directly install the package, maybe encounter permission issues
-* For Windows, please additionally install [Git for Windows](https://git-scm.com/download/win)
-
-```
-# Install Claude Code
-npm install -g @anthropic-ai/claude-code
-
-# Navigate to your project
-cd your-awesome-project
-
-# Complete
-claude
-```
-
-**Cursor Guided Installation Method**
-
-If you are not familiar with npm but have Cursor, you can enter the command in Cursor, and Cursor will guide you through the installation of Claude Code.
-
-```bash theme={null}
-https://docs.anthropic.com/en/docs/claude-code/overview Help me install Claude Code
-```
+> [tab] Cursor Guided Installation Method
+>
+> If you are not familiar with npm but have Cursor, you can enter the command in Cursor, and Cursor will guide you through the installation of Claude Code.
+>
+> ```bash theme={null}
+> https://docs.anthropic.com/en/docs/claude-code/overview Help me install Claude Code
+> ```
 
 > [!NOTE]
 >
@@ -67,60 +67,63 @@ Set up environment variables **using one of the following methods** in the **mac
 >
 > **Note**: Some commands show no output when setting environment variables — that’s normal as long as no errors appear.
 
-**Automated Coding Tool Helper**
+> [tab] Automated Coding Tool Helper
+>
+> Coding Tool Helper is a coding-tool companion that quickly loads **GLM Coding Plan** into your favorite **Coding Tools**. Install and run it, then follow the on-screen guidance to automatically install tools, configure plan, and manage MCP servers.
+>
+> ```bash theme={null}
+> # Run Coding Tool Helper directly in the terminal
+> npx @z_ai/coding-helper
+> ```
+>
+> For more details, please refer to the [Coding Tool Helper](https://docs.z.ai/devpack/extension/coding-tool-helper.md) documentation.
 
-Coding Tool Helper is a coding-tool companion that quickly loads **GLM Coding Plan** into your favorite **Coding Tools**. Install and run it, then follow the on-screen guidance to automatically install tools, configure plan, and manage MCP servers.
+> [tab] Automated Script
+>
+> Just run the following command in your terminal \
+> Attention only macOS Linux environment is supported, this method does not support Windows
+>
+> ```bash theme={null}
+> curl -O "https://cdn.bigmodel.cn/install/claude_code_zai_env.sh" && bash ./claude_code_zai_env.sh
+> ```
+>
+> The script will automatically modify `~/.claude/settings.json` to configure the following environment variables(You don't need to edit manually):
+>
+> ```json theme={null}
+> {
+>     "env": {
+>         "ANTHROPIC_AUTH_TOKEN": "your_zai_api_key",
+>         "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+>         "API_TIMEOUT_MS": "3000000"
+>     }
+> }
+> ```
 
-```bash theme={null}
-# Run Coding Tool Helper directly in the terminal
-npx @z_ai/coding-helper
-```
-
-For more details, please refer to the [Coding Tool Helper](https://docs.z.ai/devpack/extension/coding-tool-helper.md) documentation.
-
-**Automated Script**
-
-Just run the following command in your terminal \
-Attention only macOS Linux environment is supported, this method does not support Windows
-
-```bash theme={null}
-curl -O "https://cdn.bigmodel.cn/install/claude_code_zai_env.sh" && bash ./claude_code_zai_env.sh
-```
-
-The script will automatically modify `~/.claude/settings.json` to configure the following environment variables(You don't need to edit manually):
-
-```json theme={null}
-{
-    "env": {
-        "ANTHROPIC_AUTH_TOKEN": "your_zai_api_key",
-        "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
-        "API_TIMEOUT_MS": "3000000"
-    }
-}
-```
-
-**Manual configuration**
-
-If you have previously configured environment variables for Claude Code, you can manually configure them as follows. A new window is required for the changes to take effect.
-
-```bash MacOS & Linux & Windows theme={null}
-# Edit the Claude Code configuration file `~/.claude/settings.json`
-# Add or modify the env fields ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN
-# Note to replace `your_zai_api_key` with the API Key you obtained in the previous step
-
-{
-        "env": {
-        "ANTHROPIC_AUTH_TOKEN": "your_zai_api_key",
-        "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
-        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5.3-flash[1m]",
-        "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.3[1m]",
-        "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.3[1m]",
-        "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000",
-        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": 1,
-        "API_TIMEOUT_MS": "3000000"
-    }
-}
-```
+> [tab] Manual configuration
+>
+> If you have previously configured environment variables for Claude Code, you can manually configure them as follows. A new window is required for the changes to take effect.
+>
+> ```bash MacOS & Linux & Windows theme={null}
+> # Edit the Claude Code configuration file `~/.claude/settings.json`
+> # Add or modify the env fields ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN
+> # Note to replace `your_zai_api_key` with the API Key you obtained in the previous step
+>
+> {
+>         "env": {
+>         "ANTHROPIC_AUTH_TOKEN": "your_zai_api_key",
+>         "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+>         "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5.3-flash[1m]",
+>         "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.4[1m]",
+>         "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.4[1m]",
+>         "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000",
+>         "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": 1,
+>         "DISABLE_TELEMETRY": "1",
+>         "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": "0",
+>         "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "1000000",
+>         "API_TIMEOUT_MS": "3000000"
+>     }
+> }
+> ```
 
 ## Step 3: Start with Claude Code
 

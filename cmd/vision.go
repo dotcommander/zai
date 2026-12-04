@@ -22,7 +22,8 @@ var (
 var visionCmd = &cobra.Command{
 	Use:   "vision [prompt]",
 	Short: "Analyze images with AI vision",
-	Long: `Analyze images using Z.AI's vision models (glm-4v-plus-0111, glm-4.6v, glm-4v-flash).
+	Long: `Analyze images using Z.AI's multimodal models, including glm-5.4 and glm-5.3-flash.
+New configurations use glm-5.3-flash; existing vision model settings are honored.
 
 Supports local files and HTTP/HTTPS URLs via -f flag.
 
@@ -40,7 +41,7 @@ Examples:
 		if len(args) > 0 {
 			prompt = args[0]
 		}
-		return runVision(visionFile, prompt)
+		return runVision(visionFile, prompt, cmd.Flags().Changed("temperature"))
 	},
 }
 
@@ -92,13 +93,13 @@ func registerVisionCmd() {
 	visionCmd.Flags().StringVarP(&visionFile, "file", "f", "", "Image file path or URL (required)")
 	visionCmd.Flags().StringVarP(&visionPrompt, "prompt", "p", "", "Analysis prompt (default: describe the image)")
 	visionCmd.Flags().StringVarP(&visionModel, "model", "m", "", "Override vision model (default: config api.vision_model)")
-	visionCmd.Flags().Float64VarP(&visionTemp, "temperature", "t", 0.3, "Temperature (0.0-1.0, default: 0.3)")
+	visionCmd.Flags().Float64VarP(&visionTemp, "temperature", "t", 0.3, "Sampling temperature (model default when omitted)")
 
 	// Register with root
 	rootCmd.AddCommand(visionCmd)
 }
 
-func runVision(imageSource, prompt string) error {
+func runVision(imageSource, prompt string, temperatureSet bool) error {
 	client := newClient()
 
 	ctx, cancel := createContext(5 * time.Minute)
@@ -113,10 +114,17 @@ func runVision(imageSource, prompt string) error {
 		return fmt.Errorf("failed to process image: %w", err)
 	}
 
-	// Build options
+	// Shared chat flags apply to ordinary vision requests as well as JSON requests.
+	chatOpts := app.ChatOptions{}
+	applyChatSettings(&chatOpts)
 	opts := app.VisionOptions{
-		Model:       visionModel,
-		Temperature: app.Float64Ptr(visionTemp),
+		Model:           visionModel,
+		MaxTokens:       chatOpts.MaxTokens,
+		Thinking:        chatOpts.Thinking,
+		ReasoningEffort: chatOpts.ReasoningEffort,
+	}
+	if temperatureSet {
+		opts.Temperature = app.Float64Ptr(visionTemp)
 	}
 
 	fmt.Printf("🔍 Analyzing with prompt: %s\n", prompt)

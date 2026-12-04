@@ -23,7 +23,7 @@
 
   <url>
     <loc>https://docs.z.ai/api-reference/api-code</loc>
-    <lastmod>2026-10-21T14:19:45.158Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
@@ -48,7 +48,7 @@
 
   <url>
     <loc>https://docs.z.ai/api-reference/introduction</loc>
-    <lastmod>2026-10-21T14:19:45.149Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
@@ -88,62 +88,62 @@
 
   <url>
     <loc>https://docs.z.ai/devpack/credit-campaign-rules</loc>
-    <lastmod>2026-10-21T14:19:45.147Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.329Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/extension/coding-tool-helper</loc>
-    <lastmod>2026-10-21T14:19:45.149Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/faq</loc>
-    <lastmod>2026-10-21T14:19:45.157Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/latest-model</loc>
-    <lastmod>2026-10-21T14:19:45.152Z</lastmod>
+    <lastmod>2026-11-23T10:17:53.001Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/mcp/reader-mcp-server</loc>
-    <lastmod>2026-10-21T14:19:45.151Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.340Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/mcp/search-mcp-server</loc>
-    <lastmod>2026-10-21T14:19:45.156Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/mcp/vision-mcp-server</loc>
-    <lastmod>2026-10-21T14:19:45.150Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/mcp/zread-mcp-server</loc>
-    <lastmod>2026-10-21T14:19:45.148Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.333Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/notice/api-key-management</loc>
-    <lastmod>2026-10-16T12:56:56.562Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/notice/usage-revision</loc>
-    <lastmod>2026-10-09T03:48:46.685Z</lastmod>
+    <lastmod>2026-11-24T12:58:51.306Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/overview</loc>
-    <lastmod>2026-10-21T14:19:42.157Z</lastmod>
+    <lastmod>2026-11-24T12:58:51.306Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/quick-start</loc>
-    <lastmod>2026-10-21T14:19:42.158Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
@@ -153,172 +153,177 @@
 
   <url>
     <loc>https://docs.z.ai/devpack/resources/memory-mechanism</loc>
-    <lastmod>2026-10-21T14:19:42.159Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.287Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/teamplan</loc>
-    <lastmod>2026-10-16T12:56:55.227Z</lastmod>
+    <lastmod>2026-11-24T12:58:51.306Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/tool/others</loc>
-    <lastmod>2026-10-21T14:19:42.162Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/transition</loc>
-    <lastmod>2026-10-21T14:19:42.154Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/devpack/usage-policy</loc>
-    <lastmod>2026-10-21T14:19:42.164Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.265Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/agents/slide</loc>
-    <lastmod>2026-01-28T15:46:25.445Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/agents/translation</loc>
-    <lastmod>2026-10-21T14:19:42.155Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/agents/video-template</loc>
-    <lastmod>2026-10-21T14:19:42.153Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/capabilities/cache</loc>
-    <lastmod>2026-10-21T14:19:42.163Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/capabilities/function-calling</loc>
-    <lastmod>2026-10-21T14:19:42.165Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/capabilities/stream-tool</loc>
-    <lastmod>2026-10-21T14:19:40.197Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/capabilities/streaming</loc>
-    <lastmod>2026-10-21T14:19:40.200Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/capabilities/struct-output</loc>
-    <lastmod>2026-10-21T14:19:42.161Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.290Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/capabilities/thinking</loc>
-    <lastmod>2026-10-21T14:19:42.152Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/capabilities/thinking-mode</loc>
-    <lastmod>2026-10-21T14:19:42.158Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/develop/http/introduction</loc>
-    <lastmod>2026-10-21T14:19:42.155Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/develop/java/introduction</loc>
-    <lastmod>2026-10-21T14:19:40.199Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/develop/langchain/introduction</loc>
-    <lastmod>2026-10-21T14:19:40.196Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/develop/openai/python</loc>
-    <lastmod>2026-10-21T14:19:40.198Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/develop/python/introduction</loc>
-    <lastmod>2026-10-21T14:19:42.164Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/llm/glm-5.2</loc>
-    <lastmod>2026-10-21T14:19:39.869Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.226Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/llm/glm-5.3</loc>
-    <lastmod>2026-10-21T14:19:39.865Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://docs.z.ai/guides/llm/glm-5.4</loc>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/overview/concept-param</loc>
-    <lastmod>2026-10-21T14:19:39.870Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/overview/migrate-to-glm-new</loc>
-    <lastmod>2026-10-21T14:19:39.866Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/overview/overview</loc>
-    <lastmod>2026-10-21T14:19:39.864Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/overview/pricing</loc>
-    <lastmod>2026-10-21T14:19:39.867Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/overview/quick-start</loc>
-    <lastmod>2026-10-21T14:19:39.834Z</lastmod>
+    <lastmod>2026-12-02T03:55:56.552Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/tools/stream-tool</loc>
-    <lastmod>2026-10-21T14:19:39.835Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.220Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/tools/web-search</loc>
-    <lastmod>2026-10-21T14:19:39.864Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/guides/vlm/glm-5.3-flash</loc>
-    <lastmod>2026-10-21T14:19:39.834Z</lastmod>
+    <lastmod>2026-11-24T12:58:51.306Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/help/faq</loc>
-    <lastmod>2026-10-21T14:19:39.832Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.219Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/legal-agreement/privacy-policy</loc>
-    <lastmod>2026-10-21T14:19:39.866Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/legal-agreement/subscription-terms</loc>
-    <lastmod>2026-10-21T14:19:39.869Z</lastmod>
+    <lastmod>2026-11-02T09:24:26.222Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.z.ai/legal-agreement/terms-of-use</loc>
-    <lastmod>2026-10-21T14:19:39.831Z</lastmod>
+    <lastmod>2026-11-23T09:09:10.248Z</lastmod>
   </url>
 
   <url>

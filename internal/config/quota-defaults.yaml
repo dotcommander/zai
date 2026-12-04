@@ -4,10 +4,10 @@ api:
   coding_base_url: https://api.z.ai/api/coding/paas/v4
   embedding_base_url: ""
   coding_plan: false
-  model: glm-4.7
-  image_model: cogview-4-250304
+  model: glm-5.4
+  image_model: glm-image
   video_model: cogvideox-3
-  vision_model: glm-4.6v
+  vision_model: glm-5.3-flash
   audio_model: glm-asr-2512
   tts_model: glm-tts
   embedding_model: embedding-3

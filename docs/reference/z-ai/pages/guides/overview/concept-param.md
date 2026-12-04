@@ -76,6 +76,7 @@ Default `max_tokens` and maximum supported `max_tokens` for each model:
 
 | Model Code | Default max\_tokens | Maximum max\_tokens |
 | :- | :-: | :-: |
+| glm-5.4 | 65536 | 131072 |
 | glm-5.3 | 65536 | 131072 |
 | glm-5.3-flash | 65536 | 131072 |
 | glm-5.2 | 65536 | 131072 |
@@ -105,7 +106,7 @@ The `thinking` parameter controls whether the model enables "Chain of Thought" f
 Properties:
 
 * `type` (string):
-  * `enabled` (default): Enable chain of thought. `GLM-5.3` and `GLM-5.3-FLASH` use forced thinking. For other models, `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`, while `GLM-4.7` use forced thinking.
+  * `enabled` (default): Enable chain of thought. `GLM-5.3` and `GLM-5.3-Flash` use forced thinking. For other models, `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`, while `GLM-4.7` use forced thinking.
   * `disabled`: Disable chain of thought.
 
 Best Practices:
@@ -132,13 +133,13 @@ Notes:
 
 * The `GLM-5.2` model supports `max`, `xhigh`, `high`, `medium`, `low`, `minimal`, `none`; passing `none` or `minimal` will cause the model to skip thinking; `low` and `medium` will be mapped to `high`; `xhigh` will be mapped to `max`.
 * This parameter only takes effect when `thinking.type` is set to `enabled`.
-* The `GLM-5.3` and `GLM-5.3-FLASH` models only support `max`, `high`, `low`.
+* The `GLM-5.3` and `GLM-5.3-Flash` models only support `max`, `high`, `low`.
 
 ***
 
 ## Related Concepts
 
-> **Token Usage Calculation**
+> [accordion] Token Usage Calculation
 >
 > Tokens are the basic units for model text processing. Usage calculation includes both input and output parts.
 >
@@ -148,20 +149,20 @@ Notes:
 >
 > You can call the `tokenizer` API to estimate the token count of text.
 
-> **Maximum Output Tokens**
+> [accordion] Maximum Output Tokens
 >
 > Maximum Output Tokens refers to the maximum number of tokens a model can generate in a single request. It's different from the `max_tokens` parameter - `max_tokens` is the upper limit you set in your request, while Maximum Output Tokens is the architectural limitation of the model itself.
 >
 > For example, a model's context window might be 8k tokens, but its maximum output capability might be limited to 4k tokens.
 
-> **Context Window**
+> [accordion] Context Window
 >
 > The Context Window refers to the total number of tokens a model can process in a single interaction, including all tokens from both **input text** and **generated text**.
 >
 > * **Importance:** The context window determines how much historical information the model can "remember". If the total length of input and expected output exceeds the model's context window, the model will be unable to process it.
 > * **Note:** Different models have different context window sizes. When conducting long conversations or processing long documents, special attention should be paid to context window limitations.
 
-> **Concurrency Limits**
+> [accordion] Concurrency Limits
 >
 > Concurrency refers to the number of API requests you can initiate simultaneously. This is set by the platform to ensure service stability and fair resource allocation.
 >

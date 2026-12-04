@@ -232,7 +232,8 @@ func TestAdvancedChatOverridesPreserveMessages(t *testing.T) {
 	if err := cmd.Flags().Set("request-json", "-"); err != nil {
 		t.Fatal(err)
 	}
-	cmd.SetIn(strings.NewReader(`{"thinking":{"type":"enabled","extra":9007199254740993},"messages":[{"role":"system","content":"old"},{"role":"assistant","tool_calls":[{"id":"call-1"}]}]}`))
+	// Use a model that supports disabling thinking regardless of the CLI default.
+	cmd.SetIn(strings.NewReader(`{"model":"glm-4.7","thinking":{"type":"enabled","extra":9007199254740993},"messages":[{"role":"system","content":"old"},{"role":"assistant","tool_calls":[{"id":"call-1"}]}]}`))
 	body, err := advancedBody(cmd, nil, "chat")
 	if err != nil {
 		t.Fatal(err)

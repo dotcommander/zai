@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
+	"strings"
 )
 
 // GenerateImage creates an image using the Z.AI image generation API.
@@ -13,15 +15,15 @@ func (c *Client) GenerateImage(ctx context.Context, prompt string, opts ImageOpt
 		return nil, err
 	}
 
+	opts.Model = resolveModel(opts.Model, c.config.ImageModel, "glm-image")
+
 	// Validate options
 	if err := validateImageOptions(opts); err != nil {
 		return nil, fmt.Errorf("invalid image options: %w", err)
 	}
 
-	model := resolveModel(opts.Model, c.config.ImageModel, "cogview-4-250304")
-
 	reqData := ImageGenerationRequest{
-		Model:   model,
+		Model:   opts.Model,
 		Prompt:  prompt,
 		Quality: opts.Quality,
 		Size:    opts.Size,
@@ -33,7 +35,7 @@ func (c *Client) GenerateImage(ctx context.Context, prompt string, opts ImageOpt
 		reqData.Quality = "hd"
 	}
 	if reqData.Size == "" {
-		reqData.Size = "1024x1024"
+		reqData.Size = DefaultImageSize(opts.Model)
 	}
 
 	var imageResp ImageResponse
@@ -57,31 +59,46 @@ func (c *Client) GenerateImage(ctx context.Context, prompt string, opts ImageOpt
 	return &imageResp, nil
 }
 
-// validateImageOptions checks if image options are valid.
+// DefaultImageSize returns the provider's default size for the selected image model.
+func DefaultImageSize(model string) string {
+	if strings.EqualFold(model, "glm-image") {
+		return "1280x1280"
+	}
+	return "1024x1024"
+}
+
+// validateImageOptions applies the provider's geometry constraints per model.
 func validateImageOptions(opts ImageOptions) error {
-	// Validate quality
 	if opts.Quality != "" && opts.Quality != "hd" && opts.Quality != "standard" {
 		return fmt.Errorf("invalid quality: %s (must be 'hd' or 'standard')", opts.Quality)
 	}
+	return ValidateImageSize(opts.Model, opts.Size)
+}
 
-	// Validate size format
-	if opts.Size != "" {
-		supportedSizes := map[string]bool{
-			"1024x1024": true,
-			"1024x768":  true,
-			"768x1024":  true,
-			"512x512":   true,
-			"768x1344":  true,
-			"864x1152":  true,
-			"1344x768":  true,
-			"1152x864":  true,
-			"1440x720":  true,
-			"720x1440":  true,
-		}
-		if !supportedSizes[opts.Size] {
-			return fmt.Errorf("invalid size: %s (supported: 1024x1024, 1024x768, 768x1024, 512x512, 768x1344, 864x1152, 1344x768, 1152x864, 1440x720, 720x1440)", opts.Size)
-		}
+// ValidateImageSize accepts published presets and model-specific custom dimensions.
+func ValidateImageSize(model, size string) error {
+	if size == "" {
+		return nil
 	}
-
+	widthText, heightText, ok := strings.Cut(size, "x")
+	width, widthErr := strconv.Atoi(widthText)
+	height, heightErr := strconv.Atoi(heightText)
+	if !ok || widthErr != nil || heightErr != nil {
+		return fmt.Errorf("invalid size %q: use WIDTHxHEIGHT in pixels", size)
+	}
+	minimum, step, pixels := 512, 16, 1<<21
+	if strings.EqualFold(model, "glm-image") {
+		// The two named widescreen presets are exceptions to the custom size minimum.
+		if size == "1728x960" || size == "960x1728" {
+			return nil
+		}
+		minimum, step, pixels = 1024, 32, 1<<22
+	}
+	// Check dimension bounds before multiplying so malformed input cannot overflow.
+	if width < minimum || height < minimum || width > 2048 || height > 2048 ||
+		width%step != 0 || height%step != 0 || width*height > pixels {
+		return fmt.Errorf("invalid size %q for %s: dimensions must be %d–2048, divisible by %d, with at most %d pixels",
+			size, model, minimum, step, pixels)
+	}
 	return nil
 }

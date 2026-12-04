@@ -1,30 +1,18 @@
 # ZAI
 
-A fast, feature-rich CLI for [Z.AI](https://z.ai) GLM models.
+Use ZAI to work with [Z.AI](https://z.ai) GLM models from the command line.
 
-![ZAI CLI](docs/screenshot.png)
-
-## Features
-
-- **Chat** - Interactive REPL with conversation context
-- **Account quota** - Read Coding Plan usage windows without model generation
-- **Web Search** - Search the web and get AI-summarized results
-- **Web Reader** - Fetch and analyze web content
-- **Image Generation** - AI-enhanced prompts with auto-download
-- **Vision** - Analyze images and extract text
-- **Audio** - Transcribe audio files and YouTube videos
-- **TTS** - Text-to-speech synthesis with multiple voices
-- **Embeddings** - Generate text embedding vectors
-- **Video** - Generate videos from text or images
-- **Pipes** - Full stdin/stdout support for scripting
+![ZAI help with commands, flags, and examples](docs/screenshot.png)
 
 ## Installation
+
+You need Go 1.26.0 or later to install ZAI with Go.
 
 ```bash
 go install github.com/dotcommander/zai@latest
 ```
 
-Or build from source:
+To build ZAI from its source code, run these commands.
 
 ```bash
 git clone https://github.com/dotcommander/zai.git
@@ -32,56 +20,90 @@ cd zai
 go build -o bin/zai .
 ```
 
+The build puts the program in `bin/zai`. Use that path for the examples below if you build from source.
+
 ## Configuration
 
-Set your API key:
+You need a Z.AI API key for requests to the provider. To set the key in your shell, replace `your_api_key` with your key.
 
 ```bash
 export ZAI_API_KEY="your_api_key"
 ```
 
-Or create `~/.config/zai/config.yaml`:
+You can also store the key in a configuration file. Create `~/.config/zai/config.yaml` with your key and model settings.
 
 ```yaml
 api:
   key: "your-api-key"
-  model: "glm-4.7"        # default model
-  coding_plan: true       # use Coding API endpoint
+  model: "glm-5.4"
+  coding_plan: false
 ```
 
-## Usage
+### Models and account access
+
+A new configuration uses these models.
+
+| Task | Default model |
+|------|---------------|
+| Chat | GLM-5.4 |
+| Image analysis | GLM-5.3-Flash |
+| Image generation | GLM-Image |
+
+An existing configuration keeps your model settings. To try GLM-5.4 for one request, run `zai --model glm-5.4 "Explain this change"`.
+
+Use `zai model catalog` to see model features, prices, and plan details offline.
+Use `zai model list --json` to list models from your account, your configuration, and the documentation.
+
+```bash
+zai model catalog
+zai model list --json
+```
+
+Use a Standard API key for standalone API access. Personal and Team Coding Plan keys follow the rules of each plan in supported tools.
+The `--coding` flag selects the Coding API endpoint for chat. For older Compatible keys, the endpoint can affect the cost. [API key and billing rules](https://docs.z.ai/devpack/notice/api-key-management) · [Coding Plan usage policy](https://docs.z.ai/devpack/usage-policy)
 
 ### Account quota
+
+Use `zai usage` to see your Coding Plan usage for each time period. Add `--json` for use in a script.
 
 ```bash
 zai usage
 zai usage --json
 ```
 
-Uses the configured API key and approved HTTPS provider origin only. Quota availability depends on account entitlement and the provider monitoring endpoint; it does not generate a chat response.
+ZAI sends your configured API key only to an approved HTTPS address for the provider. The command reads usage data without a chat request.
+To see your quota, your account must have access and the provider must supply the data.
 
-### Chat
+## Chat
 
 ```bash
-# One-shot
+# Ask one question
 zai "What is the meaning of life?"
 
-# With file context
+# Ask about a file
 zai -f main.go "Review this code"
 
-# Interactive REPL
+# Start a chat session
 zai chat
 
-# With reasoning mode
-zai --think "Solve this step by step"
+# Set the reasoning effort and the response length
+zai --reasoning-effort low --max-tokens 4096 "Explain this algorithm"
 
-# Web search augmented
+# Use earlier reasoning in this chat session
+zai chat --preserve-thinking
+
+# Use web search to answer a question
 zai --search "Latest news on AI"
 ```
 
-In `zai chat -f path`, local file contents are reused within the session until the file identity, size, modification time, or mode changes. Edits that preserve all of those metadata values may remain unseen; restart the session to reload. URL context is not cached by this mechanism.
+During a chat session, ZAI keeps a copy of each local file you add with `-f`.
+ZAI reads the file again if its identity, size, modification time, or permissions change.
+If you edit the file and all four properties stay the same, restart the session to read your changes.
+ZAI does not keep a copy of content from a URL in this file cache.
 
-### Pipes
+### Input from another command
+
+Use a pipe (`|`) to send text from another command to ZAI. Scripts can read the answer from standard output.
 
 ```bash
 cat error.log | zai "What's wrong?"
@@ -89,29 +111,35 @@ git diff | zai "Write a commit message"
 pbpaste | zai "Summarize this"
 ```
 
-### Web
+## Web search and web pages
+
+Use `zai search` to list search results. Use `zai --search` to get an answer based on those results.
+Use `zai reader` to read a web page. ZAI also recognizes a URL in a prompt.
 
 ```bash
-# Search
+# Search the web
 zai search "golang best practices"
 zai search "AI news" -c 5 -r oneWeek
 
 # Read web pages
 zai reader https://example.com
-zai "Summarize https://example.com/article"  # auto-detected
+zai "Summarize https://example.com/article"
 ```
 
-### Image Generation
+## Images
+
+By default, ZAI adds photography details to your prompt and saves the image on your computer.
+Use `--no-enhance` to keep your original prompt.
 
 ```bash
 zai image "a wizard in a library"
-zai image "sunset" --size 1024x1024
+zai image "sunset" --size 1280x1280
 zai image "logo" -o logo.png --no-enhance
 ```
 
-Images are automatically enhanced with professional photography prompts and saved locally.
+### Image analysis
 
-### Vision
+Use `zai vision` to describe an image or read text from it.
 
 ```bash
 zai vision -f photo.jpg
@@ -119,20 +147,27 @@ zai vision -f screenshot.png "What text is here?"
 zai vision -f chart.png "Explain the trends"
 ```
 
-### Audio
+## Audio
+
+Use `zai audio` to convert speech from a file or YouTube video to text.
 
 ```bash
 zai audio -f recording.wav
 zai audio -f podcast.mp3 --vad              # Remove silence
-zai audio --video https://youtu.be/xxx      # YouTube
+zai audio --video https://youtu.be/xxx      # Transcribe a YouTube video
 zai audio -f lecture.wav --hotwords "k8s,docker"
 ```
 
-Supports: .wav, .mp3, .mp4, .m4a, .flac, .aac, .ogg
+ZAI accepts files with the extensions `.wav`, `.mp3`, `.mp4`, `.m4a`, `.flac`, `.aac`, and `.ogg`.
 
-The audio command uses FFmpeg for preprocessing and splitting, `ffprobe` for duration checks on formats other than PCM WAV, and `yt-dlp` for YouTube.
+- FFmpeg prepares the audio and splits long files.
+- `ffprobe` measures the length of files in formats other than PCM WAV.
+- `yt-dlp` downloads the audio from YouTube.
 
-### Text to Speech
+### Text to speech
+
+Use `zai tts` to convert text to speech. The default voice is `tongtong`.
+Other voices include `xiaochen`, `chuichui`, `jam`, `kazi`, `douji`, and `luodo`.
 
 ```bash
 zai tts "Hello, world!"
@@ -140,9 +175,9 @@ zai tts "Welcome" --voice xiaochen
 echo "text" | zai tts --output out.wav
 ```
 
-Voices: tongtong (default), xiaochen, chuichui, jam, kazi, douji, luodo
+## Text embeddings
 
-### Embeddings
+Use `zai embed` to convert text to a list of numbers called an embedding. The command always returns embeddings in JSON.
 
 ```bash
 zai embed "Hello, world!"
@@ -150,9 +185,10 @@ zai embed "sentence one" "sentence two"
 echo "text" | zai embed
 ```
 
-Always outputs JSON embedding vectors.
+## Video
 
-### Video
+Use a text prompt or an image to make a video. For each image, supply a full HTTP or HTTPS URL.
+Video generation takes about 1 to 3 minutes. ZAI saves the video as `zai-video-{timestamp}.mp4`.
 
 ```bash
 zai video "A cat playing"
@@ -160,11 +196,9 @@ zai video -f https://example.com/image.jpg "Animate this"
 zai video -f https://example.com/first.jpg -f https://example.com/last.jpg "transition"
 ```
 
-Image inputs must be absolute HTTP(S) URLs; local image files are unsupported.
+## JSON output
 
-Videos are saved as `zai-video-{timestamp}.mp4`. Generation takes 1-3 minutes.
-
-### JSON Output
+Use `--json` to get output that a script can read.
 
 ```bash
 zai "What is 2+2?" --json
@@ -174,12 +208,13 @@ zai history --json
 
 ## Full API requests
 
-Use `--request-json FILE` (or `-` for stdin) on chat, vision, image,
-video, audio, search, and reader to preserve all request fields and receive
-complete JSON responses with `--json`. Ordinary output extracts text, URLs, or
-task identifiers. Explicitly supplied supported flags override matching
-JSON fields; ordinary flag defaults do not. Positional prompts also override
-matching JSON prompt/message fields.
+The `chat`, `vision`, `image`, `video`, `audio`, `search`, and `reader` commands accept a full JSON request.
+Use `--request-json FILE` to read all request fields from a file. Use `--request-json -` to read them from standard input.
+
+If you set a flag, its value replaces the matching JSON field. Default flag values do not change the request.
+A prompt on the command line replaces the prompt or messages in the request.
+
+Use `--json` to get the full JSON response. The usual output contains the text, URL, or task ID.
 
 ```bash
 zai chat --request-json chat.json --json
@@ -190,55 +225,67 @@ zai tokenize --request-json tokenizer.json
 zai files upload document.pdf --purpose user_data
 ```
 
-`--events` emits SSE events as NDJSON with `event`, `data`, and an optional
-`id`. See [Global API coverage](docs/global-api.md) for all routes, multipart
-requests, async workflows, protocol compatibility limits, and the checked-in
-operation/field inventory. TTS, embeddings, and model convenience commands
-remain available; omission from the current global OpenAPI does not establish
-that their endpoints are unavailable.
+Use `--events` to read server-sent events. ZAI writes one JSON object per line (NDJSON).
+Each object contains `event` and `data`. Some objects also contain `id`.
 
-Discover available MCP tools with `zai mcp search tools`, then invoke one with
-`zai mcp search call TOOL --request-json arguments.json`. See [MCP commands](docs/mcp.md)
-for all four products and local Vision runtime requirements. Chat tool streaming
-is available through `--tool-stream`.
+The API reference lists the routes, operations, and request fields. It also explains multipart requests, background tasks, and protocol limits. [Global API reference](docs/global-api.md)
+
+ZAI also has commands for text to speech, text embeddings, and models. The global OpenAPI specification omits these commands.
+
+### MCP tools
+
+Use `zai mcp search tools` to list the available search tools. Replace `TOOL` with a name from the list.
+
+```bash
+zai mcp search call TOOL --request-json arguments.json
+```
+
+For all four MCP products and the software you need for local Vision tools, see the [MCP command guide](docs/mcp.md).
+In chat, use `--tool-stream` to stream tool calls.
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `chat` | Interactive chat session |
-| `search` | Web search |
-| `reader` | Fetch web content |
-| `image` | Generate images |
-| `video` | Generate videos |
-| `vision` | Analyze images |
-| `audio` | Transcribe audio |
-| `tts` | Text-to-speech synthesis |
+| Command | Task |
+|---------|------|
+| `chat` | Start a chat session |
+| `search` | Search the web |
+| `reader` | Read a web page |
+| `image` | Make an image from text |
+| `video` | Make a video from text or images |
+| `vision` | Analyze an image |
+| `audio` | Convert speech to text |
+| `tts` | Convert text to speech |
 | `embed` | Generate text embeddings |
-| `history` | View chat history |
-| `model` | Model management |
-| `task get` | Retrieve an asynchronous image/video task |
-| `tokenize` | Token counting |
-| `layout` | Document layout parsing |
+| `history` | Read past chat sessions |
+| `model` | List models or set the default model |
+| `usage` | Read your account quota |
+| `task get` | Get the status or result of an image or video task |
+| `tokenize` | Count tokens |
+| `layout` | Read the layout of a document |
 | `files upload` | Upload a file |
-| `agent run/result/conversation` | Agent requests and results |
-| `responses` / `messages` | Protocol compatibility JSON requests |
-| `api` | Execute a registered operation |
-| `mcp vision/search/reader/zread tools/call` | Discover and invoke Coding Plan MCP tools |
+| `agent run/result/conversation` | Send an agent request or read its results |
+| `responses` / `messages` | Send a JSON request in the corresponding API format |
+| `api` | Run a registered API operation |
+| `mcp vision/search/reader/zread tools/call` | List or call Coding Plan MCP tools |
 
 ## Flags
 
-| Flag | Description |
-|------|-------------|
-| `-f, --file` | Include file or URL in prompt |
-| `--search` | Augment with web search |
-| `--think` | Enable reasoning mode |
-| `-C, --coding` | Use Coding API endpoint |
-| `--json` | Output as JSON |
-| `--system` | Custom system prompt |
-| `-v, --verbose` | Show debug info |
+| Flag | Task |
+|------|------|
+| `-f, --file` | Add a file or URL to the prompt |
+| `--search` | Use web search to answer a question |
+| `--think` | Enable reasoning on models that make it optional |
+| `--reasoning-effort` | Set the reasoning effort to `low`, `high`, or `max` on GLM-5.4 and GLM-5.3 models |
+| `--max-tokens` | Set the maximum number of tokens in the response |
+| `--preserve-thinking` | Keep earlier reasoning for use in the same chat session |
+| `-C, --coding` | Use the Coding API endpoint for chat |
+| `--json` | Write the output as JSON |
+| `--system` | Set the system prompt |
+| `-v, --verbose` | Show debug information |
 
-## Shell Completion
+## Shell completion
+
+Run the command for your shell to install command completion.
 
 ```bash
 # Bash
@@ -253,12 +300,7 @@ zai completion fish > ~/.config/fish/completions/zai.fish
 
 ## Documentation
 
-See [docs/documentation.md](docs/documentation.md) for the full documentation index.
-
-## Requirements
-
-- Go 1.26.0+ (the version declared in `go.mod`)
-- Z.AI API key
+For more examples and command details, see the [documentation index](docs/documentation.md).
 
 ## License
 

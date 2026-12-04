@@ -24,6 +24,7 @@ func closeFile(file *os.File) {
 // HistoryEntry represents a single chat, image generation, or web reader history entry.
 type HistoryEntry struct {
 	ID         string      `json:"id,omitempty"`
+	SessionID  string      `json:"session_id,omitempty"`
 	Timestamp  time.Time   `json:"timestamp"`
 	Prompt     string      `json:"prompt"`
 	Response   interface{} `json:"response"` // Support string or complex response
@@ -134,12 +135,23 @@ func (h *FileHistoryStore) GetRecent(limit int) ([]HistoryEntry, error) {
 
 // readHistoryEntries bounds each record while allowing later valid records.
 func readHistoryEntries(input io.Reader) ([]HistoryEntry, error) {
-	reader := bufio.NewReaderSize(input, 64*1024)
 	var entries []HistoryEntry
+	err := walkHistoryEntries(input, func(entry HistoryEntry, _ int64) {
+		entries = append(entries, entry)
+	})
+	return entries, err
+}
+
+// walkHistoryEntries shares bounded, malformed-record handling with session reads.
+// The offset points to the first byte of the original JSONL record.
+func walkHistoryEntries(input io.Reader, visit func(HistoryEntry, int64)) error {
+	reader := bufio.NewReaderSize(input, 64*1024)
 	var record []byte
+	var offset, recordStart int64
 	oversized := false
 	for {
 		fragment, err := reader.ReadSlice('\n')
+		offset += int64(len(fragment))
 		if !oversized {
 			if len(record)+len(fragment) > maxHistoryRecordBytes {
 				oversized = true
@@ -152,20 +164,21 @@ func readHistoryEntries(input io.Reader) ([]HistoryEntry, error) {
 			continue
 		}
 		if err != nil && err != io.EOF {
-			return nil, err
+			return err
 		}
 		if !oversized {
 			line := strings.TrimSpace(string(record))
 			var entry HistoryEntry
 			if line != "" && json.Unmarshal([]byte(line), &entry) == nil {
-				entries = append(entries, entry)
+				visit(entry, recordStart)
 			}
 		}
 		if err == io.EOF {
-			return entries, nil
+			return nil
 		}
 		record = record[:0]
 		oversized = false
+		recordStart = offset
 	}
 }
 

@@ -19,25 +19,28 @@ func (e *APIError) Error() string {
 
 // ChatRequest represents the API request payload.
 type ChatRequest struct {
-	Model       string    `json:"model"`
-	Messages    []Message `json:"messages"`
-	Stream      bool      `json:"stream"`
-	Temperature float64   `json:"temperature,omitempty"`
-	MaxTokens   int       `json:"max_tokens,omitempty"`
-	TopP        float64   `json:"top_p,omitempty"`
-	Thinking    *Thinking `json:"thinking,omitempty"`
+	Model           string    `json:"model"`
+	Messages        []Message `json:"messages"`
+	Stream          bool      `json:"stream"`
+	Temperature     float64   `json:"temperature,omitempty"`
+	MaxTokens       int       `json:"max_tokens,omitempty"`
+	TopP            float64   `json:"top_p,omitempty"`
+	Thinking        *Thinking `json:"thinking,omitempty"`
+	ReasoningEffort string    `json:"reasoning_effort,omitempty"`
 }
 
 // Thinking configures the thinking/reasoning mode.
 // Type: "enabled" or "disabled"
 type Thinking struct {
-	Type string `json:"type"`
+	Type          string `json:"type"`
+	ClearThinking *bool  `json:"clear_thinking,omitempty"`
 }
 
 // Message represents a chat message.
 type Message struct {
-	Role    string `json:"role"`
-	Content string `json:"content"`
+	Role             string `json:"role"`
+	Content          string `json:"content"`
+	ReasoningContent string `json:"reasoning_content,omitempty"`
 }
 
 // ChatResponse represents the API response.
@@ -158,13 +161,18 @@ type WebReaderOptions struct {
 
 // ChatOptions configures chat requests.
 type ChatOptions struct {
-	Model       string   // Override default model
-	Temperature *float64 // Override default temperature
-	MaxTokens   *int     // Override default max tokens
-	TopP        *float64 // Override default top_p
-	Thinking    *bool    // Enable thinking mode
-	WebEnabled  *bool    // Enable web content fetching
-	WebTimeout  *int     // Web fetch timeout in seconds
+	SessionID        string   // Session owning this exchange
+	HistoryPrompt    string   // Original user prompt before search augmentation
+	FilePaths        []string // Ordered file and URL attachments, superseding FilePath when supplied
+	ReasoningEffort  string   // Model reasoning effort override
+	PreserveThinking bool     // Keep exact reasoning in session context
+	Model            string   // Override default model
+	Temperature      *float64 // Override default temperature
+	MaxTokens        *int     // Override default max tokens
+	TopP             *float64 // Override default top_p
+	Thinking         *bool    // Enable thinking mode
+	WebEnabled       *bool    // Enable web content fetching
+	WebTimeout       *int     // Web fetch timeout in seconds
 
 	// Legacy fields for backward compatibility
 	FilePath     string    // Optional file to include in context
@@ -253,12 +261,14 @@ type RetryConfig struct {
 
 // VisionRequest represents a vision/image analysis API request.
 type VisionRequest struct {
-	Model       string          `json:"model"`
-	Messages    []VisionMessage `json:"messages"`
-	Stream      bool            `json:"stream"`
-	Temperature float64         `json:"temperature,omitempty"`
-	MaxTokens   int             `json:"max_tokens,omitempty"`
-	TopP        float64         `json:"top_p,omitempty"`
+	Model           string          `json:"model"`
+	Messages        []VisionMessage `json:"messages"`
+	Stream          bool            `json:"stream"`
+	Temperature     float64         `json:"temperature,omitempty"`
+	MaxTokens       int             `json:"max_tokens,omitempty"`
+	TopP            float64         `json:"top_p,omitempty"`
+	Thinking        *Thinking       `json:"thinking,omitempty"`
+	ReasoningEffort string          `json:"reasoning_effort,omitempty"`
 }
 
 // VisionMessage represents a message in vision API (supports multimodal content).
@@ -281,10 +291,12 @@ type ImageURLContent struct {
 
 // VisionOptions configures vision/analysis requests.
 type VisionOptions struct {
-	Model       string   // Override default model (e.g., "glm-4.6v")
-	Temperature *float64 // Override default temperature
-	MaxTokens   *int     // Override default max tokens
-	TopP        *float64 // Override default top_p
+	Model           string   // Override default model (e.g., "glm-5.3-flash")
+	Temperature     *float64 // Override default temperature
+	MaxTokens       *int     // Override default max tokens
+	TopP            *float64 // Override default top_p
+	Thinking        *bool    // Explicit thinking override
+	ReasoningEffort string   // low, high or max for current GLM models
 }
 
 // TranscriptionResponse represents the audio transcription API response.
@@ -325,8 +337,9 @@ type StreamChoice struct {
 
 // StreamDelta represents the incremental content in a streaming chunk.
 type StreamDelta struct {
-	Role    string `json:"role,omitempty"`
-	Content string `json:"content,omitempty"`
+	Role             string `json:"role,omitempty"`
+	Content          string `json:"content,omitempty"`
+	ReasoningContent string `json:"reasoning_content,omitempty"`
 }
 
 // VideoGenerationRequest represents the video generation API request.

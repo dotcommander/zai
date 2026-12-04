@@ -3,6 +3,8 @@ package cmd
 import (
 	"encoding/json"
 	"fmt"
+	"io"
+	"os"
 	"sort"
 	"time"
 
@@ -23,7 +25,7 @@ var (
 
 var modelListCmd = &cobra.Command{
 	Use:   "list",
-	Short: "List available models from the API",
+	Short: "List account-reported and configured models",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return runModelList()
 	},
@@ -31,7 +33,7 @@ var modelListCmd = &cobra.Command{
 
 func registerModelCmd() {
 	rootCmd.AddCommand(modelCmd)
-	modelCmd.AddCommand(modelListCmd)
+	modelCmd.AddCommand(modelListCmd, newModelCatalogCommand(), newModelInspectCommand(), newModelSetDefaultCommand())
 
 	modelListCmd.Flags().BoolVar(&modelJSON, "json", false, "Output in JSON format")
 }
@@ -91,7 +93,7 @@ func collectConfiguredModels() []configuredModel {
 
 func printModelListTable(apiModels []app.Model, configured []configuredModel) {
 	// Chat models from API
-	fmt.Println("Models (from API):")
+	fmt.Println("Models reported by account API:")
 	fmt.Println("───────────────────────")
 	if len(apiModels) == 0 {
 		fmt.Println("  (none)")
@@ -114,18 +116,25 @@ func printModelListTable(apiModels []app.Model, configured []configuredModel) {
 			fmt.Printf("  %-28s  %s\n", m.ID, m.Type)
 		}
 	}
+	fmt.Println("\nRun zai model catalog for documented models, capabilities and pricing.")
 }
 
 func printModelListJSON(apiModels interface{}, configured []configuredModel) error {
+	return writeModelListJSON(os.Stdout, apiModels, configured)
+}
+
+func writeModelListJSON(out io.Writer, apiModels interface{}, configured []configuredModel) error {
 	output := map[string]interface{}{
 		"chat_models":       apiModels,
 		"configured_models": configured,
 		"timestamp":         time.Now().Format(time.RFC3339),
+		"documented_models": documentedModels(),
+		"catalog":           documentedCatalogMetadata(),
 	}
 	data, err := json.MarshalIndent(output, "", "  ")
 	if err != nil {
 		return fmt.Errorf("failed to marshal JSON: %w", err)
 	}
-	fmt.Println(string(data))
-	return nil
+	_, err = fmt.Fprintln(out, string(data))
+	return err
 }

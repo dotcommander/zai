@@ -56,7 +56,7 @@ Creates a new client with injected dependencies.
 cfg := app.ClientConfig{
     APIKey:  "your-api-key",
     BaseURL: "https://api.z.ai/api/paas/v4",
-    Model:   "glm-4.7",
+    Model:   "glm-5.4",
     Timeout: 60 * time.Second,
 }
 logger := app.NewLogger(false)
@@ -201,7 +201,7 @@ Saves a completed stream exchange to history. Call after streaming completes wit
 func (c *Client) Vision(ctx context.Context, prompt string, imageBase64 string, opts VisionOptions) (string, error)
 ```
 
-Analyzes an image using the vision model (glm-4.6v).
+Analyzes an image using the configured vision model (default `glm-5.3-flash`).
 
 **Parameters:**
 
@@ -223,7 +223,7 @@ Analyzes an image using the vision model (glm-4.6v).
 
 ```go
 response, err := client.Vision(ctx, "What text is in this image?", base64Data, app.VisionOptions{
-    Model: "glm-4.6v",
+    Model: "glm-5.3-flash",
 })
 ```
 

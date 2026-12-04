@@ -6,14 +6,14 @@ import "github.com/charmbracelet/lipgloss"
 // Centralizes color definitions and style configuration.
 type Theme struct {
 	// Colors
-	Primary lipgloss.Color
-	Success lipgloss.Color
-	Error   lipgloss.Color
-	Subtle  lipgloss.Color
-	Accent  lipgloss.Color
-	White   lipgloss.Color
-	Gold    lipgloss.Color
-	Dark    lipgloss.Color
+	Primary lipgloss.TerminalColor
+	Success lipgloss.TerminalColor
+	Error   lipgloss.TerminalColor
+	Subtle  lipgloss.TerminalColor
+	Accent  lipgloss.TerminalColor
+	White   lipgloss.TerminalColor
+	Gold    lipgloss.TerminalColor
+	Dark    lipgloss.TerminalColor
 
 	// Common styles
 	Title     lipgloss.Style
@@ -43,21 +43,20 @@ type Theme struct {
 // DefaultTheme returns the default theme with Z.AI colors.
 func DefaultTheme() *Theme {
 	t := &Theme{
-		// Colors
-		Primary: lipgloss.Color("#7D56F4"),
-		Success: lipgloss.Color("#73F59F"),
-		Error:   lipgloss.Color("#FF6B6B"),
-		Subtle:  lipgloss.Color("#626262"),
-		Accent:  lipgloss.Color("#00D4FF"),
-		White:   lipgloss.Color("#FAFAFA"),
-		Gold:    lipgloss.Color("#FFD700"),
-		Dark:    lipgloss.Color("#444444"),
+		Primary: lipgloss.AdaptiveColor{Light: "#126458", Dark: "#83DCC6"},
+		Success: lipgloss.AdaptiveColor{Light: "#126458", Dark: "#83DCC6"},
+		Error:   lipgloss.AdaptiveColor{Light: "#A03128", Dark: "#FFA59A"},
+		Subtle:  lipgloss.AdaptiveColor{Light: "#535F65", Dark: "#A0ACB3"},
+		Accent:  lipgloss.AdaptiveColor{Light: "#315E85", Dark: "#9CCAF0"},
+		White:   lipgloss.NoColor{},
+		Gold:    lipgloss.AdaptiveColor{Light: "#825414", Dark: "#EAC084"},
+		Dark:    lipgloss.AdaptiveColor{Light: "#8D9D9B", Dark: "#526765"},
 	}
 
 	// Build styles from colors
 	t.Title = lipgloss.NewStyle().
 		Bold(true).
-		Foreground(t.White).
+		Foreground(lipgloss.AdaptiveColor{Light: "#FFFFFF", Dark: "#102824"}).
 		Background(t.Primary).
 		Padding(0, 1)
 
@@ -99,10 +98,9 @@ func DefaultTheme() *Theme {
 		Foreground(t.Accent)
 
 	t.Description = lipgloss.NewStyle().
-		Foreground(lipgloss.Color("#AAAAAA"))
+		Foreground(t.White)
 
 	t.Example = lipgloss.NewStyle().
-		Italic(true).
 		Foreground(t.Gold)
 
 	// Search result styles

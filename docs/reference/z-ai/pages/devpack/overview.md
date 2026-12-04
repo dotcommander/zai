@@ -12,41 +12,41 @@ The plan can be applied to agent tools such as ZCode, Claude Code, Codex, OpenCo
 
 ### Coding
 
-> **Natural Language Programming**
+> [accordion] Natural Language Programming
 >
 > Describe requirements in plain language to automatically generate plans, write code, debug issues, and ensure smooth execution.
 
-> **Intelligent Code Completion**
+> [accordion] Intelligent Code Completion
 >
 > Get real-time, context-aware completion suggestions that reduce manual typing and significantly improve productivity.
 
-> **Code Debugging & Repair**
+> [accordion] Code Debugging & Repair
 >
 > Input error messages or descriptions to automatically analyze your codebase, locate problems, and provide fixes.
 
-> **Codebase Q\&A**
+> [accordion] Codebase Q\&A
 >
 > Ask questions about your team’s codebase anytime, maintain global understanding, and receive precise answers with external data integration.
 
-> **Automated Task Handling**
+> [accordion] Automated Task Handling
 >
 > Automatically fix lint issues, resolve merge conflicts, and generate release notes—allowing developers to stay focused on core logic.
 
 ### Office Work
 
-> **Deep Search & Research**
+> [accordion] Deep Search & Research
 >
 > Cross-source intelligent retrieval and information synthesis, delivering structured research reports fast—so every decision is backed by evidence.
 
-> **Business Data Analysis**
+> [accordion] Business Data Analysis
 >
 > Upload multi-dimensional business data to automatically generate visual charts, along with in-depth business insights and operational recommendations.
 
-> **Creative Ideation & Brainstorming**
+> [accordion] Creative Ideation & Brainstorming
 >
 > Break through mental boundaries and spark inspiration from multiple angles, turning vague ideas into actionable plans — fast.
 
-> **Automated Task Execution**
+> [accordion] Automated Task Execution
 >
 > Autonomously run complex workflows end to end, from instruction to delivery — cutting repetitive work and freeing up time for what matters.
 
@@ -61,8 +61,7 @@ The plan can be applied to agent tools such as ZCode, Claude Code, Codex, OpenCo
 
 ### Supported Models
 
-* All plans support **GLM-5.3**, GLM-5.3-Flash.
-* Requests for GLM-5.2/GLM-5.1 will be automatically routed to GLM-5.3, requests for GLM-4.7 will automatically be routed to GLM-5.3-Flash.
+* All plans support **GLM-5.4**, GLM-5.3 and GLM-5.3-Flash.
 
 ### Usage Instruction
 
@@ -107,7 +106,14 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit.
 
   <tbody>
     <tr>
-      <td rowSpan="2">Model</td>
+      <td rowSpan="3">Model</td>
+      <td>GLM-5.4</td>
+      <td>4.6</td>
+      <td>1.1</td>
+      <td>16</td>
+    </tr>
+
+    <tr>
       <td>GLM-5.3</td>
       <td>6.9</td>
       <td>1.7</td>
@@ -117,9 +123,9 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit.
     <tr>
       <td>GLM-5.3-Flash\
       (Including MCP for visual understanding)</td>
-      <td>2.3</td>
-      <td>0.56</td>
-      <td>8</td>
+      <td>~~2.3~~ 1.15</td>
+      <td>~~0.56~~ 0.28</td>
+      <td>~~8~~ 4</td>
     </tr>
 
     <tr>
@@ -152,47 +158,138 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit.
 >
 > **Peak hours**: Monday to Friday, 14:00–18:00 Singapore Standard Time (UTC+8).
 
+> [!NOTE]
+>
+> **Limited-Time Offer:** From November 24 to December 24, all usage of GLM-5.3-Flash will be charged at 50% of the original quota consumption rate, effectively doubling your available quota.
+
 #### Estimated Token Allowance
 
 Token usage varies depending on the cache hit rate, as shown below:
 
-| Cache Hit Rate | Model | Lite (M Tokens/week) | Pro (M Tokens/week) | Max (M Tokens/week) |
-| :-: | :-: | :-: | :-: | :-: |
-| 95% | GLM‑5.3 | 48–97 | 290–580 | 676–1,352 |
-| 95% | GLM‑5.3‑Flash | 146～292 | 877–1,755 | 2,047–4,095 |
-| 96% | GLM‑5.3 | 50–99 | 297–595 | 694–1,387 |
-| 96% | GLM‑5.3‑Flash | 150–300 | 900–1,801 | 2,101–4,202 |
-| 98% | GLM‑5.3 | 52–104 | 313–627 | 731–1,463 |
-| 98% | GLM‑5.3‑Flash | 158–317 | 950–1,900 | 2,217–4,433 |
+<table>
+  <thead>
+    <tr>
+      <th>Cache Hit Rate</th>
+      <th>Model</th>
+      <th>Lite \
+      (M Tokens/week)</th>
+      <th>Pro \
+      (M Tokens/week)</th>
+      <th>Max \
+      (M Tokens/week)</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.4</td>
+      <td>72–146</td>
+      <td>440–870</td>
+      <td>1,014–2,028</td>
+    </tr>
+
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.3</td>
+      <td>48–97</td>
+      <td>290–580</td>
+      <td>676–1,352</td>
+    </tr>
+
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~146～292~~\
+      292～584</td>
+      <td>~~877–1,755~~\
+      1,754–3,510</td>
+      <td>~~2,047–4,095~~\
+      4,094–8,190</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.4</td>
+      <td>75–149</td>
+      <td>446–893</td>
+      <td>1,041–2,081</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.3</td>
+      <td>50–99</td>
+      <td>297–595</td>
+      <td>694–1,387</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~150–300~~\
+      300–600</td>
+      <td>~~900–1,801~~\
+      1,800–3,602</td>
+      <td>~~2,101–4,202~~\
+      4,202–8,404</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.4</td>
+      <td>78–156</td>
+      <td>470–941</td>
+      <td>1,097–2,195</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.3</td>
+      <td>52–104</td>
+      <td>313–627</td>
+      <td>731–1,463</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~158–317~~\
+      316–634</td>
+      <td>~~950–1,900~~\
+      1,900–3,800</td>
+      <td>~~2,217–4,433~~\
+      4,434–8,866</td>
+    </tr>
+  </tbody>
+</table>
 
 **How the Range Is Calculated**
 
 * Maximum token allowance: All usage occurs during off-peak hours and is charged at 0.5× the standard credit rate.
 * Minimum token allowance: All usage occurs during peak hours and is charged at 1× the standard credit rate.
 
-**By fully utilizing the off-peak discounts, you can save up to 92% compared with pay-as-you-go calls to the GLM-5.3 standard API**
-
 ### Exclusive MCP Access
 
-> **[Vision Understanding](https://docs.z.ai/devpack/mcp/vision-mcp-server.md)**
+> [card] [Vision Understanding](https://docs.z.ai/devpack/mcp/vision-mcp-server.md)
 
-> **[Web Search](https://docs.z.ai/devpack/mcp/search-mcp-server.md)**
+> [card] [Web Search](https://docs.z.ai/devpack/mcp/search-mcp-server.md)
 
-> **[Web Reader](https://docs.z.ai/devpack/mcp/reader-mcp-server.md)**
+> [card] [Web Reader](https://docs.z.ai/devpack/mcp/reader-mcp-server.md)
 
-> **[Zread](https://docs.z.ai/devpack/mcp/zread-mcp-server.md)**
+> [card] [Zread](https://docs.z.ai/devpack/mcp/zread-mcp-server.md)
 
 ## Next Steps
 
-> **[Quick Start](https://docs.z.ai/devpack/quick-start.md)**
+> [card] [Quick Start](https://docs.z.ai/devpack/quick-start.md)
 >
 > Get up and running in minutes — from subscribing to the plan to using it in your agent tools.
 
-> **[Usage Policy](https://docs.z.ai/devpack/usage-policy.md)**
+> [card] [Usage Policy](https://docs.z.ai/devpack/usage-policy.md)
 >
 > Learn about account usage rules, rate limits, refund policies, and other important guidelines.
 
-> **[FAQ](https://docs.z.ai/devpack/faq.md)**
+> [card] [FAQ](https://docs.z.ai/devpack/faq.md)
 >
 > Find answers to common questions about subscriptions, promotions, and using the plan.
 

@@ -19,10 +19,12 @@ type turnTokenMsg struct {
 }
 
 type streamDoneMsg struct {
-	turn  uint64
-	model string
-	input string
-	usage app.Usage
+	turn          uint64
+	model         string
+	input         string
+	requestPrompt string
+	usage         app.Usage
+	assistant     app.Message
 }
 
 type streamErrMsg struct {
@@ -69,14 +71,14 @@ func launchStream(ctx context.Context, client *app.Client, input string, opts ap
 			close(sc.tokens)
 			return nil
 		}
-		drainStream(ctx, reader, sc, input)
+		drainStream(ctx, reader, sc, input, input)
 		return nil
 	}
 }
 
 // drainStream pumps tokens from reader into sc.tokens in a goroutine,
 // then sends the done message. Caller must not close sc.tokens.
-func drainStream(ctx context.Context, reader *app.StreamReader, sc streamChans, input string) {
+func drainStream(ctx context.Context, reader *app.StreamReader, sc streamChans, input, requestPrompt string) {
 	go func() {
 		// The request context or reader completion terminates this producer.
 		terminal := tea.Msg(streamDoneMsg{turn: sc.turn, model: reader.Model(), input: input})
@@ -92,7 +94,7 @@ func drainStream(ctx context.Context, reader *app.StreamReader, sc streamChans, 
 			token, err := reader.Next()
 			if err != nil {
 				if errors.Is(err, io.EOF) {
-					terminal = streamDoneMsg{turn: sc.turn, model: reader.Model(), input: input, usage: reader.StreamUsage()}
+					terminal = streamDoneMsg{turn: sc.turn, model: reader.Model(), input: input, requestPrompt: requestPrompt, usage: reader.StreamUsage(), assistant: reader.AssistantMessage()}
 				} else {
 					terminal = streamErrMsg{turn: sc.turn, err: err}
 				}
@@ -132,7 +134,7 @@ func launchSearchAugmentedStream(ctx context.Context, client *app.Client, input 
 			close(sc.tokens)
 			return nil
 		}
-		drainStream(ctx, reader, sc, messageToSend)
+		drainStream(ctx, reader, sc, input, messageToSend)
 		return nil
 	}
 }

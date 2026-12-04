@@ -109,17 +109,20 @@ func Load() (*Config, error) {
 	return &cfg, nil
 }
 
-// SetDefaults sets default values
+// DefaultChatModel is used when neither configuration nor the environment selects a model.
+const DefaultChatModel = "glm-5.4"
+
+// SetDefaults sets default values.
 func SetDefaults() {
 	SetQuotaDefaults()
 	viper.SetDefault("api.base_url", "https://api.z.ai/api/paas/v4")
 	viper.SetDefault("api.coding_base_url", "https://api.z.ai/api/coding/paas/v4")
 	viper.SetDefault("api.embedding_base_url", "")
 	viper.SetDefault("api.coding_plan", false)
-	viper.SetDefault("api.model", "glm-4.7")
-	viper.SetDefault("api.image_model", "cogview-4-250304")
+	viper.SetDefault("api.model", DefaultChatModel)
+	viper.SetDefault("api.image_model", "glm-image")
 	viper.SetDefault("api.video_model", "cogvideox-3")
-	viper.SetDefault("api.vision_model", "glm-4.6v")
+	viper.SetDefault("api.vision_model", "glm-5.3-flash")
 	viper.SetDefault("api.audio_model", "glm-asr-2512")
 	viper.SetDefault("api.tts_model", "glm-tts")
 	viper.SetDefault("api.embedding_model", "embedding-3")

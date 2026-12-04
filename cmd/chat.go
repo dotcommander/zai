@@ -26,7 +26,7 @@ var chatCmd = &cobra.Command{
 	Short: "Start interactive chat session (REPL)",
 	Long: `Start an interactive chat session with Z.AI.
 
-The -f flag loads a file into context for the entire session.
+Repeat -f to attach files and URLs in order for the entire session.
 
 Examples:
 	 zai chat                    # Start REPL
@@ -48,6 +48,9 @@ func registerChatCmd() {
 // falls back to raw streaming for non-TTY (pipes).
 func runChatREPL() error {
 	client, baseOpts, searchEnabled := initializeChatOptions()
+	if err := app.ValidateChatOptions(baseOpts.Model, baseOpts); err != nil {
+		return err
+	}
 	if value := strings.TrimSpace(viper.GetString("system")); value != "" {
 		resolved, _, err := resolveSystemPrompt(value)
 		if err != nil {
@@ -70,13 +73,17 @@ func runChatREPL() error {
 func initializeChatOptions() (*app.Client, app.ChatOptions, bool) {
 	client := newClient()
 	baseOpts := app.DefaultChatOptions()
-	baseOpts.FilePath = viper.GetString("file")
-	client.EnableSessionFileReuse(baseOpts.FilePath)
-	baseOpts.Model = strings.TrimSpace(chatModelFlag)
-	if baseOpts.Model == "" {
-		baseOpts.Model = viper.GetString("api.model")
+	baseOpts.FilePaths = configuredAttachments()
+	client.EnableSessionFileReuse(baseOpts.FilePaths...)
+	baseOpts.Model = effectiveChatModel(chatModelFlag)
+	baseOpts.SessionID = app.NewSessionID()
+	if viper.GetBool("verbose") {
+		for _, path := range baseOpts.FilePaths {
+			fmt.Fprintf(os.Stderr, "File: %s\n", path)
+		}
 	}
 	baseOpts.Think = viper.GetBool("think")
+	applyChatSettings(&baseOpts)
 
 	systemVal := strings.TrimSpace(viper.GetString("system"))
 	if systemVal != "" {
@@ -110,6 +117,7 @@ func runChatREPLRaw(client *app.Client, baseOpts app.ChatOptions, searchEnabled 
 		local := strings.TrimPrefix(input, "/")
 		switch local {
 		case "clear":
+			baseOpts.SessionID = app.NewSessionID()
 			chatCtx = nil
 			sessionHist = nil
 			continue
@@ -120,7 +128,7 @@ func runChatREPLRaw(client *app.Client, baseOpts app.ChatOptions, searchEnabled 
 			fmt.Println((&chatModel{sessionHist: sessionHist}).historyText())
 			continue
 		case "context":
-			fmt.Println((&chatModel{chatCtx: chatCtx}).contextText())
+			fmt.Println((&chatModel{chatCtx: chatCtx, opts: baseOpts}).contextText())
 			continue
 		}
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -172,10 +180,10 @@ func runChatREPLRaw(client *app.Client, baseOpts app.ChatOptions, searchEnabled 
 			continue
 		}
 		response := reader.FullContent()
-		client.SaveStreamToHistory(messageToSend, response, reader.StreamUsage(), reader.Model())
+		client.SaveSessionTurn(opts.SessionID, input, response, reader.StreamUsage(), reader.Model())
 		chatCtx = append(chatCtx,
 			app.Message{Role: "user", Content: messageToSend},
-			app.Message{Role: "assistant", Content: response},
+			reader.AssistantMessage(),
 		)
 		if len(chatCtx) > 20 {
 			chatCtx = chatCtx[2:]

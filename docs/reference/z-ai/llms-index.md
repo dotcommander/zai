@@ -1,6 +1,6 @@
 # Overview - Z.AI DEVELOPER DOCUMENT
 
-> Use GLM models like GLM-5.3 & GLM-5.3-FLASH for AI coding in Claude Code, Kilo Code, Cline, OpenCode, Clawdbot/OpenClaw and more. Plans from $18/month—fast, reliable code generation and tool use for daily dev work.
+> Use GLM models like GLM-5.4, GLM-5.3, GLM-5.3-Flash, GLM-5.3-FlashX, GLM-5.3-FlashX-Legal, GLM-5.2 & GLM-5-Turbo for AI coding in Claude Code, Kilo Code, Cline, OpenCode, Clawdbot/OpenClaw and more. Plans from $18/month—fast, reliable code generation and tool use for daily dev work.
 
 - [Quick Start](https://docs.z.ai/guides/overview/quick-start.md)
 - [Overview](https://docs.z.ai/guides/overview/overview.md)
@@ -11,7 +11,8 @@
 - [Official Java SDK](https://docs.z.ai/guides/develop/java/introduction.md)
 - [OpenAI Python SDK](https://docs.z.ai/guides/develop/openai/python.md)
 - [LangChain Integration](https://docs.z.ai/guides/develop/langchain/introduction.md)
-- [Migrate to GLM-5.3](https://docs.z.ai/guides/overview/migrate-to-glm-new.md)
+- [Migrate to GLM-5.4](https://docs.z.ai/guides/overview/migrate-to-glm-new.md)
+- [GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4.md)
 - [GLM-5.3-Flash/FlashX](https://docs.z.ai/guides/vlm/glm-5.3-flash.md)
 - [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3.md)
 - [GLM-5.2](https://docs.z.ai/guides/llm/glm-5.2.md)

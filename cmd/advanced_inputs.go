@@ -1,15 +1,18 @@
 package cmd
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 
+	"github.com/dotcommander/zai/internal/app"
 	"github.com/dotcommander/zai/internal/app/fileutil"
 )
 
@@ -23,9 +26,13 @@ func advancedChatInputs(cmd *cobra.Command, args []string, body map[string]json.
 			text = f.Value.String()
 		}
 	}
-	file := ""
+	var files []string
 	if f := cmd.Flag("file"); f != nil && f.Changed {
-		file = f.Value.String()
+		if f.Value.Type() == "stringArray" {
+			files, _ = cmd.Flags().GetStringArray("file")
+		} else {
+			files = []string{f.Value.String()}
+		}
 	}
 	systemValue := ""
 	if f := cmd.Flag("system"); f != nil && f.Changed {
@@ -34,7 +41,7 @@ func advancedChatInputs(cmd *cobra.Command, args []string, body map[string]json.
 		systemValue = viper.GetString("system")
 	}
 	systemStdin := systemValue == "-" || systemValue == "/dev/stdin"
-	fileStdin := file == "-" || file == "/dev/stdin"
+	fileStdin := slices.Contains(files, "-") || slices.Contains(files, "/dev/stdin")
 	stdin, err := readAdvancedInputStdin(cmd, source, systemStdin, fileStdin)
 	if err != nil {
 		return err
@@ -58,10 +65,10 @@ func advancedChatInputs(cmd *cobra.Command, args []string, body map[string]json.
 		messages = replaceAdvancedSystemMessages(messages, systemValue)
 	}
 	var message json.RawMessage
-	if cmd == visionCmd && file != "" {
-		message, err = advancedVisionMessage(file, text, fileStdin)
+	if cmd == visionCmd && len(files) > 0 {
+		message, err = advancedVisionMessage(files[0], text, fileStdin)
 	} else {
-		message, err = advancedTextMessage(text, file, stdin, systemStdin, fileStdin)
+		message, err = advancedTextMessage(cmd.Context(), text, files, stdin, systemStdin, fileStdin)
 	}
 	if err != nil {
 		return err
@@ -138,21 +145,32 @@ func readAdvancedContextFile(file string) (string, error) {
 	return string(raw), nil
 }
 
-func advancedTextMessage(text, file, stdin string, systemStdin, fileStdin bool) (json.RawMessage, error) {
-	if file != "" {
+func advancedTextMessage(ctx context.Context, text string, files []string, stdin string, systemStdin, fileStdin bool) (json.RawMessage, error) {
+	var content strings.Builder
+	if stdin != "" && !systemStdin && !fileStdin {
+		fmt.Fprintf(&content, "<stdin>\n%s\n</stdin>\n\n", stdin)
+	}
+	for _, file := range files {
 		data := stdin
-		if !fileStdin {
+		switch {
+		case file == "-" || file == "/dev/stdin":
+		case strings.HasPrefix(file, "https://") || strings.HasPrefix(file, "http://"):
+			response, err := newClientWithoutHistory().FetchWebContent(ctx, file, &app.WebReaderOptions{ReturnFormat: "markdown"})
+			if err != nil {
+				return nil, fmt.Errorf("fetch URL %s: %w", file, err)
+			}
+			data = response.ReaderResult.Content
+		default:
 			var err error
 			data, err = readAdvancedContextFile(file)
 			if err != nil {
 				return nil, err
 			}
 		}
-		text = "<file>\n" + data + "\n</file>\n\n" + text
+		fmt.Fprintf(&content, "<file>\n%s\n</file>\n\n", data)
 	}
-	if stdin != "" && !systemStdin && !fileStdin {
-		text = "<stdin>\n" + stdin + "\n</stdin>\n\n" + text
-	}
+	content.WriteString(text)
+	text = content.String()
 	if text == "" {
 		return nil, nil
 	}
@@ -161,22 +179,72 @@ func advancedTextMessage(text, file, stdin string, systemStdin, fileStdin bool) 
 }
 
 func applyAdvancedThinking(cmd *cobra.Command, body map[string]json.RawMessage) error {
-	if f := cmd.Flag("think"); f != nil && f.Changed {
+	var model string
+	_ = json.Unmarshal(body["model"], &model)
+	source, _ := cmd.Flags().GetString("request-json")
+	opts := app.ChatOptions{}
+	if source == "" {
+		applyChatSettings(&opts)
+	}
+	changed := func(name string) bool { f := cmd.Flag(name); return f != nil && f.Changed }
+	if changed("reasoning-effort") {
+		opts.ReasoningEffort, _ = cmd.Flags().GetString("reasoning-effort")
+	}
+	if changed("max-tokens") {
+		n, _ := cmd.Flags().GetInt("max-tokens")
+		opts.MaxTokens = &n
+	}
+	if changed("think") {
 		enabled, _ := cmd.Flags().GetBool("think")
-		kind := "disabled"
-		if enabled {
-			kind = "enabled"
+		opts.Thinking = &enabled
+	}
+	if changed("preserve-thinking") {
+		opts.PreserveThinking, _ = cmd.Flags().GetBool("preserve-thinking")
+	}
+	if source == "" && app.RequiresThinking(model) {
+		if err := app.ValidateChatOptions(model, opts); err != nil {
+			return err
 		}
-		thinking := make(map[string]json.RawMessage)
-		if raw := body["thinking"]; len(raw) > 0 {
-			if err := json.Unmarshal(raw, &thinking); err != nil || thinking == nil {
-				return fmt.Errorf("thinking must be an object")
+		policy := app.ChatParameters(model, opts)
+		for name, value := range map[string]any{"thinking": policy.Thinking, "reasoning_effort": policy.ReasoningEffort,
+			"max_tokens": policy.MaxTokens, "temperature": policy.Temperature, "top_p": policy.TopP} {
+			if _, ok := body[name]; !ok {
+				body[name], _ = json.Marshal(value)
 			}
 		}
-		thinking["type"], _ = json.Marshal(kind)
-		raw, _ := json.Marshal(thinking)
-		body["thinking"] = raw
+		return nil
 	}
+	editThinking := opts.Thinking != nil || changed("preserve-thinking") || opts.PreserveThinking
+	if !editThinking && opts.ReasoningEffort == "" {
+		return app.ValidateChatOptions(model, opts)
+	}
+
+	thinking := make(map[string]json.RawMessage)
+	if raw := body["thinking"]; len(raw) > 0 {
+		if err := json.Unmarshal(raw, &thinking); err != nil || thinking == nil {
+			return fmt.Errorf("thinking must be an object")
+		}
+		if opts.Thinking == nil && (opts.PreserveThinking || opts.ReasoningEffort != "") && string(thinking["type"]) == `"disabled"` {
+			enabled := false
+			opts.Thinking = &enabled
+		}
+	}
+	if err := app.ValidateChatOptions(model, opts); err != nil {
+		return err
+	}
+	if !editThinking {
+		return nil
+	}
+	switch {
+	case opts.Thinking != nil && !*opts.Thinking:
+		thinking["type"] = json.RawMessage(`"disabled"`)
+	case opts.Thinking != nil || opts.PreserveThinking || thinking["type"] == nil:
+		thinking["type"] = json.RawMessage(`"enabled"`)
+	}
+	if changed("preserve-thinking") || opts.PreserveThinking {
+		thinking["clear_thinking"], _ = json.Marshal(!opts.PreserveThinking)
+	}
+	body["thinking"], _ = json.Marshal(thinking)
 	return nil
 }
 

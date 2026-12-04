@@ -10,13 +10,13 @@
 
 ## Latest Models
 
-> **[GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3.md)**
+> [card] [GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4.md)
 >
-> **Flagship Model**
+> **Loop Transformer Flagship**
 >
-> * Open-source SOTA coding capabilities, emerging cybersecurity capabilities.
+> * Stronger Generalized Coding with 2–3T-class intelligence.
 
-> **[GLM-5.3-Flash](https://docs.z.ai/guides/vlm/glm-5.3-flash.md)**
+> [card] [GLM-5.3-Flash](https://docs.z.ai/guides/vlm/glm-5.3-flash.md)
 >
 > **Native Multimodal Model**
 >
@@ -28,6 +28,7 @@ The following are Z.ai’s core models, covering a comprehensive range of use ca
 
 | Model | Strength | Language | Context | Resource |
 | :- | :- | :- | :- | :- |
+| GLM-5.4 | Advanced generalized coding with loop transformer | English & Chinese | 1M | [Guide](https://docs.z.ai/guides/llm/glm-5.4.md) [API Reference](https://docs.z.ai/api-reference/llm/chat-completion.md) |
 | GLM-5.3-Flash | Delivering frontier intelligence at radically lower cost | English & Chinese | 1M | [Guide](https://docs.z.ai/guides/vlm/glm-5.3-flash.md) [API Reference](https://docs.z.ai/api-reference/llm/chat-completion.md) |
 | GLM-5.3-FlashX | Delivering inference speeds of 200 tokens/s | English & Chinese | 1M | [Guide](https://docs.z.ai/guides/vlm/glm-5.3-flash.md) [API Reference](https://docs.z.ai/api-reference/llm/chat-completion.md) |
 | GLM-5.3 | Claude Fable 5-level coding and agent capabilities  Stronger in long-horizon, complex tasks | English & Chinese | 1M | [Guide](https://docs.z.ai/guides/llm/glm-5.3.md) [API Reference](https://docs.z.ai/api-reference/llm/chat-completion.md) |
@@ -36,13 +37,13 @@ The following are Z.ai’s core models, covering a comprehensive range of use ca
 >
 > If you need to get pricing information, please go directly to [Pricing](https://docs.z.ai/guides/overview/pricing.md).
 
-> **Other Models, Agents and Tools**
+> [accordion] Other Models, Agents and Tools
 >
 > To help you find the best fit for your use case, we've created a table outlining the core features and strengths of each model in the Z.AI family.
 >
-> ### Text Models
+> ### Language Models
 >
-> Our model matrix includes text models with built-in reasoning capabilities, as well as vision-language models (VLMs) that extend the same reasoning power to multimodal understanding.
+> Our model matrix includes Language Models with built-in reasoning capabilities, as well as vision-language models (VLMs) that extend the same reasoning power to multimodal understanding.
 >
 > | Model | Strength | Language | Context | Resource |
 > | :- | :- | :- | :- | :- |

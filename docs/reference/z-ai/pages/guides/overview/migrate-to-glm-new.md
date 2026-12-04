@@ -2,11 +2,11 @@
 > Fetch the complete documentation index at: https://docs.z.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Migrate to GLM-5.3
+# Migrate to GLM-5.4
 
-This guide explains how to migrate your calls from GLM-5.2 or other earlier models to our latest flagship model GLM-5.3, covering samminpling parameter differences, streaming tool calls, reasoning\_effort parameter, and other key points.
+This guide explains how to migrate your calls from GLM-5.2 or other earlier models to our latest flagship model GLM-5.4, covering samminpling parameter differences, streaming tool calls, reasoning\_effort parameter, and other key points.
 
-## GLM-5.3 Features
+## GLM-5.4 Features
 
 * Context and output: Maximum context 1M, maximum output 128K.
 * Support for streaming output during tool calling process (`tool_stream=true`), real-time retrieval of tool call parameters.
@@ -16,25 +16,25 @@ This guide explains how to migrate your calls from GLM-5.2 or other earlier mode
 
 ## Migration Checklist
 
-* [ ] Update model identifier to `glm-5.3`
+* [ ] Update model identifier to `glm-5.4`
 * [ ] Sampling parameters: `temperature` default value `1.0`, `top_p` default value `0.95`, recommend choosing only one for tuning
 * [ ] Deep thinking: Forced `thinking={ type: "enabled" }` for complex reasoning/coding
 * [ ] Control reasoning effort: Configure `reasoning_effort` to decide between `low` (light thinking), `high` (enhanced thinking), or `max` (deep thinking, default)
 * [ ] Streaming response: Enable `stream=true` and properly handle `delta.reasoning_content` and `delta.content`
 * [ ] Streaming tool calls: Enable `stream=true` and `tool_stream=true` and stream-concatenate `delta.tool_calls[*].function.arguments`
-* [ ] Maximum output and context: Set `max_tokens` appropriately (GLM-5.3 maximum output 128K, context 1M)
+* [ ] Maximum output and context: Set `max_tokens` appropriately (GLM-5.4 maximum output 128K, context 1M)
 * [ ] Development environment verification: Conduct use case testing and regression, focus on randomness, latency, parameter completeness in tool streams
 
 ## Start Migration
 
 ### 1. Update Model Identifier
 
-* Update `model` to `glm-5.3`.
+* Update `model` to `glm-5.4`.
 
 ```python theme={null}
 resp = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[{"role": "user", "content": "Briefly describe the advantages of GLM-5.3"}]
+    model="glm-5.4",
+    messages=[{"role": "user", "content": "Briefly describe the advantages of GLM-5.4"}]
 )
 ```
 
@@ -47,14 +47,14 @@ resp = client.chat.completions.create(
 ```python theme={null}
 # Plan A: Use temperature (recommended)
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Write a more creative brand introduction"}],
     temperature=1.0
 )
 
 # Plan B: Use top_p
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Generate more stable technical documentation"}],
     top_p=0.8
 )
@@ -62,12 +62,12 @@ resp = client.chat.completions.create(
 
 ### 3. Deep Thinking (Forced)
 
-* GLM-5.3 continues to support deep thinking capability, which is forced on by default and returns an error if disabled.
+* GLM-5.4 continues to support deep thinking capability, which is forced on by default and returns an error if disabled.
 * Recommended to enable for complex reasoning and coding tasks:
 
 ```python theme={null}
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Design a three-tier microservice architecture for me"}],
     thinking={"type": "enabled"}
 )
@@ -77,7 +77,7 @@ resp = client.chat.completions.create(
 
 ```python theme={null}
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Design a three-tier microservice architecture for me"}],
     thinking={"type": "enabled"},
     reasoning_effort="max"
@@ -86,13 +86,13 @@ resp = client.chat.completions.create(
 
 ### 4. Streaming Output and Tool Calls (Optional)
 
-* GLM-5.3 supports real-time streaming construction and output during tool calling process, disabled by default (`False`), requires enabling both:
+* GLM-5.4 supports real-time streaming construction and output during tool calling process, disabled by default (`False`), requires enabling both:
   * `stream=True`: Enable streaming output for responses
   * `tool_stream=True`: Enable streaming output for tool call parameters
 
 ```python theme={null}
 response = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "How's the weather in Beijing"}],
     tools=[
         {
@@ -174,19 +174,19 @@ See: [Tool Streaming Output Documentation](https://docs.z.ai/guides/tools/stream
 
 ## More Resources
 
-> **[Concept Parameters](https://docs.z.ai/guides/overview/concept-param.md)**
+> [card] [Concept Parameters](https://docs.z.ai/guides/overview/concept-param.md)
 >
 > Common model parameter concepts and sampling recommendations
 
-> **[Tool Streaming Output](https://docs.z.ai/guides/tools/stream-tool.md)**
+> [card] [Tool Streaming Output](https://docs.z.ai/guides/tools/stream-tool.md)
 >
 > View tool streaming output usage details
 
-> **[API Reference](https://docs.z.ai/api-reference/introduction.md)**
+> [card] [API Reference](https://docs.z.ai/api-reference/introduction.md)
 >
 > View complete API documentation
 
-> **[Technical Support](https://z.ai/consultation)**
+> [card] [Technical Support](https://z.ai/consultation)
 >
 > Get technical support and help
 

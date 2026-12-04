@@ -1,0 +1,48 @@
+zai  chat with Z.AI models                               v0.9.2
+
+USAGE
+  zai [flags] [prompt]
+  zai <command> [flags] [args]
+  … | zai [flags] [prompt]
+
+SESSION
+  chat                    interactive REPL
+  history                 list / replay past sessions
+  model                   list, inspect, set default
+
+RETRIEVE
+  search                  web search, raw results
+  reader                  fetch URL as markdown
+
+GENERATE
+  image                   text → image
+  video                   text → video
+
+ANALYZE
+  vision                  image → text
+  audio                   audio → transcript
+
+FLAGS
+  -f, --file <path|url>   attach file or URL (repeatable)
+  -s, --search            ground answer in web results
+  -t, --think             enable reasoning
+  -C, --coding            use coding endpoint
+  -m, --model <id>        override model  [default: $ZAI_MODEL]
+      --json              emit JSON to stdout
+  -v, --verbose           debug to stderr
+  -V, --version           print version
+  -h, --help              this help
+
+EXAMPLES
+  $ zai "explain quantum computing"
+  $ zai -f main.go "review this"
+  $ zai -s "latest AI news"
+  $ git diff | zai -C "write a commit message"
+
+ENV
+  ZAI_API_KEY             API key for provider calls
+  ZAI_MODEL               default model
+  NO_COLOR                disable color
+
+zai <command> -h for command help
+zai help all for all commands and flags

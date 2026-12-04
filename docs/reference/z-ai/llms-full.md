@@ -1,3 +1,9 @@
+# Overview - Z.AI DEVELOPER DOCUMENT
+
+> This file is very large and may be truncated. For an index of this content, please refer to https://docs.z.ai/llms.txt instead.
+
+> Use GLM models like GLM-5.4, GLM-5.3, GLM-5.3-Flash, GLM-5.3-FlashX, GLM-5.3-FlashX-Legal, GLM-5.2 & GLM-5-Turbo for AI coding in Claude Code, Kilo Code, Cline, OpenCode, Clawdbot/OpenClaw and more. Plans from $18/month—fast, reliable code generation and tool use for daily dev work.
+
 # Agent Chat
 Source: https://docs.z.ai/api-reference/agents/agent
 
@@ -8,15 +14,11 @@ General Translation: General Translation API provides large model-based multilin
 
  GLM Slide/Poster Agent: An intelligent creation agent built for working people and creators. It goes beyond traditional engineering-style assembly tools—supporting one-click generation of slides or posters from natural language instructions. By natively integrating content generation with layout aesthetics and design conventions, it helps you quickly produce polished, professional-grade materials while lowering design barriers and boosting creative efficiency.
 
-
-
 # Conversation History
 Source: https://docs.z.ai/api-reference/agents/agent-conversation
 
 POST /v1/agents/conversation
 This endpoint is used to query the agent conversation history.Only support slides_glm_agent
-
-
 
 # File Upload
 Source: https://docs.z.ai/api-reference/agents/file-upload
@@ -37,12 +39,8 @@ Source: https://docs.z.ai/api-reference/agents/get-async-result
 POST /v1/agents/async-result
 This endpoint is used to query the result of an asynchronous request.
 
-
-
 # Errors
 Source: https://docs.z.ai/api-reference/api-code
-
-
 
 When calling the API, the response code consists of two parts: the outer layer is the HTTP status code, and the inner layer is the business error code defined by Z.AI in the response body, which provides a more detailed error description.
 
@@ -125,15 +123,11 @@ Source: https://docs.z.ai/api-reference/audio/audio-transcriptions
 POST /paas/v4/audio/transcriptions
 Use the [GLM-ASR-2512](/guides/audio/glm-asr-2512) model to transcribe audio files into text, supporting multiple languages and real-time streaming transcription.
 
-
-
 # Generate Image
 Source: https://docs.z.ai/api-reference/image/generate-image
 
 POST /paas/v4/images/generations
 Use [GLM-Image](/guides/image/glm-image) series models to generate high-quality images from text prompts. Through quick and accurate understanding of user text descriptions, `AI` image expression becomes more precise and personalized.
-
-
 
 # Generate Image(Async)
 Source: https://docs.z.ai/api-reference/image/generate-image-async
@@ -141,20 +135,14 @@ Source: https://docs.z.ai/api-reference/image/generate-image-async
 POST /paas/v4/async/images/generations
 Use the [GLM-Image](/guides/image/glm-image) series models to generate high-quality images from text prompts. Through quick and accurate understanding of user text descriptions, `AI` image expression becomes more precise and personalized. Only supports `GLM-Image` model.
 
-
-
 # Retrieve Result
 Source: https://docs.z.ai/api-reference/image/get-image-status
 
 GET /paas/v4/async-result/{id}
 This endpoint is used to query the result of an asynchronous request.
 
-
-
 # Introduction
 Source: https://docs.z.ai/api-reference/introduction
-
-
 
 > [!NOTE]
 >
@@ -199,255 +187,255 @@ If you purchase an [API usage bundle](https://z.ai/usage-bundles) for a model, w
 
 ## Call Examples
 
-**cURL**
+> [tab] cURL
+>
+> ```bash theme={null}
+> curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
+> -H "Content-Type: application/json" \
+> -H "Accept-Language: en-US,en" \
+> -H "Authorization: Bearer YOUR_API_KEY" \
+> -d '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "system",
+>             "content": "You are a helpful AI assistant."
+>         },
+>         {
+>             "role": "user",
+>             "content": "Hello, please introduce yourself."
+>         }
+>     ],
+>     "temperature": 1.0,
+>     "stream": true
+> }'
+> ```
 
-```bash theme={null}
-curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
--H "Content-Type: application/json" \
--H "Accept-Language: en-US,en" \
--H "Authorization: Bearer YOUR_API_KEY" \
--d '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "system",
-            "content": "You are a helpful AI assistant."
-        },
-        {
-            "role": "user",
-            "content": "Hello, please introduce yourself."
-        }
-    ],
-    "temperature": 1.0,
-    "stream": true
-}'
-```
+> [tab] Official Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Usage Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key="YOUR_API_KEY")
+>
+> # Create chat completion request
+> response = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a helpful AI assistant."
+>         },
+>         {
+>             "role": "user",
+>             "content": "Hello, please introduce yourself."
+>         }
+>     ]
+> )
+>
+> # Get response
+> print(response.choices[0].message.content)
+> ```
 
-**Official Python SDK**
+> [tab] Official Java SDK
+>
+> **Install SDK**
+>
+> **Maven**
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>ai.z.openapi</groupId>
+>     <artifactId>zai-sdk</artifactId>
+>     <version>0.3.5</version>
+> </dependency>
+> ```
+>
+> **Gradle (Groovy)**
+>
+> ```groovy theme={null}
+> implementation 'ai.z.openapi:zai-sdk:0.3.5'
+> ```
+>
+> **Usage Example**
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+> import ai.z.openapi.service.model.*;
+> import java.util.Arrays;
+>
+> public class QuickStart {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         ZaiClient client = ZaiClient.builder().ofZAI()
+>             .apiKey("YOUR_API_KEY")
+>             .build();
+>
+>         // Create chat completion request
+>         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
+>             .model("glm-5.4")
+>             .messages(Arrays.asList(
+>                 ChatMessage.builder()
+>                     .role(ChatMessageRole.USER.value())
+>                     .content("Hello, who are you?")
+>                     .build()
+>             ))
+>             .stream(false)
+>             .build();
+>
+>         // Send request
+>         ChatCompletionResponse response = client.chat().createChatCompletion(request);
+>
+>         // Get response
+>         System.out.println(response.getData().getChoices().get(0).getMessage().getContent());
+>     }
+> }
+> ```
 
-**Install SDK**
+> [tab] OpenAI Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install or upgrade to latest version
+> pip install --upgrade 'openai>=1.0'
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> python -c "import openai; print(openai.__version__)"
+> ```
+>
+> **Usage Example**
+>
+> ```python theme={null}
+> from openai import OpenAI
+>
+> client = OpenAI(
+>     api_key="your-Z.AI-api-key",
+>     base_url="https://api.z.ai/api/paas/v4/"
+> )
+>
+> completion = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {"role": "system", "content": "You are a smart and creative novelist"},
+>         {"role": "user", "content": "Please write a short fairy tale story as a fairy tale master"}
+>     ]
+> )
+>
+> print(completion.choices[0].message.content)
+> ```
 
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
+> [tab] OpenAI NodeJs SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install or upgrade to latest version
+> npm install openai
+>
+> # Or using yarn
+> yarn add openai
+> ```
+>
+> **Usage Example**
+>
+> ```javascript theme={null}
+> import OpenAI from "openai";
+>
+> const client = new OpenAI({
+>     apiKey: "your-Z.AI-api-key",
+>     baseURL: "https://api.z.ai/api/paas/v4/"
+> });
+>
+> async function main() {
+>     const completion = await client.chat.completions.create({
+>         model: "glm-5.4",
+>         messages: [
+>             { role: "system", content: "You are a helpful AI assistant." },
+>             { role: "user", content: "Hello, please introduce yourself." }
+>         ]
+>     });
+>
+>     console.log(completion.choices[0].message.content);
+> }
+>
+> main();
+> ```
 
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Usage Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key="YOUR_API_KEY")
-
-# Create chat completion request
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a helpful AI assistant."
-        },
-        {
-            "role": "user",
-            "content": "Hello, please introduce yourself."
-        }
-    ]
-)
-
-# Get response
-print(response.choices[0].message.content)
-```
-
-**Official Java SDK**
-
-**Install SDK**
-
-**Maven**
-
-```xml theme={null}
-<dependency>
-    <groupId>ai.z.openapi</groupId>
-    <artifactId>zai-sdk</artifactId>
-    <version>0.3.5</version>
-</dependency>
-```
-
-**Gradle (Groovy)**
-
-```groovy theme={null}
-implementation 'ai.z.openapi:zai-sdk:0.3.5'
-```
-
-**Usage Example**
-
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-import ai.z.openapi.service.model.*;
-import java.util.Arrays;
-
-public class QuickStart {
-    public static void main(String[] args) {
-        // Initialize client
-        ZaiClient client = ZaiClient.builder().ofZAI()
-            .apiKey("YOUR_API_KEY")
-            .build();
-
-        // Create chat completion request
-        ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
-            .messages(Arrays.asList(
-                ChatMessage.builder()
-                    .role(ChatMessageRole.USER.value())
-                    .content("Hello, who are you?")
-                    .build()
-            ))
-            .stream(false)
-            .build();
-
-        // Send request
-        ChatCompletionResponse response = client.chat().createChatCompletion(request);
-
-        // Get response
-        System.out.println(response.getData().getChoices().get(0).getMessage().getContent());
-    }
-}
-```
-
-**OpenAI Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install or upgrade to latest version
-pip install --upgrade 'openai>=1.0'
-```
-
-**Verify Installation**
-
-```python theme={null}
-python -c "import openai; print(openai.__version__)"
-```
-
-**Usage Example**
-
-```python theme={null}
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="your-Z.AI-api-key",
-    base_url="https://api.z.ai/api/paas/v4/"
-)
-
-completion = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {"role": "system", "content": "You are a smart and creative novelist"},
-        {"role": "user", "content": "Please write a short fairy tale story as a fairy tale master"}
-    ]
-)
-
-print(completion.choices[0].message.content)
-```
-
-**OpenAI NodeJs SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install or upgrade to latest version
-npm install openai
-
-# Or using yarn
-yarn add openai
-```
-
-**Usage Example**
-
-```javascript theme={null}
-import OpenAI from "openai";
-
-const client = new OpenAI({
-    apiKey: "your-Z.AI-api-key",
-    baseURL: "https://api.z.ai/api/paas/v4/"
-});
-
-async function main() {
-    const completion = await client.chat.completions.create({
-        model: "glm-5.3",
-        messages: [
-            { role: "system", content: "You are a helpful AI assistant." },
-            { role: "user", content: "Hello, please introduce yourself." }
-        ]
-    });
-
-    console.log(completion.choices[0].message.content);
-}
-
-main();
-```
-
-**OpenAI Java SDK**
-
-**Install SDK**
-
-**Maven**
-
-```xml theme={null}
-<dependency>
-    <groupId>com.openai</groupId>
-    <artifactId>openai-java</artifactId>
-    <version>2.20.1</version>
-</dependency>
-```
-
-**Gradle (Groovy)**
-
-```groovy theme={null}
-implementation 'com.openai:openai-java:2.20.1'
-```
-
-**Usage Example**
-
-```java theme={null}
-import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.models.chat.completions.ChatCompletion;
-import com.openai.models.chat.completions.ChatCompletionCreateParams;
-
-public class QuickStart {
-    public static void main(String[] args) {
-        // Initialize client
-        OpenAIClient client = OpenAIOkHttpClient.builder()
-            .apiKey("your-Z.AI-api-key")
-            .baseUrl("https://api.z.ai/api/paas/v4/")
-            .build();
-
-        // Create chat completion request
-        ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-            .addSystemMessage("You are a helpful AI assistant.")
-            .addUserMessage("Hello, please introduce yourself.")
-            .model("glm-5.3")
-            .build();
-
-        // Send request and get response
-        ChatCompletion chatCompletion = client.chat().completions().create(params);
-        Object response = chatCompletion.choices().get(0).message().content();
-
-        System.out.println(response);
-    }
-}
-```
+> [tab] OpenAI Java SDK
+>
+> **Install SDK**
+>
+> **Maven**
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>com.openai</groupId>
+>     <artifactId>openai-java</artifactId>
+>     <version>2.20.1</version>
+> </dependency>
+> ```
+>
+> **Gradle (Groovy)**
+>
+> ```groovy theme={null}
+> implementation 'com.openai:openai-java:2.20.1'
+> ```
+>
+> **Usage Example**
+>
+> ```java theme={null}
+> import com.openai.client.OpenAIClient;
+> import com.openai.client.okhttp.OpenAIOkHttpClient;
+> import com.openai.models.chat.completions.ChatCompletion;
+> import com.openai.models.chat.completions.ChatCompletionCreateParams;
+>
+> public class QuickStart {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         OpenAIClient client = OpenAIOkHttpClient.builder()
+>             .apiKey("your-Z.AI-api-key")
+>             .baseUrl("https://api.z.ai/api/paas/v4/")
+>             .build();
+>
+>         // Create chat completion request
+>         ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
+>             .addSystemMessage("You are a helpful AI assistant.")
+>             .addUserMessage("Hello, please introduce yourself.")
+>             .model("glm-5.4")
+>             .build();
+>
+>         // Send request and get response
+>         ChatCompletion chatCompletion = client.chat().completions().create(params);
+>         Object response = chatCompletion.choices().get(0).message().content();
+>
+>         System.out.println(response);
+>     }
+> }
+> ```
 
 
 # Chat Completion
@@ -456,12 +444,8 @@ Source: https://docs.z.ai/api-reference/llm/chat-completion
 POST /paas/v4/chat/completions
 Create a chat completion model that generates AI replies for given conversation messages. It supports multimodal inputs (text, images, audio, video, file), offers configurable parameters (like temperature, max tokens, tool use), and supports both streaming and non-streaming output modes.
 
-
-
 # Rate Limits
 Source: https://docs.z.ai/api-reference/rate-limit
-
-
 
 
 
@@ -471,15 +455,11 @@ Source: https://docs.z.ai/api-reference/tools/layout-parsing
 POST /paas/v4/layout_parsing
 Use the [GLM-OCR](/guides/vlm/glm-ocr) model to parse the layout of documents and images and extract text content. Support OCR recognition of images and PDF documents, returning detailed layout information and visualization results.
 
-
-
 # Tokenizer
 Source: https://docs.z.ai/api-reference/tools/tokenizer
 
 POST /paas/v4/tokenizer
 `Tokenizer` is used to split text into `tokens` recognizable by the model and calculate the count. It receives user input text, processes it through the model for tokenization, and finally returns the corresponding `token` count. It is suitable for text length evaluation, model input estimation, dialogue context truncation, cost calculation, etc.
-
-
 
 # Web Reader
 Source: https://docs.z.ai/api-reference/tools/web-reader
@@ -487,15 +467,11 @@ Source: https://docs.z.ai/api-reference/tools/web-reader
 POST /paas/v4/reader
 Reads and parses the content of the specified URL. Supports selectable return formats, cache control, image retention, and summary options.
 
-
-
 # Web Search
 Source: https://docs.z.ai/api-reference/tools/web-search
 
 POST /paas/v4/web_search
 The [Web Search](/guides/tools/web-search) is a specialized search engine for large language models. Building upon traditional search engine capabilities like web crawling and ranking, it enhances intent recognition to return results better suited for LLM processing (including webpage titles, URLs, summaries, site names, favicons etc.).
-
-
 
 # Generate Video(Async)
 Source: https://docs.z.ai/api-reference/video/generate-video
@@ -503,20 +479,14 @@ Source: https://docs.z.ai/api-reference/video/generate-video
 POST /paas/v4/videos/generations
 CogVideoX is a video generation large model developed by Z.AI, equipped with powerful video generation capabilities. Simply inputting text or images allows for effortless video creation.
 
-
-
 # Retrieve Result
 Source: https://docs.z.ai/api-reference/video/get-video-status
 
 GET /paas/v4/async-result/{id}
 This endpoint is used to query the result of an asynchronous request.
 
-
-
 # Invite Friends, Get Credits
 Source: https://docs.z.ai/devpack/credit-campaign-rules
-
-
 
 > [!TIP]
 >
@@ -610,15 +580,12 @@ Inviting users (hereinafter "Inviter") can earn the following Credits rewards af
 # Coding Tool Helper
 Source: https://docs.z.ai/devpack/extension/coding-tool-helper
 
-
-
 > [!TIP]
 >
-> **One-Click Install Assistant** \\
->
-> A command-line assistant that helps GLM Coding Plan users centrally manage and configure CLI tools such as Claude Code.
+> **One-Click Install Assistant** \
+> &#xA;A command-line assistant that helps GLM Coding Plan users centrally manage and configure CLI tools such as Claude Code.
 
-**NPM Package**: [@z\_ai/coding-helper](https://www.npmjs.com/package/@z_ai/coding-helper) \
+**NPM Package**: [@z_ai/coding-helper](https://www.npmjs.com/package/@z_ai/coding-helper) \
 **Prerequisite**: [Node.js >= v18.0.0](https://nodejs.org/en/download/)
 
 ## Tool Overview
@@ -635,27 +602,27 @@ The current coding tools supported are:
 
 ## Key Features
 
-> **Interactive Wizard**
+> [card] Interactive Wizard
 >
 > Friendly setup guidance
 
-> **Plan Integration**
+> [card] Plan Integration
 >
 > Connect GLM Plan to your preferred coding tools
 
-> **Tool Management**
+> [card] Tool Management
 >
 > Automatically detect, install, and configure coding tools
 
-> **MCP Configuration**
+> [card] MCP Configuration
 >
 > Easily manage MCP services
 
-> **Local Storage**
+> [card] Local Storage
 >
 > Secure local storage configuration
 
-> **I18n Support**
+> [card] I18n Support
 >
 > Interfaces support multiple languages
 
@@ -670,31 +637,31 @@ Get your API Key from [Personal Coding Plan > Plan Overview](https://z.ai/manage
 Prerequisite: You need [Node.js 18+ or newer](https://nodejs.org/en/download/) \
 Choose either installation method below.
 
-**Method 1 (Recommended: npx on demand)**
-
-Best for occasional users—no global install required. Run via npx to start instantly.
-
-```shell theme={null}
-## Run Coding Tool Helper directly in the terminal
-npx @z_ai/coding-helper
-```
-
-**Method 2 (Global install for frequent use)**
-
-Ideal for heavy users. Install globally, then launch with `coding-helper` or `chelper`.
-
-> [!TIP]
+> [tab] Method 1 (Recommended: npx on demand)
 >
-> If `npm install` fails with `permission denied`, add sudo (macOS/Linux) or run the terminal as administrator (Windows).\
-> Example: `sudo npm install -g @z_ai/coding-helper` \
-> Alternatively, simply use npx: `npx @z_ai/coding-helper`
+> Best for occasional users—no global install required. Run via npx to start instantly.
+>
+> ```shell theme={null}
+> ## Run Coding Tool Helper directly in the terminal
+> npx @z_ai/coding-helper
+> ```
 
-```shell theme={null}
-## Install @z_ai/coding-helper globally
-npm install -g @z_ai/coding-helper
-## Then run coding-helper or chelper
-coding-helper
-```
+> [tab] Method 2 (Global install for frequent use)
+>
+> Ideal for heavy users. Install globally, then launch with `coding-helper` or `chelper`.
+>
+> > [!TIP]
+> >
+> > If `npm install` fails with `permission denied`, add sudo (macOS/Linux) or run the terminal as administrator (Windows).\
+> > Example: `sudo npm install -g @z_ai/coding-helper` \
+> > Alternatively, simply use npx: `npx @z_ai/coding-helper`
+>
+> ```shell theme={null}
+> ## Install @z_ai/coding-helper globally
+> npm install -g @z_ai/coding-helper
+> ## Then run coding-helper or chelper
+> coding-helper
+> ```
 
 **3. Complete the wizard**
 
@@ -734,7 +701,7 @@ coding-helper --version              # Show version
 
 If issues arise, run `coding-helper doctor` first for a health check.
 
-> **Network error, please check your connection**
+> [accordion] Network error, please check your connection
 >
 > **Issue:** When saving or validating the API KEY or performing other network operations, you may see network errors such as `Network Error`.
 >
@@ -749,7 +716,7 @@ If issues arise, run `coding-helper doctor` first for a health check.
 > export HTTPS_PROXY=http://your.proxy.server:port
 > ```
 
-> **Network timeout**
+> [accordion] Network timeout
 >
 > **Issue:** When running or installing the coding tools, timeout or other network timeout errors appear.
 >
@@ -757,7 +724,7 @@ If issues arise, run `coding-helper doctor` first for a health check.
 >
 > 1. Check the network connection or configure a proxy.
 
-> **Insufficient permissions EACCES: permission denied**
+> [accordion] Insufficient permissions EACCES: permission denied
 >
 > **Issue:** `npm install -g` throws EACCES: permission denied.
 >
@@ -768,7 +735,7 @@ If issues arise, run `coding-helper doctor` first for a health check.
 > 3. Start directly via `npx @z_ai/coding-helper`.
 > 4. Use nvm to manage Node.js versions and avoid global permission issues.
 
-> **Incorrect plugin status in the Claude Code Marketplace**
+> [accordion] Incorrect plugin status in the Claude Code Marketplace
 >
 > **Issue:** While using the Claude Code Marketplace, the plugin status is incorrect (e.g., it shows “not installed” even though it is already installed).
 >
@@ -776,7 +743,7 @@ If issues arise, run `coding-helper doctor` first for a health check.
 >
 > 1. Run `claude update` to upgrade Claude Code to version 2.0.70 or later.
 
-> **API Key invalid**
+> [accordion] API Key invalid
 >
 > **Issue:** API Key reported as invalid.
 >
@@ -785,7 +752,7 @@ If issues arise, run `coding-helper doctor` first for a health check.
 > 1. Confirm the API Key was copied correctly.
 > 2. Check that the associated account has sufficient balance.
 
-> **Connection timeout**
+> [accordion] Connection timeout
 >
 > **Issue:** Service connection timed out.
 >
@@ -799,13 +766,11 @@ If issues arise, run `coding-helper doctor` first for a health check.
 # FAQ
 Source: https://docs.z.ai/devpack/faq
 
-
-
 ## GLM Coding Plan Details
 
 **Q: Which models are supported by GLM Coding Plan? How can I switch between them?**
 
-**A:** All plans support GLM-5.3, GLM-5.3-Flash.
+**A:** All plans support GLM-5.4, GLM-5.3 and GLM-5.3-Flash.
 
 > [!NOTE]
 >
@@ -1002,20 +967,17 @@ For example: If a plan costs 100 USD, and your friend gets a 50% first-order dis
 * API endpoint for Claude Code and Goose is：`https://api.z.ai/api/anthropic`
 * API endpoint for other tools is: `https://api.z.ai/api/coding/paas/v4`
 
-3. Only the following two models can be called: GLM-5.3, GLM-5.3-Flash. For detailed instructions, please refer to:
+3. Only the following three models can be called: GLM-5.4, GLM-5.3, GLM-5.3-Flash. For detailed instructions, please refer to:
    [https://docs.z.ai/devpack/overview](https://docs.z.ai/devpack/overview)
 
 
 # How to Switch Models
 Source: https://docs.z.ai/devpack/latest-model
 
-
-
 > [!TIP]
 >
-> **GLM-5.3 & GLM-5.3-Flash Now Live** \\
->
-> The GLM Coding Plan now supports the latest GLM-5.3 and GLM-5.3-Flash models for all users (Max, Pro, and Lite), and you can switch between models within your preferred Coding Agent.
+> **GLM-5.4 Now Live** \
+> &#xA;The GLM Coding Plan now supports the latest GLM-5.4 model for all users (Max, Pro, and Lite), and you can switch between models within your preferred Coding Agent.
 
 ## Before You Start
 
@@ -1026,67 +988,67 @@ This is a model-switching guide for existing GLM Coding Plan users—not an onbo
    * **Claude Code / Goose** (Anthropic-compatible): `https://api.z.ai/api/anthropic`
    * **Codex**: `https://api.z.ai/api/v1`
    * **Other OpenAI-compatible tools**: `https://api.z.ai/api/coding/paas/v4`
-3. **Verified that your tool can successfully call an existing GLM model** (for example, `glm-5.3` or `glm-5.3-flash`). If a basic call fails, please resolve that first.
+3. **Verified that your tool can successfully call an existing GLM model** (for example,`glm-5.3-flash`). If a basic call fails, please resolve that first.
 
 ## Switching Models in Claude Code
 
 ### Step 1: Update the default configuration
 
-**macOS**
-
-* Method 1: In the terminal, run `vim ~/.claude/settings.json` to open and edit the file. When you're done, press Esc, type `:wq`, and save your changes.
-* Method 2: In Finder, choose Go → Go to Folder, then enter `~/.claude/settings.json` to locate and edit the configuration file.
-
-**Windows**
-
-The user-level Claude Code settings file is located at:
-
-`%USERPROFILE%\.claude\settings.json`
-
-To create or open it in PowerShell:
-
-```powershell theme={null}
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude"
-notepad "$env:USERPROFILE\.claude\settings.json"
-```
-
-> [!TIP]
+> [tab] macOS
 >
-> If you use Git Bash or WSL, the path resolution may differ. Make sure the file is read by the same Claude Code installation you launch.
+> * Method 1: In the terminal, run `vim ~/.claude/settings.json` to open and edit the file. When you're done, press Esc, type `:wq`, and save your changes.
+> * Method 2: In Finder, choose Go → Go to Folder, then enter `~/.claude/settings.json` to locate and edit the configuration file.
 
-**Linux / WSL**
-
-The user-level Claude Code settings file is located at:
-
-`~/.claude/settings.json`
-
-To create or open it:
-
-```bash theme={null}
-mkdir -p ~/.claude
-${EDITOR:-nano} ~/.claude/settings.json
-```
-
-> [!TIP]
+> [tab] Windows
 >
-> If you are using WSL alongside native Windows Claude Code, the configuration file locations may differ. Make sure you edit the file used by the Claude Code installation you actually launch.
+> The user-level Claude Code settings file is located at:
+>
+> `%USERPROFILE%\.claude\settings.json`
+>
+> To create or open it in PowerShell:
+>
+> ```powershell theme={null}
+> New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude"
+> notepad "$env:USERPROFILE\.claude\settings.json"
+> ```
+>
+> > [!TIP]
+> >
+> > If you use Git Bash or WSL, the path resolution may differ. Make sure the file is read by the same Claude Code installation you launch.
 
-To use GLM-5.3-FLASH, add or replace the following environment variables in `settings.json`. **Do not replace the entire file** if it already contains other fields —only add or update the keys shown below.
+> [tab] Linux / WSL
+>
+> The user-level Claude Code settings file is located at:
+>
+> `~/.claude/settings.json`
+>
+> To create or open it:
+>
+> ```bash theme={null}
+> mkdir -p ~/.claude
+> ${EDITOR:-nano} ~/.claude/settings.json
+> ```
+>
+> > [!TIP]
+> >
+> > If you are using WSL alongside native Windows Claude Code, the configuration file locations may differ. Make sure you edit the file used by the Claude Code installation you actually launch.
+
+To use GLM-5.4, add or replace the following environment variables in `settings.json`. **Do not replace the entire file** if it already contains other fields —only add or update the keys shown below.
 
 ```json theme={null}
 {
   "env": {
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5.3-flash[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.3-flash[1m]",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.3-flash[1m]"
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5.4[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.4[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.4[1m]"
   }
 }
 ```
 
 #### Enable 1M Context
 
-To enable GLM 1M context, add the `[1m]` suffix to the model name (e.g., `glm-5.3-flash[1m]`) and configure the compression window size parameter `"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"`.
+To enable GLM 1M context, add the `[1m]` suffix to the model name (e.g., `glm-5.4[1m]`) and configure the compression window size parameter `"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"`.
 
 If Claude Code reports that the model with the `[1m]` suffix does not exist, please upgrade Claude Code to the latest version and try again.
 
@@ -1118,9 +1080,7 @@ In a Claude Code session, type the `/effort` command to switch thinking intensit
 Open a terminal and run `claude`, then type `/status`. Verify:
 
 1. **Settings source** shows your `~/.claude/settings.json`.
-2. **Model** shows `glm-5.3-flash` or `glm-5.3-flash[1m]`.
-
-![Description](https://cdn.bigmodel.cn/markdown/1785421261069image.png?attname=image.png)
+2. **Model** shows `glm-5.4` or `glm-5.4[1m]`.
 
 ## Switching Models in Other Tools
 
@@ -1133,33 +1093,29 @@ Please use the following settings:
 * API Provider：Select OpenAI Compatible
 * Base URL：Enter [https://api.z.ai/api/coding/paas/v4](https://api.z.ai/api/coding/paas/v4)
 * API Key：Enter your Z.AI API key
-* Model：Choose Custom Model and enter the model name, such as `glm-5.3` or `glm-5.3-flash`
+* Model：Choose Custom Model and enter the model name, such as `glm-5.4` or `glm-5.3-flash`
 * Other settings:
-  * GLM-5.3 is a text-only model, so uncheck **Support Images**; GLM-5.3-FLASH is a multimodal model, so **Support Images** can be checked
+  * Both GLM-5.4 and GLM-5.3-Flash are multimodal models, so **Support Images** can be checked
   * Set Context Window Size to 1000000
   * Adjust temperature and any other parameters based on your task requirements
-
-![Description](https://cdn.bigmodel.cn/markdown/1785421409503image.png?attname=image.png)
 
 
 # Web Reader MCP Server
 Source: https://docs.z.ai/devpack/mcp/reader-mcp-server
 
-
-
 The Web Reader MCP Server is an exclusive Remote MCP Server developed by Z.AI for GLM Coding Plan users. Built on the Model Context Protocol (MCP), it connects to webpage content extraction capabilities to provide webpage content extraction, detailed page reading, and structured data retrieval for MCP-compatible clients, including Claude Code and Cline.
 
 ## Features
 
-> **Web Content Reading**
+> [card] Web Content Reading
 >
 > Fetch the complete content of any webpage, including text, and links
 
-> **Structured Data**
+> [card] Structured Data
 >
 > Extract structured data such as title, main body, and metadata
 
-> **Remote Service**
+> [card] Remote Service
 >
 > HTTP-based remote MCP service, no local installation required
 
@@ -1171,23 +1127,23 @@ This server implements the Model Context Protocol and works with any MCP-compati
 
 ## Example Scenarios
 
-> **API Documentation Reading and Summarization**
+> [accordion] API Documentation Reading and Summarization
 >
 > Automatically fetch and parse titles, body content, examples, and release notes from official documentation pages, distilling key takeaways to accelerate integration and implementation.
 
-> **Open Source Project Page Parsing**
+> [accordion] Open Source Project Page Parsing
 >
 > Parse project websites or repository pages (such as README, release notes, and usage guides) to extract core information and link lists, assisting evaluation and integration.
 
-> **Technical Article Understanding and Knowledge Extraction**
+> [accordion] Technical Article Understanding and Knowledge Extraction
 >
 > Extract steps, commands, and caveats from blogs, tutorials, and guide pages, organizing unstructured content into actionable developer notes and task lists.
 
-> **Bug Resolution Using Reference Documentation**
+> [accordion] Bug Resolution Using Reference Documentation
 >
 > For issue remediation, read the publicly available steps on the specified web page and use them as references to resolve the problem.
 
-> **Knowledge Base Construction and Synchronization**
+> [accordion] Knowledge Base Construction and Synchronization
 >
 > Convert content from designated web pages into structured data and leverage in-page links for incremental synchronization to build a team technical knowledge base.
 
@@ -1205,152 +1161,152 @@ According to the client you’re using, **choose the corresponding installation 
 
 ### Supported Clients
 
-**Claude Code**
+> [tab] Claude Code
+>
+> **One-click install command**
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```bash theme={null}
+> claude mcp add -s user -t http web-reader https://api.z.ai/api/mcp/web_reader/mcp --header "Authorization: Bearer your_api_key"
+> ```
+>
+> **Manual configuration**
+>
+> Edit the Claude Code configuration file under your home directory, the MCP section of `.claude.json`:
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-reader": {
+>       "type": "http",
+>       "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
 
-**One-click install command**
+> [tab] Cline (VS Code)
+>
+> Add the MCP server configuration in the Cline extension settings:
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-reader": {
+>       "type": "streamableHttp",
+>       "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
+>
+> If Cline older version does not support StreamableHttp type MCP server, you can use SSE type configuration:
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-reader": {
+>       "type": "sse",
+>       "url": "https://api.z.ai/api/mcp/web_reader/sse?Authorization=your_api_key"
+>     }
+>   }
+> }
+> ```
 
-Replace `your_api_key` with the API key you obtained in the previous step
+> [tab] OpenCode
+>
+> Add the MCP server configuration in OpenCode settings:
+>
+> See the [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers)
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://opencode.ai/config.json",
+>     "mcp": {
+>         "web-reader": {
+>             "type": "remote",
+>             "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+>             "headers": {
+>                 "Authorization": "Bearer your_api_key"
+>             }
+>         }
+>     }
+> }
+> ```
 
-```bash theme={null}
-claude mcp add -s user -t http web-reader https://api.z.ai/api/mcp/web_reader/mcp --header "Authorization: Bearer your_api_key"
-```
+> [tab] Crush
+>
+> Add the MCP server configuration in Crush settings:
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://charm.land/crush.json",
+>     "mcp": {
+>         "web-reader": {
+>             "type": "http",
+>             "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+>             "headers": {
+>                 "Authorization": "Bearer your_api_key"
+>             }
+>         }
+>     }
+> }
+> ```
 
-**Manual configuration**
+> [tab] Goose
+>
+> Not support Goose now，refer [Issue](https://github.com/block/goose/issues/6576)
+>
+> Add the MCP server in Goose:
+>
+> Go to `Extensions` -> `Add custom extension`
+>
+> Set Extension Name to `web-reader`, Type to `HTTP`, and use the following endpoint:
+>
+> ```
+> https://api.z.ai/api/mcp/web_reader/mcp
+> ```
+>
+> Set Request Headers Add `Authorization` : `your_api_key`
+>
+> Click `Add Extension` at the bottom. Remember to replace `your_api_key` with the API key you obtained in the previous step.
 
-Edit the Claude Code configuration file under your home directory, the MCP section of `.claude.json`:
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-reader": {
-      "type": "http",
-      "url": "https://api.z.ai/api/mcp/web_reader/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
-
-**Cline (VS Code)**
-
-Add the MCP server configuration in the Cline extension settings:
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-reader": {
-      "type": "streamableHttp",
-      "url": "https://api.z.ai/api/mcp/web_reader/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
-
-If Cline older version does not support StreamableHttp type MCP server, you can use SSE type configuration:
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-reader": {
-      "type": "sse",
-      "url": "https://api.z.ai/api/mcp/web_reader/sse?Authorization=your_api_key"
-    }
-  }
-}
-```
-
-**OpenCode**
-
-Add the MCP server configuration in OpenCode settings:
-
-See the [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers)
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-    "$schema": "https://opencode.ai/config.json",
-    "mcp": {
-        "web-reader": {
-            "type": "remote",
-            "url": "https://api.z.ai/api/mcp/web_reader/mcp",
-            "headers": {
-                "Authorization": "Bearer your_api_key"
-            }
-        }
-    }
-}
-```
-
-**Crush**
-
-Add the MCP server configuration in Crush settings:
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-    "$schema": "https://charm.land/crush.json",
-    "mcp": {
-        "web-reader": {
-            "type": "http",
-            "url": "https://api.z.ai/api/mcp/web_reader/mcp",
-            "headers": {
-                "Authorization": "Bearer your_api_key"
-            }
-        }
-    }
-}
-```
-
-**Goose**
-
-Not support Goose now，refer [Issue](https://github.com/block/goose/issues/6576)
-
-Add the MCP server in Goose:
-
-Go to `Extensions` -> `Add custom extension`
-
-Set Extension Name to `web-reader`, Type to `HTTP`, and use the following endpoint:
-
-```
-https://api.z.ai/api/mcp/web_reader/mcp
-```
-
-Set Request Headers Add `Authorization` : `your_api_key`
-
-Click `Add Extension` at the bottom. Remember to replace `your_api_key` with the API key you obtained in the previous step.
-
-**Roo Code, Kilo Code, Others**
-
-For Roo Code, Kilo Code, and other MCP-compatible clients, use the following general configuration:
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-reader": {
-      "type": "streamable-http",
-      "url": "https://api.z.ai/api/mcp/web_reader/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
+> [tab] Roo Code, Kilo Code, Others
+>
+> For Roo Code, Kilo Code, and other MCP-compatible clients, use the following general configuration:
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-reader": {
+>       "type": "streamable-http",
+>       "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
 
 ## Troubleshooting
 
-> **Invalid access token**
+> [accordion] Invalid access token
 >
 > **Issue:** Received an invalid access token error
 >
@@ -1361,7 +1317,7 @@ Replace `your_api_key` with the API key you obtained in the previous step
 > 3. Ensure the token has sufficient balance
 > 4. Confirm the Authorization header format is correct
 
-> **Connection timeout**
+> [accordion] Connection timeout
 >
 > **Issue:** Connection to the MCP server timed out
 >
@@ -1372,7 +1328,7 @@ Replace `your_api_key` with the API key you obtained in the previous step
 > 3. Ensure the server URL is correct
 > 4. Increase client timeout settings
 
-> **Webpage fetch failed**
+> [accordion] Webpage fetch failed
 >
 > **Issue:** Web content reading returned empty result or error
 >
@@ -1395,21 +1351,19 @@ Replace `your_api_key` with the API key you obtained in the previous step
 # Web Search MCP Server
 Source: https://docs.z.ai/devpack/mcp/search-mcp-server
 
-
-
 The Web Search MCP Server is an exclusive Remote MCP Server developed by Z.AI for GLM Coding Plan users. Built on the Model Context Protocol (MCP), it connects to search capabilities to provide web search and real-time information retrieval for MCP-compatible clients, including Claude Code and Cline.
 
 ## Features
 
-> **Web Search**
+> [card] Web Search
 >
 > Supports comprehensive web search to retrieve the latest web information and resources
 
-> **Real-time Information**
+> [card] Real-time Information
 >
 > Retrieves real-time updated information including news, stock prices, weather, and more
 
-> **Remote Service**
+> [card] Remote Service
 >
 > HTTP protocol-based remote MCP service, no local installation required
 
@@ -1433,148 +1387,148 @@ According to the client you’re using, **choose the corresponding installation 
 
 ### Supported Clients
 
-**Claude Code**
+> [tab] Claude Code
+>
+> **One-click Installation Command**
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```bash theme={null}
+> claude mcp add -s user -t http web-search-prime https://api.z.ai/api/mcp/web_search_prime/mcp --header "Authorization: Bearer your_api_key"
+> ```
+>
+> **Manual Configuration**
+>
+> Edit Claude Code's configuration file `.claude.json` in the user directory, MCP section:
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-search-prime": {
+>       "type": "http",
+>       "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
 
-**One-click Installation Command**
+> [tab] Cline (VS Code)
+>
+> Add MCP server configuration in Cline extension settings:
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-search-prime": {
+>       "type": "streamableHttp",
+>       "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
+>
+> If Cline older version does not support StreamableHttp type MCP server, you can use SSE type configuration:
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-search-prime": {
+>       "type": "sse",
+>       "url": "https://api.z.ai/api/mcp/web_search_prime/sse?Authorization=your_api_key"
+>     }
+>   }
+> }
+> ```
 
-Be sure to replace `your_api_key` with the API Key you obtained.
+> [tab] OpenCode
+>
+> Add MCP server configuration in OpenCode settings:
+>
+> Refer [OpenCode MCP Doc](https://opencode.ai/docs/mcp-servers)
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://opencode.ai/config.json",
+>     "mcp": {
+>         "web-search-prime": {
+>             "type": "remote",
+>             "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+>             "headers": {
+>                 "Authorization": "Bearer your_api_key"
+>             }
+>         }
+>     }
+> }
+> ```
 
-```bash theme={null}
-claude mcp add -s user -t http web-search-prime https://api.z.ai/api/mcp/web_search_prime/mcp --header "Authorization: Bearer your_api_key"
-```
+> [tab] Crush
+>
+> Add MCP server configuration in Crush settings:
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://charm.land/crush.json",
+>     "mcp": {
+>         "web-search-prime": {
+>             "type": "http",
+>             "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+>             "headers": {
+>                 "Authorization": "Bearer your_api_key"
+>             }
+>         }
+>     }
+> }
+> ```
 
-**Manual Configuration**
+> [tab] Goose
+>
+> Not support Goose now，refer [Issue](https://github.com/block/goose/issues/6576)
+>
+> Add MCP server configuration in Goose settings:
+>
+> Click `Extensions` -> `Add custom extension`
+>
+> Set `Extension Name` is `web-search-prime`，`Type` switch `HTTP`，`Endpoint` as follow：
+>
+> ```
+> https://api.z.ai/api/mcp/web_search_prime/mcp
+> ```
+>
+> Set Request Headers Add `Authorization` : `your_api_key`
+>
+> Finally, click `Add Extension` at the bottom. Remember to replace your_api_key with the API Key you obtained in the previous step.
 
-Edit Claude Code's configuration file `.claude.json` in the user directory, MCP section:
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-search-prime": {
-      "type": "http",
-      "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
-
-**Cline (VS Code)**
-
-Add MCP server configuration in Cline extension settings:
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-search-prime": {
-      "type": "streamableHttp",
-      "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
-
-If Cline older version does not support StreamableHttp type MCP server, you can use SSE type configuration:
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-search-prime": {
-      "type": "sse",
-      "url": "https://api.z.ai/api/mcp/web_search_prime/sse?Authorization=your_api_key"
-    }
-  }
-}
-```
-
-**OpenCode**
-
-Add MCP server configuration in OpenCode settings:
-
-Refer [OpenCode MCP Doc](https://opencode.ai/docs/mcp-servers)
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-    "$schema": "https://opencode.ai/config.json",
-    "mcp": {
-        "web-search-prime": {
-            "type": "remote",
-            "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
-            "headers": {
-                "Authorization": "Bearer your_api_key"
-            }
-        }
-    }
-}
-```
-
-**Crush**
-
-Add MCP server configuration in Crush settings:
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-    "$schema": "https://charm.land/crush.json",
-    "mcp": {
-        "web-search-prime": {
-            "type": "http",
-            "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
-            "headers": {
-                "Authorization": "Bearer your_api_key"
-            }
-        }
-    }
-}
-```
-
-**Goose**
-
-Not support Goose now，refer [Issue](https://github.com/block/goose/issues/6576)
-
-Add MCP server configuration in Goose settings:
-
-Click `Extensions` -> `Add custom extension`
-
-Set `Extension Name` is `web-search-prime`，`Type` switch `HTTP`，`Endpoint` as follow：
-
-```
-https://api.z.ai/api/mcp/web_search_prime/mcp
-```
-
-Set Request Headers Add `Authorization` : `your_api_key`
-
-Finally, click `Add Extension` at the bottom. Remember to replace your\_api\_key with the API Key you obtained in the previous step.
-
-**Roo Code, Kilo Code and Other MCP Clients**
-
-For Roo Code, Kilo Code and other clients that support MCP protocol, use the following general configuration:
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-  "mcpServers": {
-    "web-search-prime": {
-      "type": "streamable-http",
-      "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
+> [tab] Roo Code, Kilo Code and Other MCP Clients
+>
+> For Roo Code, Kilo Code and other clients that support MCP protocol, use the following general configuration:
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "web-search-prime": {
+>       "type": "streamable-http",
+>       "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
 
 ## Usage Example
 
@@ -1586,7 +1540,7 @@ You can directly use search functionality in conversations:
 
 ## Troubleshooting
 
-> **Invalid API Key**
+> [accordion] Invalid API Key
 >
 > **Issue:** Receiving invalid api key error
 >
@@ -1597,7 +1551,7 @@ You can directly use search functionality in conversations:
 > 3. Confirm the api key has sufficient balance
 > 4. Check if the Authorization header format is correct
 
-> **Connection Timeout**
+> [accordion] Connection Timeout
 >
 > **Issue:** MCP server connection timeout
 >
@@ -1608,7 +1562,7 @@ You can directly use search functionality in conversations:
 > 3. Verify the server URL is correct
 > 4. Increase timeout settings
 
-> **Empty Search Results**
+> [accordion] Empty Search Results
 >
 > **Issue:** Search returns empty results
 >
@@ -1630,8 +1584,6 @@ You can directly use search functionality in conversations:
 # Vision MCP Server
 Source: https://docs.z.ai/devpack/mcp/vision-mcp-server
 
-
-
 The Visual Understanding MCP Server is an exclusive Local MCP Server developed by Z.AI for GLM Coding Plan users. Built on the Model Context Protocol (MCP), it provides visual capabilities such as image analysis and video understanding for MCP-compatible clients, including Claude Code and Cline.
 
 > [!TIP]
@@ -1647,15 +1599,15 @@ The Visual Understanding MCP Server is an exclusive Local MCP Server developed b
 
 ## Features
 
-> **Image Analysis**
+> [card] Image Analysis
 >
 > Supports intelligent analysis and content understanding of multiple image formats, giving your AI Agent visual capabilities
 
-> **Video Understanding**
+> [card] Video Understanding
 >
 > Supports visual understanding of both local and remote videos
 
-> **Easy Integration**
+> [card] Easy Integration
 >
 > One-click installation, quick integration with Claude Code and other MCP-compatible clients
 
@@ -1696,146 +1648,146 @@ According to the client you’re using, **choose the corresponding installation 
 
 ### Supported Clients
 
-**Claude Desktop**
+> [tab] Claude Desktop
+>
+> **Method A: One-click Installation Command**
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```bash theme={null}
+> claude mcp add -s user zai-mcp-server --env Z_AI_API_KEY=your_api_key Z_AI_MODE=ZAI -- npx -y "@z_ai/mcp-server"
+> ```
+>
+> If you forgot to replace the API Key, you need to uninstall the old MCP Server before re-executing the installation command:
+>
+> ```bash theme={null}
+> claude mcp list
+> claude mcp remove zai-mcp-server
+> ```
+>
+> **Method B: Manual Configuration**
+>
+> Edit Claude Desktop's configuration file `.claude.json` `mcpServers` content: \
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "zai-mcp-server": {
+>       "type": "stdio",
+>       "command": "npx",
+>       "args": [
+>         "-y",
+>         "@z_ai/mcp-server"
+>       ],
+>       "env": {
+>         "Z_AI_API_KEY": "your_api_key",
+>         "Z_AI_MODE": "ZAI"
+>       }
+>     }
+>   }
+> }
+> ```
 
-**Method A: One-click Installation Command**
+> [tab] Cline (VS Code)
+>
+> Add MCP server configuration in Cline extension settings:
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "zai-mcp-server": {
+>       "type": "stdio",
+>       "command": "npx",
+>       "args": [
+>         "-y",
+>         "@z_ai/mcp-server"
+>       ],
+>       "env": {
+>         "Z_AI_API_KEY": "your_api_key",
+>         "Z_AI_MODE": "ZAI"
+>       }
+>     }
+>   }
+> }
+> ```
 
-Be sure to replace `your_api_key` with the API Key you obtained.
+> [tab] OpenCode
+>
+> Add MCP server configuration in OpenCode settings:
+>
+> Refer [OpenCode MCP Doc](https://opencode.ai/docs/mcp-servers)
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://opencode.ai/config.json",
+>     "mcp": {
+>         "zai-mcp-server": {
+>             "type": "local",
+>             "command": ["npx","-y","@z_ai/mcp-server"],
+>             "environment": {
+>                 "Z_AI_API_KEY": "your_api_key",
+>                 "Z_AI_MODE": "ZAI"
+>             }
+>         }
+>     }
+> }
+> ```
 
-```bash theme={null}
-claude mcp add -s user zai-mcp-server --env Z_AI_API_KEY=your_api_key Z_AI_MODE=ZAI -- npx -y "@z_ai/mcp-server"
-```
+> [tab] Crush
+>
+> Add MCP server configuration in Crush settings:
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://charm.land/crush.json",
+>     "mcp": {
+>         "zai-mcp-server": {
+>             "type": "stdio",
+>             "command": "npx",
+>             "args": [
+>                 "-y",
+>                 "@z_ai/mcp-server"
+>             ],
+>             "env": {
+>                 "Z_AI_API_KEY": "your_api_key",
+>                 "Z_AI_MODE": "ZAI"
+>             }
+>         }
+>     }
+> }
+> ```
 
-If you forgot to replace the API Key, you need to uninstall the old MCP Server before re-executing the installation command:
-
-```bash theme={null}
-claude mcp list
-claude mcp remove zai-mcp-server
-```
-
-**Method B: Manual Configuration**
-
-Edit Claude Desktop's configuration file `.claude.json` `mcpServers` content: \
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-  "mcpServers": {
-    "zai-mcp-server": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@z_ai/mcp-server"
-      ],
-      "env": {
-        "Z_AI_API_KEY": "your_api_key",
-        "Z_AI_MODE": "ZAI"
-      }
-    }
-  }
-}
-```
-
-**Cline (VS Code)**
-
-Add MCP server configuration in Cline extension settings:
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-  "mcpServers": {
-    "zai-mcp-server": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@z_ai/mcp-server"
-      ],
-      "env": {
-        "Z_AI_API_KEY": "your_api_key",
-        "Z_AI_MODE": "ZAI"
-      }
-    }
-  }
-}
-```
-
-**OpenCode**
-
-Add MCP server configuration in OpenCode settings:
-
-Refer [OpenCode MCP Doc](https://opencode.ai/docs/mcp-servers)
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-    "$schema": "https://opencode.ai/config.json",
-    "mcp": {
-        "zai-mcp-server": {
-            "type": "local",
-            "command": ["npx","-y","@z_ai/mcp-server"],
-            "environment": {
-                "Z_AI_API_KEY": "your_api_key",
-                "Z_AI_MODE": "ZAI"
-            }
-        }
-    }
-}
-```
-
-**Crush**
-
-Add MCP server configuration in Crush settings:
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-    "$schema": "https://charm.land/crush.json",
-    "mcp": {
-        "zai-mcp-server": {
-            "type": "stdio",
-            "command": "npx",
-            "args": [
-                "-y",
-                "@z_ai/mcp-server"
-            ],
-            "env": {
-                "Z_AI_API_KEY": "your_api_key",
-                "Z_AI_MODE": "ZAI"
-            }
-        }
-    }
-}
-```
-
-**Roo Code, Kilo Code and Other MCP Clients**
-
-For Roo Code, Kilo Code and other clients that support MCP protocol, use the following general configuration:
-
-Be sure to replace `your_api_key` with the API Key you obtained.
-
-```json theme={null}
-{
-  "mcpServers": {
-    "zai-mcp-server": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@z_ai/mcp-server"
-      ],
-      "env": {
-        "Z_AI_API_KEY": "your_api_key",
-        "Z_AI_MODE": "ZAI"
-      }
-    }
-  }
-}
-```
+> [tab] Roo Code, Kilo Code and Other MCP Clients
+>
+> For Roo Code, Kilo Code and other clients that support MCP protocol, use the following general configuration:
+>
+> Be sure to replace `your_api_key` with the API Key you obtained.
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "zai-mcp-server": {
+>       "type": "stdio",
+>       "command": "npx",
+>       "args": [
+>         "-y",
+>         "@z_ai/mcp-server"
+>       ],
+>       "env": {
+>         "Z_AI_API_KEY": "your_api_key",
+>         "Z_AI_MODE": "ZAI"
+>       }
+>     }
+>   }
+> }
+> ```
 
 ## Usage Example
 
@@ -1866,7 +1818,7 @@ $env:Z_AI_API_KEY="your_api_key"; npx -y @z_ai/mcp-server
 
 Other common issues:
 
-> **Connection Closed**
+> [accordion] Connection Closed
 >
 > **Issue：** Mcp server connection closed
 >
@@ -1876,7 +1828,7 @@ Other common issues:
 > 2. Run `node -v` and `npx -v` to verify that the execution environment is available.
 > 3. Check the environment variable `Z_AI_API_KEY` is configured correctly.
 
-> **Invalid API Key**
+> [accordion] Invalid API Key
 >
 > **Issue:** Receiving invalid API Key error
 >
@@ -1887,7 +1839,7 @@ Other common issues:
 > 3. Confirm the selected platform (`Z_AI_MODE`) matches the API Key
 > 4. Check if the API Key has sufficient balance
 
-> **Connection Timeout**
+> [accordion] Connection Timeout
 >
 > **Issue:** MCP server connection timeout
 >
@@ -1907,21 +1859,19 @@ Other common issues:
 # Zread MCP Server
 Source: https://docs.z.ai/devpack/mcp/zread-mcp-server
 
-
-
 The ZRead MCP Server is an exclusive Remote MCP Server developed by Z.AI for GLM Coding Plan users. Built on the Model Context Protocol (MCP) and powered by zread.ai, it provides access to open-source repository documentation, code structures, and file contents for MCP-compatible clients, including Claude Code and Cline.
 
 ## Features
 
-> **Documentation Search**
+> [card] Documentation Search
 >
 > Search documentation, code, and comments in Github repositories
 
-> **Repository Structure**
+> [card] Repository Structure
 >
 > Get the directory structure and file list of GitHub repositories to quickly master project layout
 
-> **Code Reading**
+> [card] Code Reading
 >
 > Read the complete code content of specified files in GitHub repositories to deeply analyze implementation details
 
@@ -1935,19 +1885,19 @@ This server implements the Model Context Protocol and works with any MCP-compati
 
 ## Example Scenarios
 
-> **Quick Start with Open Source Libraries**
+> [accordion] Quick Start with Open Source Libraries
 >
 > Quickly understand the core concepts, installation steps, and code organization of open source libraries by searching documentation and obtaining repository structures, accelerating the learning curve.
 
-> **Issue Troubleshooting and History**
+> [accordion] Issue Troubleshooting and History
 >
 > When encountering problems, search the repository's Issue and Commit history to find solutions or fix records for similar problems.
 
-> **Deep Source Code Analysis**
+> [accordion] Deep Source Code Analysis
 >
 > Directly read the code content of core files, analyze implementation logic, and assist in secondary development or Debugging.
 
-> **Dependency Library Research**
+> [accordion] Dependency Library Research
 >
 > Before introducing a new dependency library, evaluate its activity, code quality, and maintenance status by viewing its repository structure and documentation.
 
@@ -1965,152 +1915,152 @@ According to the client you’re using, **choose the corresponding installation 
 
 ### Supported Clients
 
-**Claude Code**
+> [tab] Claude Code
+>
+> **One-click install command**
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```bash theme={null}
+> claude mcp add -s user -t http zread https://api.z.ai/api/mcp/zread/mcp --header "Authorization: Bearer your_api_key"
+> ```
+>
+> **Manual configuration**
+>
+> Edit the Claude Code configuration file under your home directory, the MCP section of `.claude.json`:
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "zread": {
+>       "type": "http",
+>       "url": "https://api.z.ai/api/mcp/zread/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
 
-**One-click install command**
+> [tab] Cline (VS Code)
+>
+> Add the MCP server configuration in the Cline extension settings:
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "zread": {
+>       "type": "streamableHttp",
+>       "url": "https://api.z.ai/api/mcp/zread/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
+>
+> If Cline older version does not support StreamableHttp type MCP server, you can use SSE type configuration:
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "zread": {
+>       "type": "sse",
+>       "url": "https://api.z.ai/api/mcp/zread/sse?Authorization=your_api_key"
+>     }
+>   }
+> }
+> ```
 
-Replace `your_api_key` with the API key you obtained in the previous step
+> [tab] OpenCode
+>
+> Add the MCP server configuration in OpenCode settings:
+>
+> See the [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers)
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://opencode.ai/config.json",
+>     "mcp": {
+>         "zread": {
+>             "type": "remote",
+>             "url": "https://api.z.ai/api/mcp/zread/mcp",
+>             "headers": {
+>                 "Authorization": "Bearer your_api_key"
+>             }
+>         }
+>     }
+> }
+> ```
 
-```bash theme={null}
-claude mcp add -s user -t http zread https://api.z.ai/api/mcp/zread/mcp --header "Authorization: Bearer your_api_key"
-```
+> [tab] Crush
+>
+> Add the MCP server configuration in Crush settings:
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>     "$schema": "https://charm.land/crush.json",
+>     "mcp": {
+>         "zread": {
+>             "type": "http",
+>             "url": "https://api.z.ai/api/mcp/zread/mcp",
+>             "headers": {
+>                 "Authorization": "Bearer your_api_key"
+>             }
+>         }
+>     }
+> }
+> ```
 
-**Manual configuration**
+> [tab] Goose
+>
+> Not support Goose now，refer [Issue](https://github.com/block/goose/issues/6576)
+>
+> Add the MCP server in Goose:
+>
+> Go to `Extensions` -> `Add custom extension`
+>
+> Set Extension Name to `zread`, Type to `HTTP`, and use the following endpoint:
+>
+> ```
+> https://api.z.ai/api/mcp/zread/mcp
+> ```
+>
+> Set Request Headers Add `Authorization` : `your_api_key`
+>
+> Click `Add Extension` at the bottom. Remember to replace `your_api_key` with the API key you obtained in the previous step.
 
-Edit the Claude Code configuration file under your home directory, the MCP section of `.claude.json`:
-
-```json theme={null}
-{
-  "mcpServers": {
-    "zread": {
-      "type": "http",
-      "url": "https://api.z.ai/api/mcp/zread/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
-
-**Cline (VS Code)**
-
-Add the MCP server configuration in the Cline extension settings:
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-  "mcpServers": {
-    "zread": {
-      "type": "streamableHttp",
-      "url": "https://api.z.ai/api/mcp/zread/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
-
-If Cline older version does not support StreamableHttp type MCP server, you can use SSE type configuration:
-
-```json theme={null}
-{
-  "mcpServers": {
-    "zread": {
-      "type": "sse",
-      "url": "https://api.z.ai/api/mcp/zread/sse?Authorization=your_api_key"
-    }
-  }
-}
-```
-
-**OpenCode**
-
-Add the MCP server configuration in OpenCode settings:
-
-See the [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers)
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-    "$schema": "https://opencode.ai/config.json",
-    "mcp": {
-        "zread": {
-            "type": "remote",
-            "url": "https://api.z.ai/api/mcp/zread/mcp",
-            "headers": {
-                "Authorization": "Bearer your_api_key"
-            }
-        }
-    }
-}
-```
-
-**Crush**
-
-Add the MCP server configuration in Crush settings:
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-    "$schema": "https://charm.land/crush.json",
-    "mcp": {
-        "zread": {
-            "type": "http",
-            "url": "https://api.z.ai/api/mcp/zread/mcp",
-            "headers": {
-                "Authorization": "Bearer your_api_key"
-            }
-        }
-    }
-}
-```
-
-**Goose**
-
-Not support Goose now，refer [Issue](https://github.com/block/goose/issues/6576)
-
-Add the MCP server in Goose:
-
-Go to `Extensions` -> `Add custom extension`
-
-Set Extension Name to `zread`, Type to `HTTP`, and use the following endpoint:
-
-```
-https://api.z.ai/api/mcp/zread/mcp
-```
-
-Set Request Headers Add `Authorization` : `your_api_key`
-
-Click `Add Extension` at the bottom. Remember to replace `your_api_key` with the API key you obtained in the previous step.
-
-**Roo Code, Kilo Code, Others**
-
-For Roo Code, Kilo Code, and other MCP-compatible clients, use the following general configuration:
-
-Replace `your_api_key` with the API key you obtained in the previous step
-
-```json theme={null}
-{
-  "mcpServers": {
-    "zread": {
-      "type": "streamable-http",
-      "url": "https://api.z.ai/api/mcp/zread/mcp",
-      "headers": {
-        "Authorization": "Bearer your_api_key"
-      }
-    }
-  }
-}
-```
+> [tab] Roo Code, Kilo Code, Others
+>
+> For Roo Code, Kilo Code, and other MCP-compatible clients, use the following general configuration:
+>
+> Replace `your_api_key` with the API key you obtained in the previous step
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "zread": {
+>       "type": "streamable-http",
+>       "url": "https://api.z.ai/api/mcp/zread/mcp",
+>       "headers": {
+>         "Authorization": "Bearer your_api_key"
+>       }
+>     }
+>   }
+> }
+> ```
 
 ## Troubleshooting
 
-> **Invalid access token**
+> [accordion] Invalid access token
 >
 > **Issue:** Received an invalid access token error
 >
@@ -2121,7 +2071,7 @@ Replace `your_api_key` with the API key you obtained in the previous step
 > 3. Ensure the token has sufficient balance
 > 4. Confirm the Authorization header format is correct
 
-> **Connection timeout**
+> [accordion] Connection timeout
 >
 > **Issue:** Connection to the MCP server timed out
 >
@@ -2132,7 +2082,7 @@ Replace `your_api_key` with the API key you obtained in the previous step
 > 3. Ensure the server URL is correct
 > 4. Increase client timeout settings
 
-> **Repository access failed**
+> [accordion] Repository access failed
 >
 > **Issue:** Unable to search or read specified repository content
 >
@@ -2343,11 +2293,15 @@ Plans are not switched automatically. You must subscribe or switch manually.
 
 ## Usage Reference for Legacy Plans
 
+> [!NOTE]
+>
+> **Limited-Time Offer:** From November 24 to December 24, all usage of GLM-5.3-Flash will be charged at 50% of the original quota consumption rate, effectively doubling your available quota.
+
 ### Legacy Plan V2
 
 To manage resources and ensure fair access for all users, we apply usage limits on a 5-hour and weekly basis. You can check your quota consumption progress in [Usage Statistics](https://z.ai/manage-apikey/subscription).
 
-One prompt refers to one query. Each prompt is estimated to invoke the model 15–20 times.
+One prompt refers to one query. Each prompt is estimated to invoke the model 15–30 times.
 
 **The monthly available quota is converted based on API pricing, equivalent to approximately 15–30× the monthly subscription fee (weekly caps already factored in).**
 
@@ -2362,11 +2316,15 @@ One prompt refers to one query. Each prompt is estimated to invoke the model 15�
 > The above figures are estimates. Actual available usage may vary depending on project complexity, repository size, and whether auto-accept is enabled.
 >
 > <li>
->   **GLM-5.3**: As the flagship model, API calls consume quota at a rate of "1× during off-peak hours and 3× during peak hours".
+>   **GLM-5.4**: As the flagship model, API calls consume quota at a rate of "0.67× during off-peak hours and 2× during peak hours".
 > </li>
 >
 > <li>
->   **GLM-5.3-Flash**: API calls consume quota at a rate of 0.4× during off-peak hours and 1.2× during peak hours.
+>   **GLM-5.3**: API calls consume quota at a rate of "1× during off-peak hours and 3× during peak hours".
+> </li>
+>
+> <li>
+>   **GLM-5.3-Flash**: API calls consume quota at a rate of ~~0.4×~~ 0.2× during off-peak hours and ~~1.2×~~ 0.6× during peak hours.
 > </li>
 
 > [!NOTE]
@@ -2374,6 +2332,8 @@ One prompt refers to one query. Each prompt is estimated to invoke the model 15�
 > Peak hours: Monday to Friday, 14:00–18:00 Singapore Standard Time (UTC+8).
 
 ### Team Plan
+
+Since July 30, 2026, quotas for each seat of the legacy Team Plan have been uniformly increased by 30%. The figures below reflect the adjusted quotas.
 
 <table>
   <thead>
@@ -2403,15 +2363,19 @@ One prompt refers to one query. Each prompt is estimated to invoke the model 15�
       </td>
 
       <td>
-        GLM-5.3: Up to 60 M tokens
+        GLM-5.4: Up to 117 M tokens
 
-        GLM-5.3-Flash: Up to 150 M tokens
+        GLM-5.3: Up to 78 M tokens
+
+        GLM-5.3-Flash: Up to ~~195~~ 390 M tokens
       </td>
 
       <td>
-        GLM-5.3: Up to 300 M tokens
+        GLM-5.4: Up to 585 M tokens
 
-        GLM-5.3-Flash: Up to 750 M tokens
+        GLM-5.3: Up to 390 M tokens
+
+        GLM-5.3-Flash: Up to ~~975~~ 1,950 M tokens
       </td>
     </tr>
 
@@ -2421,15 +2385,19 @@ One prompt refers to one query. Each prompt is estimated to invoke the model 15�
       </td>
 
       <td>
-        GLM-5.3: Up to 160 M tokens
+        GLM-5.4: Up to 312 M tokens
 
-        GLM-5.3-Flash: Up to 400 M tokens
+        GLM-5.3: Up to 208 M tokens
+
+        GLM-5.3-Flash: Up to ~~520~~ 1,040 M tokens
       </td>
 
       <td>
-        GLM-5.3: Up to 800 M tokens
+        GLM-5.4: Up to 1,560 M tokens
 
-        GLM-5.3-Flash: Up to 2,000 M tokens
+        GLM-5.3: Up to 1,040 M tokens
+
+        GLM-5.3-Flash: Up to ~~2,600~~ 5,200 M tokens
       </td>
     </tr>
 
@@ -2445,11 +2413,15 @@ One prompt refers to one query. Each prompt is estimated to invoke the model 15�
 
         <ul>
           <li>
-            **GLM-5.3**: As the flagship model, API calls consume quota at a rate of "1× during off-peak hours and 3× during peak hours".
+            **GLM-5.4**: API calls consume quota at a rate of "0.67× during off-peak hours and 2× during peak hours".
           </li>
 
           <li>
-            **GLM-5.3-Flash**: API calls consume quota at a rate of 0.4× during off-peak hours and 1.2× during peak hours.
+            **GLM-5.3**: API calls consume quota at a rate of "1× during off-peak hours and 3× during peak hours".
+          </li>
+
+          <li>
+            **GLM-5.3-Flash**: API calls consume quota at a rate of ~~0.4×~~ 0.2× during off-peak hours and ~~1.2×~~ 0.6× during peak hours.
           </li>
         </ul>
 
@@ -2463,8 +2435,6 @@ One prompt refers to one query. Each prompt is estimated to invoke the model 15�
 # Overview
 Source: https://docs.z.ai/devpack/overview
 
-
-
 The GLM Coding Plan is your AI partner for tasks and code — a single subscription that unlocks a suite of agent tools for AI-powered coding and everyday office work.
 
 ## Usage
@@ -2473,41 +2443,41 @@ The plan can be applied to agent tools such as ZCode, Claude Code, Codex, OpenCo
 
 ### Coding
 
-> **Natural Language Programming**
+> [accordion] Natural Language Programming
 >
 > Describe requirements in plain language to automatically generate plans, write code, debug issues, and ensure smooth execution.
 
-> **Intelligent Code Completion**
+> [accordion] Intelligent Code Completion
 >
 > Get real-time, context-aware completion suggestions that reduce manual typing and significantly improve productivity.
 
-> **Code Debugging & Repair**
+> [accordion] Code Debugging & Repair
 >
 > Input error messages or descriptions to automatically analyze your codebase, locate problems, and provide fixes.
 
-> **Codebase Q\&A**
+> [accordion] Codebase Q\&A
 >
 > Ask questions about your team’s codebase anytime, maintain global understanding, and receive precise answers with external data integration.
 
-> **Automated Task Handling**
+> [accordion] Automated Task Handling
 >
 > Automatically fix lint issues, resolve merge conflicts, and generate release notes—allowing developers to stay focused on core logic.
 
 ### Office Work
 
-> **Deep Search & Research**
+> [accordion] Deep Search & Research
 >
 > Cross-source intelligent retrieval and information synthesis, delivering structured research reports fast—so every decision is backed by evidence.
 
-> **Business Data Analysis**
+> [accordion] Business Data Analysis
 >
 > Upload multi-dimensional business data to automatically generate visual charts, along with in-depth business insights and operational recommendations.
 
-> **Creative Ideation & Brainstorming**
+> [accordion] Creative Ideation & Brainstorming
 >
 > Break through mental boundaries and spark inspiration from multiple angles, turning vague ideas into actionable plans — fast.
 
-> **Automated Task Execution**
+> [accordion] Automated Task Execution
 >
 > Autonomously run complex workflows end to end, from instruction to delivery — cutting repetitive work and freeing up time for what matters.
 
@@ -2522,8 +2492,7 @@ The plan can be applied to agent tools such as ZCode, Claude Code, Codex, OpenCo
 
 ### Supported Models
 
-* All plans support **GLM-5.3**, GLM-5.3-Flash.
-* Requests for GLM-5.2/GLM-5.1 will be automatically routed to GLM-5.3, requests for GLM-4.7 will automatically be routed to GLM-5.3-Flash.
+* All plans support **GLM-5.4**, GLM-5.3 and GLM-5.3-Flash.
 
 ### Usage Instruction
 
@@ -2569,6 +2538,13 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit.
   <tbody>
     <tr>
       <td>Model</td>
+      <td>GLM-5.4</td>
+      <td>4.6</td>
+      <td>1.1</td>
+      <td>16</td>
+    </tr>
+
+    <tr>
       <td>GLM-5.3</td>
       <td>6.9</td>
       <td>1.7</td>
@@ -2578,9 +2554,9 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit.
     <tr>
       <td>GLM-5.3-Flash\
       (Including MCP for visual understanding)</td>
-      <td>2.3</td>
-      <td>0.56</td>
-      <td>8</td>
+      <td>~~2.3~~ 1.15</td>
+      <td>~~0.56~~ 0.28</td>
+      <td>~~8~~ 4</td>
     </tr>
 
     <tr>
@@ -2613,55 +2589,144 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit.
 >
 > **Peak hours**: Monday to Friday, 14:00–18:00 Singapore Standard Time (UTC+8).
 
+> [!NOTE]
+>
+> **Limited-Time Offer:** From November 24 to December 24, all usage of GLM-5.3-Flash will be charged at 50% of the original quota consumption rate, effectively doubling your available quota.
+
 #### Estimated Token Allowance
 
 Token usage varies depending on the cache hit rate, as shown below:
 
-| Cache Hit Rate | Model | Lite (M Tokens/week) | Pro (M Tokens/week) | Max (M Tokens/week) |
-| :-: | :-: | :-: | :-: | :-: |
-| 95% | GLM‑5.3 | 48–97 | 290–580 | 676–1,352 |
-| 95% | GLM‑5.3‑Flash | 146～292 | 877–1,755 | 2,047–4,095 |
-| 96% | GLM‑5.3 | 50–99 | 297–595 | 694–1,387 |
-| 96% | GLM‑5.3‑Flash | 150–300 | 900–1,801 | 2,101–4,202 |
-| 98% | GLM‑5.3 | 52–104 | 313–627 | 731–1,463 |
-| 98% | GLM‑5.3‑Flash | 158–317 | 950–1,900 | 2,217–4,433 |
+<table>
+  <thead>
+    <tr>
+      <th>Cache Hit Rate</th>
+      <th>Model</th>
+      <th>Lite \
+      (M Tokens/week)</th>
+      <th>Pro \
+      (M Tokens/week)</th>
+      <th>Max \
+      (M Tokens/week)</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.4</td>
+      <td>72–146</td>
+      <td>440–870</td>
+      <td>1,014–2,028</td>
+    </tr>
+
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.3</td>
+      <td>48–97</td>
+      <td>290–580</td>
+      <td>676–1,352</td>
+    </tr>
+
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~146～292~~\
+      292～584</td>
+      <td>~~877–1,755~~\
+      1,754–3,510</td>
+      <td>~~2,047–4,095~~\
+      4,094–8,190</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.4</td>
+      <td>75–149</td>
+      <td>446–893</td>
+      <td>1,041–2,081</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.3</td>
+      <td>50–99</td>
+      <td>297–595</td>
+      <td>694–1,387</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~150–300~~\
+      300–600</td>
+      <td>~~900–1,801~~\
+      1,800–3,602</td>
+      <td>~~2,101–4,202~~\
+      4,202–8,404</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.4</td>
+      <td>78–156</td>
+      <td>470–941</td>
+      <td>1,097–2,195</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.3</td>
+      <td>52–104</td>
+      <td>313–627</td>
+      <td>731–1,463</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~158–317~~\
+      316–634</td>
+      <td>~~950–1,900~~\
+      1,900–3,800</td>
+      <td>~~2,217–4,433~~\
+      4,434–8,866</td>
+    </tr>
+  </tbody>
+</table>
 
 **How the Range Is Calculated**
 
 * Maximum token allowance: All usage occurs during off-peak hours and is charged at 0.5× the standard credit rate.
 * Minimum token allowance: All usage occurs during peak hours and is charged at 1× the standard credit rate.
 
-**By fully utilizing the off-peak discounts, you can save up to 92% compared with pay-as-you-go calls to the GLM-5.3 standard API**
-
 ### Exclusive MCP Access
 
-> **[Vision Understanding](/devpack/mcp/vision-mcp-server)**
+> [card] [Vision Understanding](/devpack/mcp/vision-mcp-server)
 
-> **[Web Search](/devpack/mcp/search-mcp-server)**
+> [card] [Web Search](/devpack/mcp/search-mcp-server)
 
-> **[Web Reader](/devpack/mcp/reader-mcp-server)**
+> [card] [Web Reader](/devpack/mcp/reader-mcp-server)
 
-> **[Zread](/devpack/mcp/zread-mcp-server)**
+> [card] [Zread](/devpack/mcp/zread-mcp-server)
 
 ## Next Steps
 
-> **[Quick Start](/devpack/quick-start)**
+> [card] [Quick Start](/devpack/quick-start)
 >
 > Get up and running in minutes — from subscribing to the plan to using it in your agent tools.
 
-> **[Usage Policy](/devpack/usage-policy)**
+> [card] [Usage Policy](/devpack/usage-policy)
 >
 > Learn about account usage rules, rate limits, refund policies, and other important guidelines.
 
-> **[FAQ](/devpack/faq)**
+> [card] [FAQ](/devpack/faq)
 >
 > Find answers to common questions about subscriptions, promotions, and using the plan.
 
 
 # Quick Start
 Source: https://docs.z.ai/devpack/quick-start
-
-
 
 > [!TIP]
 >
@@ -2697,25 +2762,25 @@ Team Plan members can create an API Key under [Team Coding Plan > My Plan](https
 
 The GLM Coding Plan is strictly limited to use within officially [supported tools and products](https://docs.z.ai/devpack/tool/others#step-1-supported-tools). Click a tool below to open its configuration guide:
 
-> **[Claude Code](https://docs.z.ai/devpack/tool/claude)**
+> [card] [Claude Code](https://docs.z.ai/devpack/tool/claude)
 
-> **[Roo Code](https://docs.z.ai/devpack/tool/roo)**
+> [card] [Roo Code](https://docs.z.ai/devpack/tool/roo)
 
-> **[Kilo Code](https://docs.z.ai/devpack/tool/kilo)**
+> [card] [Kilo Code](https://docs.z.ai/devpack/tool/kilo)
 
-> **[Cline](https://docs.z.ai/devpack/tool/cline)**
+> [card] [Cline](https://docs.z.ai/devpack/tool/cline)
 
-> **[OpenCode](https://docs.z.ai/devpack/tool/opencode)**
+> [card] [OpenCode](https://docs.z.ai/devpack/tool/opencode)
 
-> **[OpenClaw](https://docs.z.ai/devpack/tool/openclaw)**
+> [card] [OpenClaw](https://docs.z.ai/devpack/tool/openclaw)
 
-> **[Crush](https://docs.z.ai/devpack/tool/crush)**
+> [card] [Crush](https://docs.z.ai/devpack/tool/crush)
 
-> **[Goose](https://docs.z.ai/devpack/tool/goose)**
+> [card] [Goose](https://docs.z.ai/devpack/tool/goose)
 
-> **[Cursor](https://docs.z.ai/devpack/tool/cursor)**
+> [card] [Cursor](https://docs.z.ai/devpack/tool/cursor)
 
-> **[Other Tools](https://docs.z.ai/devpack/tool/others)**
+> [card] [Other Tools](https://docs.z.ai/devpack/tool/others)
 
 **5. Endpoint Guide**
 
@@ -2731,30 +2796,30 @@ GLM Coding Plan supports both the Anthropic and OpenAI protocols. Make sure to c
 
 Once configured, you can begin coding with the GLM model!
 
-**Conversational Programming**
+> [tab] Conversational Programming
+>
+> ```bash theme={null}
+> # Using natural language commands in Claude Code
+> Please create a React component containing a user login form
+> ```
 
-```bash theme={null}
-# Using natural language commands in Claude Code
-Please create a React component containing a user login form
-```
+> [tab] Code Debugging
+>
+> ```bash theme={null}
+> # Describe the issue encountered
+> My API request returns a 404 error. Please help me check the code.
+> ```
 
-**Code Debugging**
-
-```bash theme={null}
-# Describe the issue encountered
-My API request returns a 404 error. Please help me check the code.
-```
-
-**Code Optimization**
-
-```bash theme={null}
-# Code optimization
-This function performs poorly. Please optimize it for me.
-```
+> [tab] Code Optimization
+>
+> ```bash theme={null}
+> # Code optimization
+> This function performs poorly. Please optimize it for me.
+> ```
 
 ## Advanced Features
 
-> **Vision MCP Server (Coding Plan Exclusive)**
+> [accordion] Vision MCP Server (Coding Plan Exclusive)
 >
 > All users can utilize the Vision MCP Server, which employs the flagship vision reasoning model to comprehend and analyze image content.
 >
@@ -2764,7 +2829,7 @@ This function performs poorly. Please optimize it for me.
 >
 > For detailed usage instructions, refer to the [Vision MCP Server](/devpack/mcp/vision-mcp-server) documentation.
 
-> **Web Search MCP Server (Coding Plan Exclusive)**
+> [accordion] Web Search MCP Server (Coding Plan Exclusive)
 >
 > All users can utilize the Web Search MCP Server to access the latest technical information.
 >
@@ -2774,7 +2839,7 @@ This function performs poorly. Please optimize it for me.
 >
 > For detailed usage instructions, refer to the [Web Search MCP Server](/devpack/mcp/search-mcp-server) documentation.
 
-> **Web Reader MCP Server (Coding Plan Exclusive)**
+> [accordion] Web Reader MCP Server (Coding Plan Exclusive)
 >
 > All users can utilize the Web Reader MCP Server to fetch full webpage content and extract structured data.
 >
@@ -2816,19 +2881,19 @@ When working with a coding agent, many developers focus too much on prompt-writi
 
 In a complex codebase, an effective task description typically includes four elements:
 
-> **Goal**
+> [accordion] Goal
 >
 > Clearly describe what needs to be built or changed, such as fixing a bug, implementing an endpoint, or refactoring a module.
 
-> **Context**
+> [accordion] Context
 >
 > Provide the relevant files, error messages, documentation, or examples. For example, specify which files, functions, or modules are involved.
 
-> **Constraints**
+> [accordion] Constraints
 >
 > List the engineering requirements the agent should follow, such as coding standards, architectural rules, security requirements, or dependency limitations.
 
-> **Done when**
+> [accordion] Done when
 >
 > Define how completion should be evaluated, such as tests passing, behavior changing as expected, or the bug no longer reproducing.
 
@@ -3076,19 +3141,19 @@ Together, these form the agent’s **active working context** for the task.
 
 If sessions are not managed carefully, unrelated tasks can accumulate in the same session and make the context unnecessarily complex. This often reduces the quality of the agent’s reasoning and execution. For that reason, deliberate session management is an important part of working effectively with coding agents. Common practices include:
 
-> **Use a separate session for each task**
+> [accordion] Use a separate session for each task
 >
 > Avoid mixing unrelated tasks in the same session so the working context stays clear.
 
-> **Avoid overly long sessions**
+> [accordion] Avoid overly long sessions
 >
 > When a session accumulates too much history, use summaries or compression to reduce context overhead.
 
-> **Start a new session for branch explorations**
+> [accordion] Start a new session for branch explorations
 >
 > If the task opens up a new line of investigation, continue it in a separate session instead of piling more changes into the original one.
 
-> **Periodically compress historical context**
+> [accordion] Periodically compress historical context
 >
 > Summarize older parts of the conversation to reduce pressure on the context window.
 
@@ -3109,8 +3174,6 @@ Through this workflow, a coding agent can gradually evolve from a simple code ge
 
 # Memory-mechanism
 Source: https://docs.z.ai/devpack/resources/memory-mechanism
-
-
 
 Memory enables a coding agent to retain context across tasks and sessions, reducing repeated input and improving execution efficiency. With a well-designed memory system, an agent can continuously understand the project structure, engineering conventions, and user preferences, and automatically reuse that information in future work.
 
@@ -3159,86 +3222,86 @@ Long-term memory
 
 ## **Core memory types in coding agents**
 
-**Session Memory**
+> [tab] Session Memory
+>
+> Session memory is the contextual information associated with the current task. It includes the current conversation history, recent tool outputs, the current execution plan, and the contents of the files currently in scope. This information typically lives in the model’s context window.
+>
+> For example:
+>
+> ```
+> User: Fix this Python bug
+> Agent: Analyze the error
+> Agent: Modify the code
+> Agent: Run tests
+> ```
+>
+> These execution steps all fall under session memory.
 
-Session memory is the contextual information associated with the current task. It includes the current conversation history, recent tool outputs, the current execution plan, and the contents of the files currently in scope. This information typically lives in the model’s context window.
+> [tab] Project Memory
+>
+> Project memory stores **long-lived information about the entire codebase**, such as the project architecture, coding standards, build workflows, and frequently used commands. This kind of memory is typically written into .md files and loaded at the start of a session.
+>
+> For example:
+>
+> ```
+> your-project/
+> ├── .claude/
+> │   ├── CLAUDE.md           # Main project instructions
+> │   └── rules/
+> │       ├── code-style.md   # Code style guide
+> │       ├── testing.md      # Testing conventions
+> │       └── security.md     # Security requirements
+> ```
+>
+> This way, the Agent will automatically follow these rules when modifying the code.
 
-For example:
+> [tab] Semantic Memory
+>
+> Semantic memory stores factual knowledge and reference information. Examples include API documentation, programming language rules, and project knowledge bases. In practice, this is often implemented through RAG (retrieval-augmented generation).
+>
+> A typical flow looks like this:
+>
+> ```
+> query
+> ↓
+> embedding
+> ↓
+> vector search
+> ↓
+> retrieve documents
+> ↓
+> LLM reasoning
+> ```
+>
+> This is also one of the most commonly used memorization methods at Coding Agent.
 
-```
-User: Fix this Python bug
-Agent: Analyze the error
-Agent: Modify the code
-Agent: Run tests
-```
+> [tab] Episodic Memory
+>
+> Episodic memory records an agent’s past experiences, such as the steps used to fix a previous bug, the root cause of a previous build failure, or a debugging strategy that worked well before. This type of memory helps the agent learn from prior experience.
+>
+> For example:
+>
+> ```
+> Episode:
+> CI failure caused by missing dependency
+> Solution: upgrade pip package
+> ```
 
-These execution steps all fall under session memory.
-
-**Project Memory**
-
-Project memory stores **long-lived information about the entire codebase**, such as the project architecture, coding standards, build workflows, and frequently used commands. This kind of memory is typically written into .md files and loaded at the start of a session.
-
-For example:
-
-```
-your-project/
-├── .claude/
-│   ├── CLAUDE.md           # Main project instructions
-│   └── rules/
-│       ├── code-style.md   # Code style guide
-│       ├── testing.md      # Testing conventions
-│       └── security.md     # Security requirements
-```
-
-This way, the Agent will automatically follow these rules when modifying the code.
-
-**Semantic Memory**
-
-Semantic memory stores factual knowledge and reference information. Examples include API documentation, programming language rules, and project knowledge bases. In practice, this is often implemented through RAG (retrieval-augmented generation).
-
-A typical flow looks like this:
-
-```
-query
-↓
-embedding
-↓
-vector search
-↓
-retrieve documents
-↓
-LLM reasoning
-```
-
-This is also one of the most commonly used memorization methods at Coding Agent.
-
-**Episodic Memory**
-
-Episodic memory records an agent’s past experiences, such as the steps used to fix a previous bug, the root cause of a previous build failure, or a debugging strategy that worked well before. This type of memory helps the agent learn from prior experience.
-
-For example:
-
-```
-Episode:
-CI failure caused by missing dependency
-Solution: upgrade pip package
-```
-
-**Procedural Memory**
-
-Procedural memory stores strategies or step-by-step workflows for completing tasks.
-
-For example:
-
-```
-Debug_Workflow.md
-1. read error log
-2. locate file
-3. write patch
-4. run tests
-```
-
-These memories are typically used in system prompt engineering, workflow templates, and agent policies.
+> [tab] Procedural Memory
+>
+> Procedural memory stores strategies or step-by-step workflows for completing tasks.
+>
+> For example:
+>
+> ```
+> Debug_Workflow.md
+> 1. read error log
+> 2. locate file
+> 3. write patch
+> 4. run tests
+> ```
+>
+> These memories are typically used in system prompt engineering, workflow templates, and agent policies.
 
 ## **The standard memory pattern used by coding agents**
 
@@ -3288,7 +3351,7 @@ One of the most practical principles for general-purpose coding agents is to dis
 
 ### \* Layered memory management
 
-> **Organization-level memory**
+> [accordion] Organization-level memory
 >
 > This layer contains rules defined and distributed at the team or company level, and applies across all developers and all relevant projects. Typical examples include:
 >
@@ -3300,7 +3363,7 @@ One of the most practical principles for general-purpose coding agents is to dis
 >
 > At the organizational level, a shared `sysytem.md` can be deployed to a system-level path and should not be easily excluded by individual users. In practice, this can also be distributed through centralized management tools such as hosted configuration, MDM, Group Policy, or Ansible. In a more general agent architecture, this means **organization-level memory should be treated as the highest-priority governance layer and should not be casually bypassed**.
 
-> **Project-level memory**
+> [accordion] Project-level memory
 >
 > This is the team-shared project context, and it is the most important memory layer for a coding agent. It should be version-controlled and shared across all collaborators. Typical examples include:
 >
@@ -3313,7 +3376,7 @@ One of the most practical principles for general-purpose coding agents is to dis
 >
 > Claude Code recommends storing this kind of information in a project-level `project.md`, and its `/init ` command can generate an initial draft automatically. That draft can then be refined with rules the model is unlikely to infer on its own. The key property of this layer is that it is **shared across the project, tracked in version control, and stable over time**.
 
-> **User-level memory**
+> [accordion] User-level memory
 >
 > This layer captures a developer’s personal preferences that apply across projects. It is best stored under the user’s home directory and treated as reusable personal context for all workspaces. In Claude Code, user instructions are stored separately from project instructions, and both are loaded at session start. This layer is a good place for:
 >
@@ -3324,7 +3387,7 @@ One of the most practical principles for general-purpose coding agents is to dis
 >
 > It should complement project conventions, not override them.
 
-> **Local memory**
+> [accordion] Local memory
 >
 > This layer is specific to your local copy of a project, but should not be committed to Git. A file such as local.md is a good place to store project-specific preferences that should remain private or machine-specific, such as:
 >
@@ -3336,7 +3399,7 @@ One of the most practical principles for general-purpose coding agents is to dis
 >
 > The value of this layer is that it **allows individuals to work efficiently without polluting team-shared memory**.
 
-> **Subagent / role-specific memory**
+> [accordion] Subagent / role-specific memory
 >
 > Another pattern worth generalizing is role-specific memory for subagents. Different subagents can maintain their own memory scopes rather than sharing a single global memory. This is especially important in multi-agent systems, where one of the most common failure modes is context pollution across roles.
 > A better pattern is to let each subagent retain only the memory relevant to its role:
@@ -3465,7 +3528,7 @@ This approach brings two direct benefits:
 
 ## **Memory troubleshooting**
 
-> **The coding agent is not following my `.md` memory files**
+> [accordion] The coding agent is not following my `.md` memory files
 >
 > `.md` memory files are typically provided to the agent as contextual instructions, not as enforced configuration.
 >
@@ -3477,7 +3540,7 @@ This approach brings two direct benefits:
 > * Check whether the `.md` files are located in a path or scope that is allowed to load in the current session.
 > * Check whether there are conflicting rules across multiple `.md` files. If different files give different instructions for the same behavior, the agent may choose one arbitrarily.
 
-> **I don’t know what auto memory has saved**
+> [accordion] I don’t know what auto memory has saved
 >
 > Most coding agents maintain auto memory in the background to capture project context, user preferences, or common actions.
 >
@@ -3486,13 +3549,13 @@ This approach brings two direct benefits:
 > * Run `/memory` (or a similar command) to view the current auto memory directory.
 > * Auto memory is typically stored as Markdown files that you can read, edit, or delete directly.
 
-> **My memory files are too large**
+> [accordion] My memory files are too large
 >
 > Oversized memory files consume more of the context window, reduce the agent’s adherence to instructions, and increase the likelihood of conflicts.
 >
 > It is recommended to split detailed content into multiple Markdown files and use file references or imports (such as `@path/to/file`), or move rules into a dedicated rules directory such as `rules/`.
 
-> **Instructions disappear after context compression**
+> [accordion] Instructions disappear after context compression
 >
 > Many coding agents **compress or summarize context** during long conversations in order to reduce context length.
 >
@@ -3562,6 +3625,13 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit. You 
   <tbody>
     <tr>
       <td>Model</td>
+      <td>GLM-5.4</td>
+      <td>4.6</td>
+      <td>1.1</td>
+      <td>16</td>
+    </tr>
+
+    <tr>
       <td>GLM-5.3</td>
       <td>6.9</td>
       <td>1.7</td>
@@ -3571,9 +3641,9 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit. You 
     <tr>
       <td>GLM-5.3-Flash\
       (Including MCP for visual understanding)</td>
-      <td>2.3</td>
-      <td>0.56</td>
-      <td>8</td>
+      <td>~~2.3~~ 1.15</td>
+      <td>~~0.56~~ 0.28</td>
+      <td>~~8~~ 4</td>
     </tr>
 
     <tr>
@@ -3606,25 +3676,104 @@ Each plan is subject to both a 5-hour usage limit and a weekly usage limit. You 
 >
 > **Peak hours**: Monday to Friday, 14:00–18:00 Singapore Standard Time (UTC+8).
 
+> [!NOTE]
+>
+> **Limited-Time Offer:** From November 24 to December 24, all usage of GLM-5.3-Flash will be charged at 50% of the original quota consumption rate, effectively doubling your available quota.
+
 ### Estimated Token Allowance
 
 The plan’s token usage will vary depending on the cache hit rate, as shown below:
 
-| Cache hit rate | Model | Team Standard (million tokens/week) | Team Advanced (million tokens/week) |
-| :- | :- | :- | :- |
-| 95% | GLM‑5.3 | 319–638 | 749–1,497 |
-| 95% | GLM‑5.3‑Flash | 965–1,930 | 2,267–4,533 |
-| 96% | GLM‑5.3 | 327–654 | 768–1,536 |
-| 96% | GLM‑5.3‑Flash | 990–1,981 | 2,326–4,652 |
-| 98% | GLM‑5.3 | 345–689 | 810–1,619 |
-| 98% | GLM‑5.3‑Flash | 1,045–2,090 | 2,454–4,908 |
+<table>
+  <thead>
+    <tr>
+      <th>Cache hit rate</th>
+      <th>Model</th>
+      <th>Team Standard \
+      (million tokens/week)</th>
+      <th>Team Advanced \
+      (million tokens/week)</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>95%</td>
+      <td>GLM-5.4</td>
+      <td>479–957</td>
+      <td>1,124–2,246</td>
+    </tr>
+
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.3</td>
+      <td>319–638</td>
+      <td>749–1,497</td>
+    </tr>
+
+    <tr>
+      <td>95%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~965–1,930~~\
+      1,930–3,860</td>
+      <td>~~2,267–4,533~~\
+      4,534–9,066</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM-5.4</td>
+      <td>491–981</td>
+      <td>1,152–2,304</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.3</td>
+      <td>327–654</td>
+      <td>768–1,536</td>
+    </tr>
+
+    <tr>
+      <td>96%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~990–1,981~~\
+      1,980–3,962</td>
+      <td>~~2,326–4,652~~\
+      4,652–9,304</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM-5.4</td>
+      <td>518–1,034</td>
+      <td>1,215–2,429</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.3</td>
+      <td>345–689</td>
+      <td>810–1,619</td>
+    </tr>
+
+    <tr>
+      <td>98%</td>
+      <td>GLM‑5.3‑Flash</td>
+      <td>~~1,045–2,090~~\
+      2,090–4,180</td>
+      <td>~~2,454–4,908~~\
+      4,908–9,816</td>
+    </tr>
+  </tbody>
+</table>
 
 **How the Range Is Calculated**
 
 * Maximum token allowance: All usage occurs during off-peak hours and is charged at 0.5× the standard credit rate.
 * Minimum token allowance: All usage occurs during peak hours and is charged at 1× the standard credit rate.
 
-**By fully leveraging off-peak discounts, users can save up to 92% compared with using the GLM-5.3 Standard API on a pay-as-you-go basis.**
+**By fully leveraging off-peak discounts, users can save up to 92% compared with using the GLM-5.4 Standard API on a pay-as-you-go basis.**
 
 ## Team Plan Key
 
@@ -3698,8 +3847,6 @@ During off-peak hours, plan users will enjoy higher concurrency benefits through
 # Tool Integration
 Source: https://docs.z.ai/devpack/tool/others
 
-
-
 ## Supported Tools
 
 > [!TIP]
@@ -3710,67 +3857,67 @@ Source: https://docs.z.ai/devpack/tool/others
 
 Click on the tool documentation below that you wish to use, and follow the corresponding integration guide to set it up.
 
-> **[ZCode (1.5× Usage)](/devpack/tool/zcode)**
+> [card] [ZCode](/devpack/tool/zcode)
 >
 > ZCode integrates AI agents into your existing toolchain.
 
-> **[Claude Code](/devpack/tool/claude)**
+> [card] [Claude Code](/devpack/tool/claude)
 >
 > The Claude Code IDE plugin supports VSCode and JetBrains.
 
-> **[Claude for IDE](/devpack/tool/claude-for-ide)**
+> [card] [Claude for IDE](/devpack/tool/claude-for-ide)
 >
 > The Claude Code IDE plugin supports VSCode and JetBrains.
 
-> **[Codex](/devpack/tool/codex)**
+> [card] [Codex](/devpack/tool/codex)
 >
 > OpenAI's AI coding agent that helps you write, review, and debug code.
 
-> **[OpenCode](/devpack/tool/opencode)**
+> [card] [OpenCode](/devpack/tool/opencode)
 >
 > The Claude Code IDE plugin supports VSCode and JetBrains.
 
-> **[Pi](/devpack/tool/pi)**
+> [card] [Pi](/devpack/tool/pi)
 >
 > A minimalist terminal coding agent with a small core, extensible via extensions, Skills, and Pi Packages.
 
-> **[Cursor](/devpack/tool/cursor)**
+> [card] [Cursor](/devpack/tool/cursor)
 >
 > An AI-first code editor that supports custom model configurations.
 
-> **[Cline](/devpack/tool/cline)**
+> [card] [Cline](/devpack/tool/cline)
 >
 > An AI programming extension for VS Code that supports code generation and file operations.
 
-> **[TRAE](/devpack/tool/trae)**
+> [card] [TRAE](/devpack/tool/trae)
 >
 > An AI editor capable of independently completing various development tasks.
 
-> **[Qoder](/devpack/tool/qoder)**
+> [card] [Qoder](/devpack/tool/qoder)
 >
 > An agentic coding platform designed for real software development.
 
-> **[Droid](/devpack/tool/droid)**
+> [card] [Droid](/devpack/tool/droid)
 >
 > Enterprise-grade AI coding agent that runs in the terminal to handle end-to-end workflows.
 
-> **[Kilo Code](/devpack/tool/kilo)**
+> [card] [Kilo Code](/devpack/tool/kilo)
 >
 > A powerful VS Code extension for code generation and project management.
 
-> **[Roo Code](/devpack/tool/roo)**
+> [card] [Roo Code](/devpack/tool/roo)
 >
 > A smart VS Code extension for code writing and refactoring.
 
-> **[Crush](/devpack/tool/crush)**
+> [card] [Crush](/devpack/tool/crush)
 >
 > A terminal-based AI programming tool that supports both CLI and TUI interfaces.
 
-> **[Goose](/devpack/tool/goose)**
+> [card] [Goose](/devpack/tool/goose)
 >
 > AI Agent tool, supporting local execution and automated engineering tasks.
 
-> **[Eigent](/devpack/tool/eigent)**
+> [card] [Eigent](/devpack/tool/eigent)
 >
 > A desktop AI agent built on a multi-agent architecture, capable of automating browser, terminal, and MCP-powered workflows.
 
@@ -3780,19 +3927,19 @@ Click on the tool documentation below that you wish to use, and follow the corre
 >
 > The general-purpose agent tools listed below are also supported and will continue to be served on a best-effort basis. Under high inference load, some requests may face temporary rate limits.
 
-> **[AutoClaw (1.5× Usage)](/devpack/tool/autoclaw)**
+> [card] [AutoClaw](/devpack/tool/autoclaw)
 >
 > Deeply optimized for GLM models, integrating specialized domain knowledge bases and workflows.
 
-> **[OpenClaw](/devpack/tool/openclaw)**
+> [card] [OpenClaw](/devpack/tool/openclaw)
 >
 > An open-source AI assistant that runs on local devices, supports multi-platform use.
 
-> **[Hermes Agent](#)**
+> [card] [Hermes Agent](#)
 >
 > An open-source evolving AI agent with persistent memory,getting smarter with use.
 
-> **[SillyTavern](#)**
+> [card] [SillyTavern](#)
 >
 > A highly customizable AI chat frontend for immersive roleplay with multi-model & media support.
 
@@ -3833,10 +3980,7 @@ In Cline, select `Use your own API Key`, then fill in the following configuratio
 * **API Provider**: Select `OpenAI Compatible`
 * **Base URL**: Enter `https://api.z.ai/api/coding/paas/v4`
 * **API Key**: Enter your Z.AI API Key
-* **Model**: Select "Use custom" and enter the GLM model code you want to use (e.g., `glm-5.2`)
-* **Other Configurations**:
-  * Uncheck **Support Images**
-  * Adjust **Context Window Size** based on your model (`glm-5.2` is `1000000`; other models `200000`)
+* **Model**: Select "Use custom" and enter the GLM model code you want to use (e.g., `glm-5.4`)
 
 ### 3. Get Started
 
@@ -3845,8 +3989,6 @@ Once configured, you can enter your requirements in the input box to let the mod
 
 # Legacy Plan Migration Notice
 Source: https://docs.z.ai/devpack/transition
-
-
 
 * Publication date: April 21, 2026
 
@@ -3948,8 +4090,6 @@ While your account holds both your current legacy plan and the complimentary pla
 # Usage Policy
 Source: https://docs.z.ai/devpack/usage-policy
 
-
-
 The GLM Coding Plan is your AI partner for tasks and code — a single subscription that unlocks a suite of agent tools for AI-powered coding and everyday office work.
 
 ## Rate Limits
@@ -4012,25 +4152,25 @@ GLM Slide/Poster Agent is an intelligent creation agent built for working people
 
 ## Examples
 
-**Market Analysis Report**
-
-> **Prompt**
+> [tab] Market Analysis Report
 >
-> Help an AI startup team create a big model market analysis PPT
-
-> **Display**
+> > [card] Prompt
+> >
+> > Help an AI startup team create a big model market analysis PPT
 >
-> ![slide](https://mintcdn.com/zhipu-32152247/fQm1SxNtD2jBDQ3i/images/slide-1.png?fit=max\&auto=format\&n=fQm1SxNtD2jBDQ3i\&q=85\&s=cbb392e136bea0d648427cdb0a316867)
+> > [card] Display
+> >
+> > ![slide](https://mintcdn.com/zhipu-32152247/fQm1SxNtD2jBDQ3i/images/slide-1.png?fit=max\&auto=format\&n=fQm1SxNtD2jBDQ3i\&q=85\&s=cbb392e136bea0d648427cdb0a316867)
 
-**Product Launch**
-
-> **Prompt**
+> [tab] Product Launch
 >
-> Make a poster for the release of my new visual understanding model
-
-> **Display**
+> > [card] Prompt
+> >
+> > Make a poster for the release of my new visual understanding model
 >
-> ![slide](https://mintcdn.com/zhipu-32152247/fQm1SxNtD2jBDQ3i/images/slide-2.png?fit=max\&auto=format\&n=fQm1SxNtD2jBDQ3i\&q=85\&s=0c1398a32c5d63840a57b39a1fd30436)
+> > [card] Display
+> >
+> > ![slide](https://mintcdn.com/zhipu-32152247/fQm1SxNtD2jBDQ3i/images/slide-2.png?fit=max\&auto=format\&n=fQm1SxNtD2jBDQ3i\&q=85\&s=0c1398a32c5d63840a57b39a1fd30436)
 
 ## Core Features
 
@@ -4065,8 +4205,6 @@ Describe your slide or poster needs in one sentence, and GLM Slide/Poster Agent 
 
 # Translation Agent
 Source: https://docs.z.ai/guides/agents/translation
-
-
 
 ## Overview
 
@@ -4193,11 +4331,9 @@ Pay-as-you-go by Token usage, \$3 per 1 million Tokens
 # Video Effect Template Agent
 Source: https://docs.z.ai/guides/agents/video-template
 
-
-
 ## Overview
 
-Includes three popular special effects video templates: french\_kiss, bodyshake, and sexy\_me. Users can upload a single image to generate a professional-grade special effects video with a single click. The app is easy to use, produces smooth images, and effectively improves the efficiency and quality of short video creation.
+Includes three popular special effects video templates: french_kiss, bodyshake, and sexy_me. Users can upload a single image to generate a professional-grade special effects video with a single click. The app is easy to use, produces smooth images, and effectively improves the efficiency and quality of short video creation.
 
 ## Examples
 
@@ -4222,7 +4358,7 @@ Includes three popular special effects video templates: french\_kiss, bodyshake,
 
   <tr>
     <td>
-      french\_kiss
+      french_kiss
     </td>
 
     <td>
@@ -4258,7 +4394,7 @@ Includes three popular special effects video templates: french\_kiss, bodyshake,
 
   <tr>
     <td>
-      sexy\_me
+      sexy_me
     </td>
 
     <td>
@@ -4308,7 +4444,7 @@ Includes three popular special effects video templates: french\_kiss, bodyshake,
 * Prompt: "Video content: The character performs a rhythmic dance sequence in an indoor setting. She starts by swaying her hips, then turns to the other side, briefly shaking her hips in a playful manner. Her movements are smooth and confident, consistently emphasizing rhythm and expressiveness. Requirement: Movement intensity – high."
 * Effect Limitations: During the turning motion, body structure distortion or hand clipping may occasionally occur. For hip-shaking actions, motion may sometimes appear disconnected or visually unnatural.
 
-3. **Sexy\_Me Template：**
+3. **Sexy_Me Template：**
 
 * Image Quantity: Required; Only 1 image can be uploaded.
 * Number of People in Image: Only supports single-person photos (female or male) in either realistic or anime style.
@@ -4323,8 +4459,6 @@ Pay-as-you-go based on number of videos, \$ 0.2 per video
 
 # Context Caching
 Source: https://docs.z.ai/guides/capabilities/cache
-
-
 
 Context caching functionality significantly reduces token consumption and response latency by caching repeated context content. When you repeatedly use the same system prompts or conversation history in dialogues, the caching mechanism automatically identifies and reuses this content, thereby improving performance and reducing costs.
 
@@ -4346,276 +4480,276 @@ This mechanism is particularly suitable for the following scenarios:
 
 ## Code Examples
 
-**cURL**
+> [tab] cURL
+>
+> **Basic Caching Example**
+>
+> ```bash theme={null}
+> # First request - establish cache
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "system",
+>             "content": "You are a professional data analyst, skilled at explaining data trends and providing business insights."
+>         },
+>         {
+>             "role": "user",
+>             "content": "How to analyze user retention rate?"
+>         }
+>     ]
+> }'
+> ```
+>
+> **Cache Reuse Example**
+>
+> ```bash theme={null}
+> # Second request - reuse system prompt cache
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "system",
+>             "content": "You are a professional data analyst, skilled at explaining data trends and providing business insights."
+>         },
+>         {
+>             "role": "user",
+>             "content": "What is funnel analysis?"
+>         }
+>     ]
+> }'
+> ```
 
-**Basic Caching Example**
-
-```bash theme={null}
-# First request - establish cache
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "system",
-            "content": "You are a professional data analyst, skilled at explaining data trends and providing business insights."
-        },
-        {
-            "role": "user",
-            "content": "How to analyze user retention rate?"
-        }
-    ]
-}'
-```
-
-**Cache Reuse Example**
-
-```bash theme={null}
-# Second request - reuse system prompt cache
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "system",
-            "content": "You are a professional data analyst, skilled at explaining data trends and providing business insights."
-        },
-        {
-            "role": "user",
-            "content": "What is funnel analysis?"
-        }
-    ]
-}'
-```
-
-**Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
-
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Basic Conversation Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='Your API key')
-
-# First request - establish cache
-response1 = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a professional technical documentation assistant, skilled at explaining complex technical concepts. Please answer user questions with clear and concise language, and provide practical code examples."
-        },
-        {
-            "role": "user",
-            "content": "What is RESTful API?"
-        }
-    ]
-)
-
-print("First request result:")
-print(f"Reply: {response1.choices[0].message.content}")
-print(f"Total tokens: {response1.usage.total_tokens}")
-print(f"Cached tokens: {response1.usage.prompt_tokens_details.cached_tokens if hasattr(response1.usage, 'prompt_tokens_details') else 0}")
-
-# Second request - reuse system prompt cache
-response2 = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a professional technical documentation assistant, skilled at explaining complex technical concepts. Please answer user questions with clear and concise language, and provide practical code examples."  # Same system prompt
-        },
-        {
-            "role": "user",
-            "content": "What are the differences between GraphQL and RESTful API?"
-        }
-    ]
-)
-
-print("\nSecond request result:")
-print(f"Reply: {response2.choices[0].message.content}")
-print(f"Total tokens: {response2.usage.total_tokens}")
-print(f"Cached tokens: {response2.usage.prompt_tokens_details.cached_tokens if hasattr(response2.usage, 'prompt_tokens_details') else 0}")
-```
-
-**Long Document Analysis Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='Your API key')
-
-# Long document content (simulated)
-long_document = """
-This is a detailed technical specification document that includes system architecture, API design, database structure, and many other aspects.
-The document is very long and contains a lot of technical details and implementation instructions...
-[Large amount of document content omitted here]
-"""
-
-# First analysis - establish document cache
-response1 = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": f"Please answer user questions based on the following technical document:\n\n{long_document}"
-        },
-        {
-            "role": "user",
-            "content": "What is the main architecture of this system?"
-        }
-    ]
-)
-
-print("First analysis:")
-print(f"Total tokens: {response1.usage.total_tokens}")
-print(f"Cached tokens: {response1.usage.prompt_tokens_details.cached_tokens if hasattr(response1.usage, 'prompt_tokens_details') else 0}")
-
-# Second analysis - reuse document cache
-response2 = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": f"Please answer user questions based on the following technical document:\n\n{long_document}"  # Same document content
-        },
-        {
-            "role": "user",
-            "content": "What are the characteristics of the API design?"
-        }
-    ]
-)
-
-print("\nSecond analysis:")
-print(f"Total tokens: {response2.usage.total_tokens}")
-print(f"Cached tokens: {response2.usage.prompt_tokens_details.cached_tokens if hasattr(response2.usage, 'prompt_tokens_details') else 0}")
-print(f"Cache savings: {response2.usage.prompt_tokens_details.cached_tokens / response2.usage.total_tokens * 100:.1f}%")
-```
-
-**Multi-turn Conversation Caching Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='Your API key')
-
-# Build conversation history
-conversation_history = [
-    {"role": "system", "content": "You are a Python programming assistant, helping users solve programming problems."},
-    {"role": "user", "content": "How to create a simple Flask application?"},
-    {"role": "assistant", "content": "Creating a Flask application is simple, first install Flask..."},
-    {"role": "user", "content": "How to add routes?"},
-    {"role": "assistant", "content": "In Flask, add routes using the @app.route decorator..."},
-]
-
-# Continue conversation - reuse conversation history cache
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=conversation_history + [
-        {"role": "user", "content": "How to handle POST requests?"}
-    ]
-)
-
-print("Conversation reply:")
-print(f"Content: {response.choices[0].message.content}")
-print(f"Total tokens: {response.usage.total_tokens}")
-print(f"Cached tokens: {response.usage.prompt_tokens_details.cached_tokens if hasattr(response.usage, 'prompt_tokens_details') else 0}")
-
-# Calculate cache efficiency
-if hasattr(response.usage, 'prompt_tokens_details') and response.usage.prompt_tokens_details.cached_tokens:
-    cache_ratio = response.usage.prompt_tokens_details.cached_tokens / response.usage.prompt_tokens * 100
-    print(f"Cache hit rate: {cache_ratio:.1f}%")
-```
-
-**Batch Processing Optimization Example**
-
-````python theme={null}
-from zai import ZaiClient
-import time
-
-# Initialize client
-client = ZaiClient(api_key='Your API key')
-
-# Common system prompt
-system_prompt = """
-You are a professional code review assistant. Please analyze the provided code from the following aspects:
-1. Code quality and readability
-2. Performance optimization suggestions
-3. Security considerations
-4. Best practice recommendations
-Please provide specific improvement suggestions.
-"""
-
-# List of code snippets to review
-code_snippets = [
-    "def calculate_sum(numbers): return sum(numbers)",
-    "class User: def __init__(self, name): self.name = name",
-    "for i in range(len(items)): print(items[i])",
-    "if user_input == 'yes' or user_input == 'y': return True"
-]
-
-results = []
-total_cached_tokens = 0
-
-for i, code in enumerate(code_snippets):
-    start_time = time.time()
-    
-    response = client.chat.completions.create(
-        model="glm-5.3",
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": f"Please review the following code:\n```python\n{code}\n```"}
-        ]
-    )
-    
-    end_time = time.time()
-    
-    # Count cache effects
-    cached_tokens = 0
-    if hasattr(response.usage, 'prompt_tokens_details') and response.usage.prompt_tokens_details.cached_tokens:
-        cached_tokens = response.usage.prompt_tokens_details.cached_tokens
-        total_cached_tokens += cached_tokens
-    
-    results.append({
-        'code': code,
-        'review': response.choices[0].message.content,
-        'total_tokens': response.usage.total_tokens,
-        'cached_tokens': cached_tokens,
-        'response_time': end_time - start_time
-    })
-    
-    print(f"Code snippet {i+1} review completed:")
-    print(f"  Response time: {end_time - start_time:.2f}s")
-    print(f"  Cached tokens: {cached_tokens}")
-    print(f"  Total tokens: {response.usage.total_tokens}")
-    print()
-
-print(f"Batch processing completed, total cached tokens: {total_cached_tokens}")
-````
+> [tab] Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Basic Conversation Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='Your API key')
+>
+> # First request - establish cache
+> response1 = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a professional technical documentation assistant, skilled at explaining complex technical concepts. Please answer user questions with clear and concise language, and provide practical code examples."
+>         },
+>         {
+>             "role": "user",
+>             "content": "What is RESTful API?"
+>         }
+>     ]
+> )
+>
+> print("First request result:")
+> print(f"Reply: {response1.choices[0].message.content}")
+> print(f"Total tokens: {response1.usage.total_tokens}")
+> print(f"Cached tokens: {response1.usage.prompt_tokens_details.cached_tokens if hasattr(response1.usage, 'prompt_tokens_details') else 0}")
+>
+> # Second request - reuse system prompt cache
+> response2 = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a professional technical documentation assistant, skilled at explaining complex technical concepts. Please answer user questions with clear and concise language, and provide practical code examples."  # Same system prompt
+>         },
+>         {
+>             "role": "user",
+>             "content": "What are the differences between GraphQL and RESTful API?"
+>         }
+>     ]
+> )
+>
+> print("\nSecond request result:")
+> print(f"Reply: {response2.choices[0].message.content}")
+> print(f"Total tokens: {response2.usage.total_tokens}")
+> print(f"Cached tokens: {response2.usage.prompt_tokens_details.cached_tokens if hasattr(response2.usage, 'prompt_tokens_details') else 0}")
+> ```
+>
+> **Long Document Analysis Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='Your API key')
+>
+> # Long document content (simulated)
+> long_document = """
+> This is a detailed technical specification document that includes system architecture, API design, database structure, and many other aspects.
+> The document is very long and contains a lot of technical details and implementation instructions...
+> [Large amount of document content omitted here]
+> """
+>
+> # First analysis - establish document cache
+> response1 = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": f"Please answer user questions based on the following technical document:\n\n{long_document}"
+>         },
+>         {
+>             "role": "user",
+>             "content": "What is the main architecture of this system?"
+>         }
+>     ]
+> )
+>
+> print("First analysis:")
+> print(f"Total tokens: {response1.usage.total_tokens}")
+> print(f"Cached tokens: {response1.usage.prompt_tokens_details.cached_tokens if hasattr(response1.usage, 'prompt_tokens_details') else 0}")
+>
+> # Second analysis - reuse document cache
+> response2 = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": f"Please answer user questions based on the following technical document:\n\n{long_document}"  # Same document content
+>         },
+>         {
+>             "role": "user",
+>             "content": "What are the characteristics of the API design?"
+>         }
+>     ]
+> )
+>
+> print("\nSecond analysis:")
+> print(f"Total tokens: {response2.usage.total_tokens}")
+> print(f"Cached tokens: {response2.usage.prompt_tokens_details.cached_tokens if hasattr(response2.usage, 'prompt_tokens_details') else 0}")
+> print(f"Cache savings: {response2.usage.prompt_tokens_details.cached_tokens / response2.usage.total_tokens * 100:.1f}%")
+> ```
+>
+> **Multi-turn Conversation Caching Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='Your API key')
+>
+> # Build conversation history
+> conversation_history = [
+>     {"role": "system", "content": "You are a Python programming assistant, helping users solve programming problems."},
+>     {"role": "user", "content": "How to create a simple Flask application?"},
+>     {"role": "assistant", "content": "Creating a Flask application is simple, first install Flask..."},
+>     {"role": "user", "content": "How to add routes?"},
+>     {"role": "assistant", "content": "In Flask, add routes using the @app.route decorator..."},
+> ]
+>
+> # Continue conversation - reuse conversation history cache
+> response = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=conversation_history + [
+>         {"role": "user", "content": "How to handle POST requests?"}
+>     ]
+> )
+>
+> print("Conversation reply:")
+> print(f"Content: {response.choices[0].message.content}")
+> print(f"Total tokens: {response.usage.total_tokens}")
+> print(f"Cached tokens: {response.usage.prompt_tokens_details.cached_tokens if hasattr(response.usage, 'prompt_tokens_details') else 0}")
+>
+> # Calculate cache efficiency
+> if hasattr(response.usage, 'prompt_tokens_details') and response.usage.prompt_tokens_details.cached_tokens:
+>     cache_ratio = response.usage.prompt_tokens_details.cached_tokens / response.usage.prompt_tokens * 100
+>     print(f"Cache hit rate: {cache_ratio:.1f}%")
+> ```
+>
+> **Batch Processing Optimization Example**
+>
+> ````python theme={null}
+> from zai import ZaiClient
+> import time
+>
+> # Initialize client
+> client = ZaiClient(api_key='Your API key')
+>
+> # Common system prompt
+> system_prompt = """
+> You are a professional code review assistant. Please analyze the provided code from the following aspects:
+> 1. Code quality and readability
+> 2. Performance optimization suggestions
+> 3. Security considerations
+> 4. Best practice recommendations
+> Please provide specific improvement suggestions.
+> """
+>
+> # List of code snippets to review
+> code_snippets = [
+>     "def calculate_sum(numbers): return sum(numbers)",
+>     "class User: def __init__(self, name): self.name = name",
+>     "for i in range(len(items)): print(items[i])",
+>     "if user_input == 'yes' or user_input == 'y': return True"
+> ]
+>
+> results = []
+> total_cached_tokens = 0
+>
+> for i, code in enumerate(code_snippets):
+>     start_time = time.time()
+>
+>     response = client.chat.completions.create(
+>         model="glm-5.4",
+>         messages=[
+>             {"role": "system", "content": system_prompt},
+>             {"role": "user", "content": f"Please review the following code:\n```python\n{code}\n```"}
+>         ]
+>     )
+>
+>     end_time = time.time()
+>
+>     # Count cache effects
+>     cached_tokens = 0
+>     if hasattr(response.usage, 'prompt_tokens_details') and response.usage.prompt_tokens_details.cached_tokens:
+>         cached_tokens = response.usage.prompt_tokens_details.cached_tokens
+>         total_cached_tokens += cached_tokens
+>
+>     results.append({
+>         'code': code,
+>         'review': response.choices[0].message.content,
+>         'total_tokens': response.usage.total_tokens,
+>         'cached_tokens': cached_tokens,
+>         'response_time': end_time - start_time
+>     })
+>
+>     print(f"Code snippet {i+1} review completed:")
+>     print(f"  Response time: {end_time - start_time:.2f}s")
+>     print(f"  Cached tokens: {cached_tokens}")
+>     print(f"  Total tokens: {response.usage.total_tokens}")
+>     print()
+>
+> print(f"Batch processing completed, total cached tokens: {total_cached_tokens}")
+> ````
 
 Response contains context cache token usage information:
 
@@ -4634,144 +4768,144 @@ Response contains context cache token usage information:
 
 ## Best Practices
 
-**System Prompt Optimization**
+> [tab] System Prompt Optimization
+>
+> Use stable system prompts
+>
+> ```python theme={null}
+> # Recommended: Use stable system prompts
+> system_prompt = """
+> You are a professional technical consultant with the following characteristics:
+> - Deep technical background and rich project experience
+> - Able to provide accurate and practical technical advice
+> - Good at explaining complex concepts in clear and concise language
+> Please provide professional technical guidance based on user questions.
+> """
+> ```
 
-Use stable system prompts
+> [tab] Document Content Reuse
+>
+> Use long documents as system messages
+>
+> ```python theme={null}
+> # Recommended: Use long documents as system messages
+> def create_document_based_chat(document_content, user_question):
+>     return client.chat.completions.create(
+>         model="glm-5.4",
+>         messages=[
+>             {
+>                 "role": "system",
+>                 "content": f"Please answer user questions based on the following document content:\n\n{document_content}"
+>             },
+>             {
+>                 "role": "user",
+>                 "content": user_question
+>             }
+>         ]
+>     )
+>
+> # Multiple calls with the same document, system prompts will be cached
+> questions = ["What is the main content of the document?", "What are the key points?", "How to implement these suggestions?"]
+> for question in questions:
+>     response = create_document_based_chat(document_content, question)
+>     # Second and subsequent calls will hit the cache
+> ```
 
-```python theme={null}
-# Recommended: Use stable system prompts
-system_prompt = """
-You are a professional technical consultant with the following characteristics:
-- Deep technical background and rich project experience
-- Able to provide accurate and practical technical advice
-- Good at explaining complex concepts in clear and concise language
-Please provide professional technical guidance based on user questions.
-"""
-```
-
-**Document Content Reuse**
-
-Use long documents as system messages
-
-```python theme={null}
-# Recommended: Use long documents as system messages
-def create_document_based_chat(document_content, user_question):
-    return client.chat.completions.create(
-        model="glm-5.3",
-        messages=[
-            {
-                "role": "system",
-                "content": f"Please answer user questions based on the following document content:\n\n{document_content}"
-            },
-            {
-                "role": "user",
-                "content": user_question
-            }
-        ]
-    )
-
-# Multiple calls with the same document, system prompts will be cached
-questions = ["What is the main content of the document?", "What are the key points?", "How to implement these suggestions?"]
-for question in questions:
-    response = create_document_based_chat(document_content, question)
-    # Second and subsequent calls will hit the cache
-```
-
-**Conversation History Management**
-
-Manage conversation history to improve cache efficiency
-
-```python theme={null}
-class ConversationManager:
-    def __init__(self, client, system_prompt):
-        self.client = client
-        self.system_prompt = system_prompt
-        self.history = [{"role": "system", "content": system_prompt}]
-    
-    def add_message(self, role, content):
-        self.history.append({"role": role, "content": content})
-    
-    def get_response(self, user_message):
-        # Add user message
-        self.add_message("user", user_message)
-        
-        # Get reply (conversation history will be cached)
-        response = self.client.chat.completions.create(
-            model="glm-5.3",
-            messages=self.history
-        )
-        
-        # Add assistant reply to history
-        assistant_message = response.choices[0].message.content
-        self.add_message("assistant", assistant_message)
-        
-        return response
-    
-    def get_cache_stats(self, response):
-        """Get cache statistics"""
-        if hasattr(response.usage, 'prompt_tokens_details'):
-            cached = response.usage.prompt_tokens_details.cached_tokens or 0
-            total = response.usage.prompt_tokens
-            return f"Cache hit: {cached}/{total} ({cached/total*100:.1f}%)"
-        return "No cache information"
-
-# Usage example
-manager = ConversationManager(client, "You are a programming assistant...")
-response1 = manager.get_response("How to learn Python?")
-response2 = manager.get_response("Recommend some learning resources")  # Will reuse previous conversation cache
-```
+> [tab] Conversation History Management
+>
+> Manage conversation history to improve cache efficiency
+>
+> ```python theme={null}
+> class ConversationManager:
+>     def __init__(self, client, system_prompt):
+>         self.client = client
+>         self.system_prompt = system_prompt
+>         self.history = [{"role": "system", "content": system_prompt}]
+>
+>     def add_message(self, role, content):
+>         self.history.append({"role": role, "content": content})
+>
+>     def get_response(self, user_message):
+>         # Add user message
+>         self.add_message("user", user_message)
+>
+>         # Get reply (conversation history will be cached)
+>         response = self.client.chat.completions.create(
+>             model="glm-5.4",
+>             messages=self.history
+>         )
+>
+>         # Add assistant reply to history
+>         assistant_message = response.choices[0].message.content
+>         self.add_message("assistant", assistant_message)
+>
+>         return response
+>
+>     def get_cache_stats(self, response):
+>         """Get cache statistics"""
+>         if hasattr(response.usage, 'prompt_tokens_details'):
+>             cached = response.usage.prompt_tokens_details.cached_tokens or 0
+>             total = response.usage.prompt_tokens
+>             return f"Cache hit: {cached}/{total} ({cached/total*100:.1f}%)"
+>         return "No cache information"
+>
+> # Usage example
+> manager = ConversationManager(client, "You are a programming assistant...")
+> response1 = manager.get_response("How to learn Python?")
+> response2 = manager.get_response("Recommend some learning resources")  # Will reuse previous conversation cache
+> ```
 
 ## Use Cases
 
-> **Multi-turn Conversations**
+> [card] Multi-turn Conversations
 >
 > * Intelligent customer service systems
 > * Personal assistant services
 
-> **Batch Processing**
+> [card] Batch Processing
 >
 > * Code review batch processing
 > * Content batch analysis
 
-> **Template Applications**
+> [card] Template Applications
 >
 > * Report generation templates
 > * Standardized process handling
 
-> **Education and Training**
+> [card] Education and Training
 >
 > * Homework grading assistance
 > * Learning material analysis
 
 ## Important Notes
 
-**Understanding Cache Mechanism**
+> [tab] Understanding Cache Mechanism
+>
+> * Caching is automatically triggered based on content similarity, no manual configuration required
+> * Identical content has the highest cache hit rate
+> * Minor formatting differences may affect cache effectiveness
+> * Cache has reasonable time limits, will recalculate after expiration
 
-* Caching is automatically triggered based on content similarity, no manual configuration required
-* Identical content has the highest cache hit rate
-* Minor formatting differences may affect cache effectiveness
-* Cache has reasonable time limits, will recalculate after expiration
+> [tab] Cost Optimization Suggestions
+>
+> * Cached tokens are billed at lower prices
+> * Long documents and repeated content have the most significant cache effects
+> * Design system prompts reasonably to improve reuse rates
+> * Monitor cache hit rates and optimize usage patterns
 
-**Cost Optimization Suggestions**
+> [tab] Performance Considerations
+>
+> * Caching can significantly improve response speed
+> * First request to establish cache may be slightly slower
+> * Manage conversation history length reasonably
+> * Avoid overly frequent content changes
 
-* Cached tokens are billed at lower prices
-* Long documents and repeated content have the most significant cache effects
-* Design system prompts reasonably to improve reuse rates
-* Monitor cache hit rates and optimize usage patterns
-
-**Performance Considerations**
-
-* Caching can significantly improve response speed
-* First request to establish cache may be slightly slower
-* Manage conversation history length reasonably
-* Avoid overly frequent content changes
-
-**Best Practices**
-
-* Use stable system prompt templates
-* Process long documents as system messages
-* Organize conversation history structure reasonably
-* Regularly analyze cache effectiveness and optimize
+> [tab] Best Practices
+>
+> * Use stable system prompt templates
+> * Process long documents as system messages
+> * Organize conversation history structure reasonably
+> * Regularly analyze cache effectiveness and optimize
 
 ## Billing Information
 
@@ -4805,8 +4939,6 @@ Compared to no cache (2500 × 0.01/1000 = 0.025), saves 24%
 # Function Calling
 Source: https://docs.z.ai/guides/capabilities/function-calling
 
-
-
 Function Calling allows AI models to call external functions and APIs, greatly expanding the capability boundaries of intelligent agents, enabling them to perform specific operations and obtain real-time data.
 
 ## Features
@@ -4831,108 +4963,108 @@ Key fields in function calling responses:
 
 By defining function tools and handling function calls, AI models can perform various external operations:
 
-**Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
-
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Complete Example**
-
-```python theme={null}
-import json
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='your_api_key')
-
-# Define weather query function
-def get_weather(city: str) -> dict:
-    """Get weather information for specified city"""
-    # This should call a real weather API
-    weather_data = {
-        "city": city,
-        "temperature": "22°C",
-        "condition": "Sunny",
-        "humidity": "65%",
-        "wind_speed": "5 km/h"
-    }
-    return weather_data
-
-# Define function tools
-tools = [
-    {
-        "type": "function",
-        "function": {
-            "name": "get_weather",
-            "description": "Get current weather information for specified city",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "city": {
-                        "type": "string",
-                        "description": "City name, e.g.: Beijing, Shanghai"
-                    }
-                },
-                "required": ["city"]
-            }
-        }
-    }
-]
-
-# Make conversation request
-response = client.chat.completions.create(
-    model="glm-5.3",  # Use model that supports function calling
-    messages=[
-        {"role": "user", "content": "How's the weather in Beijing today?"}
-    ],
-    tools=tools,         # Pass function tools
-    tool_choice="auto"   # Automatically choose whether to call functions
-)
-
-# Handle function calls
-message = response.choices[0].message
-messages = [{"role": "user", "content": "How's the weather in Beijing today?"}]
-messages.append(message.model_dump())
-
-if message.tool_calls:
-    for tool_call in message.tool_calls:
-        if tool_call.function.name == "get_weather":
-            # Parse parameters and call function
-            args = json.loads(tool_call.function.arguments)
-            weather_result = get_weather(args.get("city"))
-            
-            # Return function result to model
-            messages.append({
-                "role": "tool",
-                "content": json.dumps(weather_result, ensure_ascii=False),
-                "tool_call_id": tool_call.id
-            })
-    
-    # Get final answer
-    final_response = client.chat.completions.create(
-        model="glm-5.3",
-        messages=messages,
-        tools=tools
-    )
-    
-    print(final_response.choices[0].message.content)
-else:
-    print(message.content)
-```
+> [tab] Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Complete Example**
+>
+> ```python theme={null}
+> import json
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='your_api_key')
+>
+> # Define weather query function
+> def get_weather(city: str) -> dict:
+>     """Get weather information for specified city"""
+>     # This should call a real weather API
+>     weather_data = {
+>         "city": city,
+>         "temperature": "22°C",
+>         "condition": "Sunny",
+>         "humidity": "65%",
+>         "wind_speed": "5 km/h"
+>     }
+>     return weather_data
+>
+> # Define function tools
+> tools = [
+>     {
+>         "type": "function",
+>         "function": {
+>             "name": "get_weather",
+>             "description": "Get current weather information for specified city",
+>             "parameters": {
+>                 "type": "object",
+>                 "properties": {
+>                     "city": {
+>                         "type": "string",
+>                         "description": "City name, e.g.: Beijing, Shanghai"
+>                     }
+>                 },
+>                 "required": ["city"]
+>             }
+>         }
+>     }
+> ]
+>
+> # Make conversation request
+> response = client.chat.completions.create(
+>     model="glm-5.4",  # Use model that supports function calling
+>     messages=[
+>         {"role": "user", "content": "How's the weather in Beijing today?"}
+>     ],
+>     tools=tools,         # Pass function tools
+>     tool_choice="auto"   # Automatically choose whether to call functions
+> )
+>
+> # Handle function calls
+> message = response.choices[0].message
+> messages = [{"role": "user", "content": "How's the weather in Beijing today?"}]
+> messages.append(message.model_dump())
+>
+> if message.tool_calls:
+>     for tool_call in message.tool_calls:
+>         if tool_call.function.name == "get_weather":
+>             # Parse parameters and call function
+>             args = json.loads(tool_call.function.arguments)
+>             weather_result = get_weather(args.get("city"))
+>
+>             # Return function result to model
+>             messages.append({
+>                 "role": "tool",
+>                 "content": json.dumps(weather_result, ensure_ascii=False),
+>                 "tool_call_id": tool_call.id
+>             })
+>
+>     # Get final answer
+>     final_response = client.chat.completions.create(
+>         model="glm-5.4",
+>         messages=messages,
+>         tools=tools
+>     )
+>
+>     print(final_response.choices[0].message.content)
+> else:
+>     print(message.content)
+> ```
 
 ## Scenario Examples
 
@@ -4940,7 +5072,7 @@ else:
 >
 > When using function calling, please ensure proper security validation and permission control for external APIs and database operations.
 
-> **Multi-function Assistant**
+> [accordion] Multi-function Assistant
 >
 > ```python theme={null}
 > import json
@@ -5053,7 +5185,7 @@ else:
 >         messages = [{"role": "user", "content": user_message}]
 >
 >         response = self.client.chat.completions.create(
->             model="glm-5.3",
+>             model="glm-5.4",
 >             messages=messages,
 >             tools=self.tools,
 >             tool_choice="auto"
@@ -5080,7 +5212,7 @@ else:
 >
 >             # Get final answer
 >             final_response = self.client.chat.completions.create(
->                 model="glm-5.3",
+>                 model="glm-5.4",
 >                 messages=messages,
 >                 tools=self.tools
 >             )
@@ -5098,7 +5230,7 @@ else:
 > print(agent.chat("Search for the latest developments in artificial intelligence"))
 > ```
 
-> **Database Query**
+> [accordion] Database Query
 >
 > ```python theme={null}
 > import sqlite3
@@ -5143,7 +5275,7 @@ else:
 > }
 > ```
 
-> **File Operations**
+> [accordion] File Operations
 >
 > ```python theme={null}
 > import os
@@ -5201,7 +5333,7 @@ else:
 > }
 > ```
 
-> **API Integration**
+> [accordion] API Integration
 >
 > ```python theme={null}
 > import requests
@@ -5260,13 +5392,13 @@ else:
 
 ## Best Practices
 
-> **Function Design Principles**
+> [card] Function Design Principles
 >
 > * Single responsibility: Each function should do one thing
 > * Clear naming: Function and parameter names should be meaningful
 > * Complete description: Provide detailed function and parameter descriptions
 
-> **Security Considerations**
+> [card] Security Considerations
 >
 > * Input validation: Strictly validate all input parameters
 > * Permission control: Limit function access permissions
@@ -5387,8 +5519,6 @@ def protected_function(user_id: str, operation: str, data: dict) -> dict:
 # Tool Streaming Output
 Source: https://docs.z.ai/guides/capabilities/stream-tool
 
-
-
 Stream Tool Call is a unique feature of Z.ai's latest model, allowing real-time access to reasoning processes, response content, and tool call information during tool invocation, providing better user experience and real-time feedback.
 
 ## Features
@@ -5413,117 +5543,117 @@ The `delta` object in streaming responses contains the following fields:
 
 By setting the `tool_stream=True` parameter, you can enable streaming tool call functionality:
 
-**Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
-
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Complete Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='Your API Key')
-
-# Create streaming tool call request
-response = client.chat.completions.create(
-    model="glm-5.3",  # Use model that supports tool calling
-    messages=[
-        {"role": "user", "content": "How's the weather in Beijing?"},
-    ],
-    tools=[
-        {
-            "type": "function",
-            "function": {
-                "name": "get_weather",
-                "description": "Get current weather conditions for a specified location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {"type": "string", "description": "City, e.g.: Beijing, Shanghai"},
-                        "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
-                    },
-                    "required": ["location"]
-                }
-            }
-        }
-    ],
-    stream=True,        # Enable streaming output
-    tool_stream=True    # Enable tool call streaming output
-)
-
-# Initialize variables to collect streaming data
-reasoning_content = ""      # Reasoning process content
-content = ""               # Response content
-final_tool_calls = {}      # Tool call information
-reasoning_started = False  # Reasoning process start flag
-content_started = False    # Content output start flag
-
-# Process streaming response
-for chunk in response:
-    if not chunk.choices:
-        continue
-
-    delta = chunk.choices[0].delta
-
-    # Handle streaming reasoning process output
-    if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
-        if not reasoning_started and delta.reasoning_content.strip():
-            print("\n🧠 Thinking Process:")
-            reasoning_started = True
-        reasoning_content += delta.reasoning_content
-        print(delta.reasoning_content, end="", flush=True)
-
-    # Handle streaming response content output
-    if hasattr(delta, 'content') and delta.content:
-        if not content_started and delta.content.strip():
-            print("\n\n💬 Response Content:")
-            content_started = True
-        content += delta.content
-        print(delta.content, end="", flush=True)
-
-    # Handle streaming tool call information
-    if delta.tool_calls:
-        for tool_call in delta.tool_calls:
-            index = tool_call.index
-            if index not in final_tool_calls:
-                # New tool call
-                final_tool_calls[index] = tool_call
-                final_tool_calls[index].function.arguments = tool_call.function.arguments
-            else:
-                # Append tool call parameters (streaming construction)
-                final_tool_calls[index].function.arguments += tool_call.function.arguments
-
-# Output final tool call information
-if final_tool_calls:
-    print("\n📋 Function Calls Triggered:")
-    for index, tool_call in final_tool_calls.items():
-        print(f"  {index}: Function Name: {tool_call.function.name}, Parameters: {tool_call.function.arguments}")
-```
+> [tab] Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Complete Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='Your API Key')
+>
+> # Create streaming tool call request
+> response = client.chat.completions.create(
+>     model="glm-5.4",  # Use model that supports tool calling
+>     messages=[
+>         {"role": "user", "content": "How's the weather in Beijing?"},
+>     ],
+>     tools=[
+>         {
+>             "type": "function",
+>             "function": {
+>                 "name": "get_weather",
+>                 "description": "Get current weather conditions for a specified location",
+>                 "parameters": {
+>                     "type": "object",
+>                     "properties": {
+>                         "location": {"type": "string", "description": "City, e.g.: Beijing, Shanghai"},
+>                         "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+>                     },
+>                     "required": ["location"]
+>                 }
+>             }
+>         }
+>     ],
+>     stream=True,        # Enable streaming output
+>     tool_stream=True    # Enable tool call streaming output
+> )
+>
+> # Initialize variables to collect streaming data
+> reasoning_content = ""      # Reasoning process content
+> content = ""               # Response content
+> final_tool_calls = {}      # Tool call information
+> reasoning_started = False  # Reasoning process start flag
+> content_started = False    # Content output start flag
+>
+> # Process streaming response
+> for chunk in response:
+>     if not chunk.choices:
+>         continue
+>
+>     delta = chunk.choices[0].delta
+>
+>     # Handle streaming reasoning process output
+>     if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
+>         if not reasoning_started and delta.reasoning_content.strip():
+>             print("\n🧠 Thinking Process:")
+>             reasoning_started = True
+>         reasoning_content += delta.reasoning_content
+>         print(delta.reasoning_content, end="", flush=True)
+>
+>     # Handle streaming response content output
+>     if hasattr(delta, 'content') and delta.content:
+>         if not content_started and delta.content.strip():
+>             print("\n\n💬 Response Content:")
+>             content_started = True
+>         content += delta.content
+>         print(delta.content, end="", flush=True)
+>
+>     # Handle streaming tool call information
+>     if delta.tool_calls:
+>         for tool_call in delta.tool_calls:
+>             index = tool_call.index
+>             if index not in final_tool_calls:
+>                 # New tool call
+>                 final_tool_calls[index] = tool_call
+>                 final_tool_calls[index].function.arguments = tool_call.function.arguments
+>             else:
+>                 # Append tool call parameters (streaming construction)
+>                 final_tool_calls[index].function.arguments += tool_call.function.arguments
+>
+> # Output final tool call information
+> if final_tool_calls:
+>     print("\n📋 Function Calls Triggered:")
+>     for index, tool_call in final_tool_calls.items():
+>         print(f"  {index}: Function Name: {tool_call.function.name}, Parameters: {tool_call.function.arguments}")
+> ```
 
 ## Application Scenarios
 
-> **Intelligent Customer Service**
+> [card] Intelligent Customer Service
 >
 > * Real-time query progress display
 > * Improved waiting experience
 
-> **Code Assistant**
+> [card] Code Assistant
 >
 > * Real-time code analysis process
 > * Display tool call chains
@@ -5531,8 +5661,6 @@ if final_tool_calls:
 
 # Streaming Messages
 Source: https://docs.z.ai/guides/capabilities/streaming
-
-
 
 Streaming Messages allow real-time content retrieval while the model generates responses, without waiting for the complete response to be generated. This approach can significantly improve user experience, especially when generating long text content, as users can immediately see output beginning to appear.
 
@@ -5543,7 +5671,7 @@ Streaming messages use an incremental generation mechanism, transmitting content
 ### Core Parameter Description
 
 * **`stream=True`**: Enable streaming output, must be set to `True`
-* **`model`**: Models that support streaming output, such as `glm-5.3`,  `glm-5.2`, etc.
+* **`model`**: Models that support streaming output, such as `glm-5.4`, `glm-5.3`, `glm-5.2`, etc.
 
 ### Response Format Description
 
@@ -5556,121 +5684,121 @@ Streaming responses use Server-Sent Events (SSE) format, with each event contain
 
 ## Code Examples
 
-**cURL**
+> [tab] cURL
+>
+> ```bash theme={null}
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "user",
+>             "content": "Write a poem about spring"
+>         }
+>     ],
+>     "stream": true
+> }'
+> ```
 
-```bash theme={null}
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "user",
-            "content": "Write a poem about spring"
-        }
-    ],
-    "stream": true
-}'
-```
-
-**Python**
-
-**Install SDK**
-
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
-
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Complete Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='Your API Key')
-
-# Create streaming message request
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {"role": "user", "content": "Write a poem about spring"}
-    ],
-    stream=True  # Enable streaming output
-)
-
-# Process streaming response
-full_content = ""
-for chunk in response:
-    if not chunk.choices:
-        continue
-    
-    delta = chunk.choices[0].delta
-    
-    # Handle incremental content
-    if hasattr(delta, 'content') and delta.content:
-        full_content += delta.content
-        print(delta.content, end="", flush=True)
-    
-    # Check if completed
-    if chunk.choices[0].finish_reason:
-        print(f"\n\nCompletion reason: {chunk.choices[0].finish_reason}")
-        if hasattr(chunk, 'usage') and chunk.usage:
-            print(f"Token usage: Input {chunk.usage.prompt_tokens}, Output {chunk.usage.completion_tokens}")
-
-print(f"\n\nComplete content:\n{full_content}")
-```
+> [tab] Python
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Complete Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='Your API Key')
+>
+> # Create streaming message request
+> response = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {"role": "user", "content": "Write a poem about spring"}
+>     ],
+>     stream=True  # Enable streaming output
+> )
+>
+> # Process streaming response
+> full_content = ""
+> for chunk in response:
+>     if not chunk.choices:
+>         continue
+>
+>     delta = chunk.choices[0].delta
+>
+>     # Handle incremental content
+>     if hasattr(delta, 'content') and delta.content:
+>         full_content += delta.content
+>         print(delta.content, end="", flush=True)
+>
+>     # Check if completed
+>     if chunk.choices[0].finish_reason:
+>         print(f"\n\nCompletion reason: {chunk.choices[0].finish_reason}")
+>         if hasattr(chunk, 'usage') and chunk.usage:
+>             print(f"Token usage: Input {chunk.usage.prompt_tokens}, Output {chunk.usage.completion_tokens}")
+>
+> print(f"\n\nComplete content:\n{full_content}")
+> ```
 
 ### Response Example
 
 The streaming response format is as follows:
 
 ```
-data: {"id":"1","created":1677652288,"model":"glm-5.3","choices":[{"index":0,"delta":{"content":"Spring"},"finish_reason":null}]}
+data: {"id":"1","created":1677652288,"model":"glm-5.4","choices":[{"index":0,"delta":{"content":"Spring"},"finish_reason":null}]}
 
-data: {"id":"1","created":1677652288,"model":"glm-5.3","choices":[{"index":0,"delta":{"content":" comes"},"finish_reason":null}]}
+data: {"id":"1","created":1677652288,"model":"glm-5.4","choices":[{"index":0,"delta":{"content":" comes"},"finish_reason":null}]}
 
-data: {"id":"1","created":1677652288,"model":"glm-5.3","choices":[{"index":0,"delta":{"content":" with"},"finish_reason":null}]}
+data: {"id":"1","created":1677652288,"model":"glm-5.4","choices":[{"index":0,"delta":{"content":" with"},"finish_reason":null}]}
 
 ...
 
-data: {"id":"1","created":1677652288,"model":"glm-5.3","choices":[{"index":0,"finish_reason":"stop","delta":{"role":"assistant","content":""}}],"usage":{"prompt_tokens":8,"completion_tokens":262,"total_tokens":270,"prompt_tokens_details":{"cached_tokens":0}}}
+data: {"id":"1","created":1677652288,"model":"glm-5.4","choices":[{"index":0,"finish_reason":"stop","delta":{"role":"assistant","content":""}}],"usage":{"prompt_tokens":8,"completion_tokens":262,"total_tokens":270,"prompt_tokens_details":{"cached_tokens":0}}}
 
 data: [DONE]
 ```
 
 ## Application Scenarios
 
-> **Chat Applications**
+> [card] Chat Applications
 >
 > * Real-time conversation experience
 > * Character-by-character reply display
 > * Reduced waiting time
 
-> **Content Generation**
+> [card] Content Generation
 >
 > * Article writing assistant
 > * Code generation tools
 > * Creative content creation
 
-> **Educational Applications**
+> [card] Educational Applications
 >
 > * Online Q\&A systems
 > * Learning assistance tools
 > * Knowledge Q\&A platforms
 
-> **Customer Service Systems**
+> [card] Customer Service Systems
 >
 > * Intelligent customer service bots
 > * Real-time problem solving
@@ -5679,8 +5807,6 @@ data: [DONE]
 
 # Structured Output
 Source: https://docs.z.ai/guides/capabilities/struct-output
-
-
 
 Structured output (JSON mode) ensures that AI returns JSON data conforming to predefined formats, providing reliable guarantees for programmatic processing of AI outputs.
 
@@ -5760,145 +5886,145 @@ print(f"Emotions: {result['emotions']}")
 
 ## Basic Usage
 
-**Simple JSON Output**
+> [tab] Simple JSON Output
+>
+> **Simple JSON Output**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> client = ZaiClient(api_key="your-api-key")
+>
+> # Basic JSON mode
+> response = client.chat.completions.create(
+>     model="glm-5",
+>     messages=[
+>         {
+>             "role": "user",
+>             "content": "Please analyze the sentiment of this sentence: 'The weather is really nice today, I'm feeling very happy!'"
+>         }
+>     ],
+>     response_format={
+>         "type": "json_object"
+>     }
+> )
+>
+> import json
+> result = json.loads(response.choices[0].message.content)
+> print(result)
+> ```
 
-**Simple JSON Output**
+> [tab] Specify JSON Structure
+>
+> ### Specify JSON Structure
+>
+> ```python theme={null}
+> # Specify specific JSON structure
+> response = client.chat.completions.create(
+>     model="glm-5",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": """
+>             You are a sentiment analysis expert. Please return analysis results in the following JSON format:
+>             {
+>                 "sentiment": "positive/negative/neutral",
+>                 "confidence": 0.95,
+>                 "emotions": ["joy", "excitement"],
+>                 "keywords": ["weather", "mood"],
+>                 "analysis": "Detailed analysis explanation"
+>             }
+>             """
+>         },
+>         {
+>             "role": "user",
+>             "content": "Please analyze the sentiment of this sentence: 'The weather is really nice today, I'm feeling very happy!'"
+>         }
+>     ],
+>     response_format={
+>         "type": "json_object"
+>     }
+> )
+>
+> result = json.loads(response.choices[0].message.content)
+> print(f"Sentiment: {result['sentiment']}")
+> print(f"Confidence: {result['confidence']}")
+> print(f"Emotions: {result['emotions']}")
+> ```
 
-```python theme={null}
-from zai import ZaiClient
-
-client = ZaiClient(api_key="your-api-key")
-
-# Basic JSON mode
-response = client.chat.completions.create(
-    model="glm-5",
-    messages=[
-        {
-            "role": "user",
-            "content": "Please analyze the sentiment of this sentence: 'The weather is really nice today, I'm feeling very happy!'"
-        }
-    ],
-    response_format={
-        "type": "json_object"
-    }
-)
-
-import json
-result = json.loads(response.choices[0].message.content)
-print(result)
-```
-
-**Specify JSON Structure**
-
-### Specify JSON Structure
-
-```python theme={null}
-# Specify specific JSON structure
-response = client.chat.completions.create(
-    model="glm-5",
-    messages=[
-        {
-            "role": "system",
-            "content": """
-            You are a sentiment analysis expert. Please return analysis results in the following JSON format:
-            {
-                "sentiment": "positive/negative/neutral",
-                "confidence": 0.95,
-                "emotions": ["joy", "excitement"],
-                "keywords": ["weather", "mood"],
-                "analysis": "Detailed analysis explanation"
-            }
-            """
-        },
-        {
-            "role": "user",
-            "content": "Please analyze the sentiment of this sentence: 'The weather is really nice today, I'm feeling very happy!'"
-        }
-    ],
-    response_format={
-        "type": "json_object"
-    }
-)
-
-result = json.loads(response.choices[0].message.content)
-print(f"Sentiment: {result['sentiment']}")
-print(f"Confidence: {result['confidence']}")
-print(f"Emotions: {result['emotions']}")
-```
-
-**Schema Validation**
-
-### Using JSON Schema Validation
-
-```python theme={null}
-import jsonschema
-from jsonschema import validate
-
-# Define JSON Schema
-schema = {
-    "type": "object",
-    "properties": {
-        "sentiment": {
-            "type": "string",
-            "enum": ["positive", "negative", "neutral"]
-        },
-        "confidence": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-        },
-        "emotions": {
-            "type": "array",
-            "items": {"type": "string"}
-        },
-        "keywords": {
-            "type": "array",
-            "items": {"type": "string"}
-        },
-        "analysis": {
-            "type": "string"
-        }
-    },
-    "required": ["sentiment", "confidence", "analysis"]
-}
-
-def analyze_sentiment_with_validation(text):
-    """Sentiment analysis with validation"""
-    response = client.chat.completions.create(
-        model="glm-5",
-        messages=[
-            {
-                "role": "system",
-                "content": f"""
-                Please return sentiment analysis results according to the following JSON Schema format:
-                {json.dumps(schema, indent=2, ensure_ascii=False)}
-                """
-            },
-            {
-                "role": "user",
-                "content": f"Please analyze the sentiment of this sentence: '{text}'"
-            }
-        ],
-        response_format={"type": "json_object"}
-    )
-    
-    try:
-        result = json.loads(response.choices[0].message.content)
-        # Validate JSON structure
-        validate(instance=result, schema=schema)
-        return result
-    except jsonschema.exceptions.ValidationError as e:
-        print(f"JSON validation failed: {e}")
-        return None
-    except json.JSONDecodeError as e:
-        print(f"JSON parsing failed: {e}")
-        return None
-
-# Usage example
-result = analyze_sentiment_with_validation("The weather is really nice today, I'm feeling very happy!")
-if result:
-    print("Analysis result:", result)
-```
+> [tab] Schema Validation
+>
+> ### Using JSON Schema Validation
+>
+> ```python theme={null}
+> import jsonschema
+> from jsonschema import validate
+>
+> # Define JSON Schema
+> schema = {
+>     "type": "object",
+>     "properties": {
+>         "sentiment": {
+>             "type": "string",
+>             "enum": ["positive", "negative", "neutral"]
+>         },
+>         "confidence": {
+>             "type": "number",
+>             "minimum": 0,
+>             "maximum": 1
+>         },
+>         "emotions": {
+>             "type": "array",
+>             "items": {"type": "string"}
+>         },
+>         "keywords": {
+>             "type": "array",
+>             "items": {"type": "string"}
+>         },
+>         "analysis": {
+>             "type": "string"
+>         }
+>     },
+>     "required": ["sentiment", "confidence", "analysis"]
+> }
+>
+> def analyze_sentiment_with_validation(text):
+>     """Sentiment analysis with validation"""
+>     response = client.chat.completions.create(
+>         model="glm-5",
+>         messages=[
+>             {
+>                 "role": "system",
+>                 "content": f"""
+>                 Please return sentiment analysis results according to the following JSON Schema format:
+>                 {json.dumps(schema, indent=2, ensure_ascii=False)}
+>                 """
+>             },
+>             {
+>                 "role": "user",
+>                 "content": f"Please analyze the sentiment of this sentence: '{text}'"
+>             }
+>         ],
+>         response_format={"type": "json_object"}
+>     )
+>
+>     try:
+>         result = json.loads(response.choices[0].message.content)
+>         # Validate JSON structure
+>         validate(instance=result, schema=schema)
+>         return result
+>     except jsonschema.exceptions.ValidationError as e:
+>         print(f"JSON validation failed: {e}")
+>         return None
+>     except json.JSONDecodeError as e:
+>         print(f"JSON parsing failed: {e}")
+>         return None
+>
+> # Usage example
+> result = analyze_sentiment_with_validation("The weather is really nice today, I'm feeling very happy!")
+> if result:
+>     print("Analysis result:", result)
+> ```
 
 ## Scenario Examples
 
@@ -5906,7 +6032,7 @@ if result:
 >
 > When using JSON mode for data extraction, please ensure the quality and format of input data to achieve the best extraction results.
 
-> **Data Extraction and Structuring Complete Implementation**
+> [accordion] Data Extraction and Structuring Complete Implementation
 >
 > ```python theme={null}
 > class DataExtractor:
@@ -6138,7 +6264,7 @@ if result:
 >             print(f"Phone: {contact['phone']}")
 > ```
 
-> **API Response Formatting Complete Implementation**
+> [accordion] API Response Formatting Complete Implementation
 >
 > ```python theme={null}
 > class APIResponseFormatter:
@@ -6347,7 +6473,7 @@ if result:
 >         print(f"Relevance: {result['relevance_score']}")
 > ```
 
-> **Configuration Management and Validation Complete Implementation**
+> [accordion] Configuration Management and Validation Complete Implementation
 >
 > ```python theme={null}
 > class ConfigurationManager:
@@ -6558,13 +6684,13 @@ if result:
 
 ## Best Practices
 
-> **Schema Design Principles**
+> [card] Schema Design Principles
 >
 > * Clarity: Field names and types should be clear and explicit
 > * Completeness: Include all necessary validation rules
 > * Flexibility: Consider future expansion needs
 
-> **Error Handling Strategy**
+> [card] Error Handling Strategy
 >
 > * Multi-layer validation: Schema validation + business logic validation
 > * Fallback plan: Prepare simplified backup Schema
@@ -6582,13 +6708,11 @@ if result:
 # Deep Thinking
 Source: https://docs.z.ai/guides/capabilities/thinking
 
-
-
 Deep Thinking is an advanced reasoning feature that enables Chain of Thought mechanisms, allowing the model to perform deep analysis and reasoning before answering questions. This approach significantly improves the model's accuracy and interpretability in complex tasks, particularly suitable for scenarios requiring multi-step reasoning, logical analysis, and problem-solving.
 
 ## Features
 
-The Deep Thinking feature currently supports the latest models in the GLM-5.3, GLM-5.3-FLASH, GLM-5.2, GLM-5.1, GLM-5, GLM-4.7, GLM-4.6 series. By enabling deep thinking, the model can:
+The Deep Thinking feature currently supports the latest models in the GLM-5.4, GLM-5.3, GLM-5.3-Flash, GLM-5.2, GLM-5.1, GLM-5, GLM-4.7, GLM-4.6 series. By enabling deep thinking, the model can:
 
 * **Multi-step Reasoning**: Break down complex problems into multiple steps for gradual analysis and resolution
 * **Logical Analysis**: Provide clear reasoning processes and logical chains
@@ -6598,251 +6722,251 @@ The Deep Thinking feature currently supports the latest models in the GLM-5.3, G
 
 ### Core Parameters
 
-Note: GLM-5.3 and GLM-5.3-FLASH no longer support disabling thinking (an error will occur if the `thinking.type` parameter in the API request is set to `disabled`). Please ensure that thinking is enabled.
+Note: GLM-5.4, GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error will occur if the `thinking.type` parameter in the API request is set to `disabled`). Please ensure that thinking is enabled.
 
 * **`thinking.type`**: Controls the deep thinking mode
-  * `enabled` (default): Enable dynamic thinking. The model automatically determines whether to think: `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`auto-decide whether to think, while `GLM-5.3`, `GLM-5.3-FLASH`, `GLM-4.7`use forced thinking
+  * `enabled` (default): Enable dynamic thinking. The model automatically determines whether to think: `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`auto-decide whether to think, while `GLM-5.4`, `GLM-5.3`, `GLM-5.3-Flash`, `GLM-4.7`use forced thinking
   * `disabled`: Disable deep thinking, provide direct answers
 * **`reasoning_effort`**: Controls the degree of reasoning within the thought chain, and is only supported by `GLM-5.2` and above.
-  * Available values: `max` (default and recommended, deep inference), `high` (enhanced inference), `low` (mild inference, only supported by GLM-5.3 and GLM-5.3-FLASH)
+  * Available values: `max` (default and recommended, deep inference), `high` (enhanced inference), `low` (mild inference, only supported by GLM-5.4, GLM-5.3 and GLM-5.3-Flash)
   * In the API request:
-  * * For GLM-5.3 and GLM-5.3-FLASH, only `max`, `high` and `low` are supported. Any other input will result in an error.
+  * * For GLM-5.4, GLM-5.3 and GLM-5.3-Flash, only `max`, `high` and `low` are supported. Any other input will result in an error.
   * * For GLM-5.2, the supported options are `max` (default and recommended, for deep inference), `xhigh`, `high` (enhanced inference), `medium`, `low`, `minimal`, and `none`. Among them, `none` or `minimal` indicate that the model stops thinking; `low`/`medium` are mapped to `high`; `xhigh` is mapped to `max`.
   * In the Coding Plan request:
-  * * For GLM-5.3 and GLM-5.3-FLASH, `none`, `minimal`, and `low` are mapped to `low`; `medium`, `high` are mapped to `high`; `xhigh` and `max` are mapped to `max`.
+  * * For GLM-5.4, GLM-5.3 and GLM-5.3-Flash, `none`, `minimal`, and `low` are mapped to `low`; `medium`, `high` are mapped to `high`; `xhigh` and `max` are mapped to `max`.
   * * For GLM-5.2, `none` or `minimal` indicate that the model stops thinking; `low` / `medium` are mapped to `high`; `xhigh` is mapped to `max`.
 * **`model`**: A model that enables deep thinking, supported by `GLM-4.6` and above versions.
 
 ## Code Examples
 
-**cURL**
+> [tab] cURL
+>
+> **Basic Call (Enable Deep Thinking)**
+>
+> ```bash theme={null}
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "user",
+>             "content": "Explain in detail the basic principles of quantum computing and analyze its potential impact in the field of cryptography"
+>         }
+>     ],
+>     "thinking": {
+>         "type": "enabled"
+>     },
+>     "max_tokens": 4096,
+>     "temperature": 1.0
+> }'
+> ```
+>
+> **Streaming Call (Deep Thinking + Streaming Output)**
+>
+> ```bash theme={null}
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "user",
+>             "content": "Design a recommendation system architecture for an e-commerce website, considering user behavior, product features, and real-time requirements"
+>         }
+>     ],
+>     "thinking": {
+>         "type": "enabled"
+>     },
+>     "stream": true,
+>     "max_tokens": 4096,
+>     "temperature": 1.0
+> }'
+> ```
+>
+> **Control Reasoning Effort (reasoning_effort)**
+>
+> ```bash theme={null}
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "user",
+>             "content": "Analyze the solution approach for this math problem"
+>         }
+>     ],
+>     "thinking": {
+>         "type": "enabled"
+>     },
+>     "reasoning_effort": "max"
+> }'
+> ```
+>
+> **Disable deep thinking (GLM-5.4 and GLM-5.3 are no longer supported, only GLM-5.2 supports it)**
+>
+> ```bash theme={null}
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.2",
+>     "messages": [
+>         {
+>             "role": "user",
+>             "content": "How is the weather today?"
+>         }
+>     ],
+>     "thinking": {
+>         "type": "disabled"
+>     }
+> }'
+> ```
 
-**Basic Call (Enable Deep Thinking)**
-
-```bash theme={null}
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "user",
-            "content": "Explain in detail the basic principles of quantum computing and analyze its potential impact in the field of cryptography"
-        }
-    ],
-    "thinking": {
-        "type": "enabled"
-    },
-    "max_tokens": 4096,
-    "temperature": 1.0
-}'
-```
-
-**Streaming Call (Deep Thinking + Streaming Output)**
-
-```bash theme={null}
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "user",
-            "content": "Design a recommendation system architecture for an e-commerce website, considering user behavior, product features, and real-time requirements"
-        }
-    ],
-    "thinking": {
-        "type": "enabled"
-    },
-    "stream": true,
-    "max_tokens": 4096,
-    "temperature": 1.0
-}'
-```
-
-**Control Reasoning Effort (reasoning\_effort)**
-
-```bash theme={null}
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "user",
-            "content": "Analyze the solution approach for this math problem"
-        }
-    ],
-    "thinking": {
-        "type": "enabled"
-    },
-    "reasoning_effort": "max"
-}'
-```
-
-**Disable deep thinking (GLM-5.3 is no longer supported, only GLM-5.2 supports it)**
-
-```bash theme={null}
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.2",
-    "messages": [
-        {
-            "role": "user",
-            "content": "How is the weather today?"
-        }
-    ],
-    "thinking": {
-        "type": "disabled"
-    }
-}'
-```
-
-**Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
-
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Basic Call (Enable Deep Thinking)**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='your_api_key')
-
-# Create deep thinking request
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {"role": "user", "content": "Explain in detail the basic principles of quantum computing and analyze its potential impact in the field of cryptography"}
-    ],
-    thinking={
-        "type": "enabled"  # Enable deep thinking mode
-    },
-    max_tokens=4096,
-    temperature=1.0
-)
-
-print("Model response:")
-print(response.choices[0].message.content)
-print("\n---")
-print(response.choices[0].message.reasoning_content)
-```
-
-**Streaming Call (Deep Thinking + Streaming Output)**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='your_api_key')
-
-# Create streaming deep thinking request
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {"role": "user", "content": "Design a recommendation system architecture for an e-commerce website, considering user behavior, product features, and real-time requirements"}
-    ],
-    thinking={
-        "type": "enabled"  # Enable deep thinking mode
-    },
-    stream=True,  # Enable streaming output
-    max_tokens=4096,
-    temperature=1.0
-)
-
-# Process streaming response
-reasoning_content = ""
-thinking_phase = True
-
-for chunk in response:
-    if not chunk.choices:
-        continue
-    
-    delta = chunk.choices[0].delta
-    
-    # Process thinking process (if any)
-    if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
-        reasoning_content += delta.reasoning_content
-        if thinking_phase:
-            print("🧠 Thinking...", end="", flush=True)
-            thinking_phase = False
-        print(delta.reasoning_content, end="", flush=True)
-    
-    # Process answer content
-    if hasattr(delta, 'content') and delta.content:
-        if thinking_phase:
-            print("\n\n💡 Answer:")
-            thinking_phase = False
-        print(delta.content, end="", flush=True)
-
-```
-
-**Control Reasoning Effort (reasoning\_effort)**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='your_api_key')
-
-# Use reasoning_effort to control reasoning level
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {"role": "user", "content": "Analyze the solution approach for this math problem"}
-    ],
-    thinking={
-        "type": "enabled"
-    },
-    reasoning_effort="high"
-)
-
-print(response.choices[0].message.content)
-print(response.choices[0].message.reasoning_content)
-```
-
-**Disable Deep Thinking**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='your_api_key')
-
-# Disable deep thinking for quick response
-response = client.chat.completions.create(
-    model="glm-5.2",
-    messages=[
-        {"role": "user", "content": "How is the weather today?"}
-    ],
-    thinking={
-        "type": "disabled"  # Disable deep thinking mode
-    }
-)
-
-print(response.choices[0].message.content)
-```
+> [tab] Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Basic Call (Enable Deep Thinking)**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='your_api_key')
+>
+> # Create deep thinking request
+> response = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {"role": "user", "content": "Explain in detail the basic principles of quantum computing and analyze its potential impact in the field of cryptography"}
+>     ],
+>     thinking={
+>         "type": "enabled"  # Enable deep thinking mode
+>     },
+>     max_tokens=4096,
+>     temperature=1.0
+> )
+>
+> print("Model response:")
+> print(response.choices[0].message.content)
+> print("\n---")
+> print(response.choices[0].message.reasoning_content)
+> ```
+>
+> **Streaming Call (Deep Thinking + Streaming Output)**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='your_api_key')
+>
+> # Create streaming deep thinking request
+> response = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {"role": "user", "content": "Design a recommendation system architecture for an e-commerce website, considering user behavior, product features, and real-time requirements"}
+>     ],
+>     thinking={
+>         "type": "enabled"  # Enable deep thinking mode
+>     },
+>     stream=True,  # Enable streaming output
+>     max_tokens=4096,
+>     temperature=1.0
+> )
+>
+> # Process streaming response
+> reasoning_content = ""
+> thinking_phase = True
+>
+> for chunk in response:
+>     if not chunk.choices:
+>         continue
+>
+>     delta = chunk.choices[0].delta
+>
+>     # Process thinking process (if any)
+>     if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
+>         reasoning_content += delta.reasoning_content
+>         if thinking_phase:
+>             print("🧠 Thinking...", end="", flush=True)
+>             thinking_phase = False
+>         print(delta.reasoning_content, end="", flush=True)
+>
+>     # Process answer content
+>     if hasattr(delta, 'content') and delta.content:
+>         if thinking_phase:
+>             print("\n\n💡 Answer:")
+>             thinking_phase = False
+>         print(delta.content, end="", flush=True)
+>
+> ```
+>
+> **Control Reasoning Effort (reasoning_effort)**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='your_api_key')
+>
+> # Use reasoning_effort to control reasoning level
+> response = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {"role": "user", "content": "Analyze the solution approach for this math problem"}
+>     ],
+>     thinking={
+>         "type": "enabled"
+>     },
+>     reasoning_effort="high"
+> )
+>
+> print(response.choices[0].message.content)
+> print(response.choices[0].message.reasoning_content)
+> ```
+>
+> **Disable Deep Thinking**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='your_api_key')
+>
+> # Disable deep thinking for quick response
+> response = client.chat.completions.create(
+>     model="glm-5.2",
+>     messages=[
+>         {"role": "user", "content": "How is the weather today?"}
+>     ],
+>     thinking={
+>         "type": "disabled"  # Disable deep thinking mode
+>     }
+> )
+>
+> print(response.choices[0].message.content)
+> ```
 
 ### Response Example
 
@@ -6851,7 +6975,7 @@ Response format with deep thinking enabled:
 ```json theme={null}
 {
   "created": 1677652288,
-  "model": "glm-5.3",
+  "model": "glm-5.4",
   "choices": [
     {
       "index": 0,
@@ -6894,25 +7018,25 @@ Response format with deep thinking enabled:
 
 ## Application scenarios
 
-> **Academic Research**
+> [card] Academic Research
 >
 > * Research method design
 > * Data analysis and explanation
 > * Theory deduction and proof
 
-> **Technology Consulting**
+> [card] Technology Consulting
 >
 > * System architecture design
 > * Technological scheme evaluation
 > * Problem diagnosis and solution
 
-> **Business Analysis**
+> [card] Business Analysis
 >
 > * Market trends analysis
 > * Business model design
 > * Investment decision support
 
-> **Education Training**
+> [card] Education Training
 >
 > * Complex concept explanation
 > * Learning path planning
@@ -6930,15 +7054,13 @@ Response format with deep thinking enabled:
 # Thinking Mode
 Source: https://docs.z.ai/guides/capabilities/thinking-mode
 
-
-
 GLM offers multiple thinking modes for different scenarios. The sections below explain how to enable each mode, key considerations, and example usage.
 
 ## **Default Thinking Behaviour**
 
-Thinking is activated by default in GLM-5.3 GLM-5.3-FLASH GLM-5.2 GLM-5.1 GLM-5 GLM-4.7 series, different from the default hybrid thinking in GLM-4.6.
+Thinking is activated by default in GLM-5.4 GLM-5.3 GLM-5.3-Flash GLM-5.2 GLM-5.1 GLM-5 GLM-4.7 series, different from the default hybrid thinking in GLM-4.6.
 
-> If you want to disable thinking, use the following (note that `GLM-5.3` and `GLM-5.3-FLASH` use forced thinking and cannot be disabled):
+> If you want to disable thinking, use the following (note that `GLM-5.4`, `GLM-5.3` and `GLM-5.3-Flash` use forced thinking and cannot be disabled):
 
 ```bash theme={null}
 "thinking": {
@@ -6964,9 +7086,9 @@ The detailed interleaved thinking process is as follows.
 
 > [!TIP]
 >
-> This capability is **enabled by default** on the **Coding Plan endpoint** and **disabled by default** on the **standard API endpoint**. If you want to enable **Preserved Thinking** in your product (primarily recommended for coding/agent scenarios), you can turn it on for the API endpoint by setting **"clear\_thinking": false**, and **you must return the complete**, unmodified reasoning\_content back to the API.
+> Starting from **GLM-5.4**, this capability is **enabled by default** (`thinking.clear_thinking` defaults to `false`) on **all endpoints**. For earlier models, it is **enabled by default** on the **Coding Plan endpoint** and **disabled by default** on the **standard API endpoint**. If you want to enable **Preserved Thinking** in your product (primarily recommended for coding/agent scenarios), you can turn it on for the API endpoint by setting **"clear_thinking": false**, and **you must return the complete**, unmodified reasoning_content back to the API.
 >
-> All consecutive reasoning\_content blocks must **exactly match the original sequence** generated by the model during the initial request. Do not reorder or edit these blocks; otherwise, performance may degrade and cache hit rates may be affected.
+> All consecutive reasoning_content blocks must **exactly match the original sequence** generated by the model during the initial request. Do not reorder or edit these blocks; otherwise, performance may degrade and cache hit rates may be affected.
 
 The detailed Preserved thinking process is as follows.
 
@@ -7057,25 +7179,23 @@ print(f"Reasoning: {reasoning}\nReply: {content}")
 # HTTP API Calls
 Source: https://docs.z.ai/guides/develop/http/introduction
 
-
-
 Z.AI provides standard HTTP API interfaces that support multiple programming languages and development environments, allowing you to easily integrate Z.AI's powerful capabilities.
 
 ### Core Advantages
 
-> **Cross-platform Compatible**
+> [card] Cross-platform Compatible
 >
 > Supports all programming languages and platforms that support HTTP protocol
 
-> **Standard Protocol**
+> [card] Standard Protocol
 >
 > Based on RESTful design, follows HTTP standards, easy to understand and use
 
-> **Flexible Integration**
+> [card] Flexible Integration
 >
 > Can be integrated into any existing applications and systems
 
-> **Real-time Calls**
+> [card] Real-time Calls
 >
 > Supports synchronous and asynchronous calls to meet different scenario requirements
 
@@ -7106,61 +7226,61 @@ Authorization: Bearer YOUR_API_KEY
 
 ### Supported Authentication Methods
 
-**API Key Authentication**
+> [tab] API Key Authentication
+>
+> The simplest authentication method, directly using your API Key:
+>
+> ```bash theme={null}
+> curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
+> --header 'Authorization: Bearer YOUR_API_KEY' \
+> --header 'Accept-Language: en-US,en' \
+> --header 'Content-Type: application/json' \
+> --data '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "user",
+>             "content": "Hello"
+>         }
+>     ]
+> }'
+> ```
 
-The simplest authentication method, directly using your API Key:
-
-```bash theme={null}
-curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
---header 'Authorization: Bearer YOUR_API_KEY' \
---header 'Accept-Language: en-US,en' \
---header 'Content-Type: application/json' \
---data '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "user",
-            "content": "Hello"
-        }
-    ]
-}'
-```
-
-**JWT Token Authentication**
-
-Use JWT Token for authentication, suitable for scenarios requiring higher security:
-Install PyJWT
-
-```shell theme={null}
-pip install PyJWT
-```
-
-```python theme={null}
-import time
-import jwt
-
-def generate_token(apikey: str, exp_seconds: int):
-    try:
-        id, secret = apikey.split(".")
-    except Exception as e:
-        raise Exception("invalid apikey", e)
-
-    payload = {
-        "api_key": id,
-        "exp": int(round(time.time() * 1000)) + exp_seconds * 1000,
-        "timestamp": int(round(time.time() * 1000)),
-    }
-
-    return jwt.encode(
-        payload,
-        secret,
-        algorithm="HS256",
-        headers={"alg": "HS256", "sign_type": "SIGN"},
-    )
-
-# Use the generated token
-token = generate_token("your-api-key", 3600)  # 1 hour validity
-```
+> [tab] JWT Token Authentication
+>
+> Use JWT Token for authentication, suitable for scenarios requiring higher security:
+> Install PyJWT
+>
+> ```shell theme={null}
+> pip install PyJWT
+> ```
+>
+> ```python theme={null}
+> import time
+> import jwt
+>
+> def generate_token(apikey: str, exp_seconds: int):
+>     try:
+>         id, secret = apikey.split(".")
+>     except Exception as e:
+>         raise Exception("invalid apikey", e)
+>
+>     payload = {
+>         "api_key": id,
+>         "exp": int(round(time.time() * 1000)) + exp_seconds * 1000,
+>         "timestamp": int(round(time.time() * 1000)),
+>     }
+>
+>     return jwt.encode(
+>         payload,
+>         secret,
+>         algorithm="HS256",
+>         headers={"alg": "HS256", "sign_type": "SIGN"},
+>     )
+>
+> # Use the generated token
+> token = generate_token("your-api-key", 3600)  # 1 hour validity
+> ```
 
 ## Basic Call Examples
 
@@ -7172,7 +7292,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 --header 'Accept-Language: en-US,en' \
 --header 'Content-Type: application/json' \
 --data '{
-    "model": "glm-5.3",
+    "model": "glm-5.4",
     "messages": [
         {
             "role": "user",
@@ -7192,7 +7312,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 --header 'Accept-Language: en-US,en' \
 --header 'Content-Type: application/json' \
 --data '{
-    "model": "glm-5.3",
+    "model": "glm-5.4",
     "messages": [
         {
             "role": "user",
@@ -7211,7 +7331,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 --header 'Accept-Language: en-US,en' \
 --header 'Content-Type: application/json' \
 --data '{
-    "model": "glm-5.3",
+    "model": "glm-5.4",
     "messages": [
         {
             "role": "system",
@@ -7235,149 +7355,149 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 
 ## Common Programming Language Examples
 
-**Python**
+> [tab] Python
+>
+> ```python theme={null}
+> import requests
+> import json
+>
+> def call_zai_api(messages, model="glm-5.4"):
+>     url = "https://api.z.ai/api/paas/v4/chat/completions"
+>
+>     headers = {
+>         "Authorization": "Bearer YOUR_API_KEY",
+>         "Content-Type": "application/json",
+>         "Accept-Language": "en-US,en"
+>     }
+>
+>     data = {
+>         "model": model,
+>         "messages": messages,
+>         "temperature": 1.0
+>     }
+>
+>     response = requests.post(url, headers=headers, json=data)
+>
+>     if response.status_code == 200:
+>         return response.json()
+>     else:
+>         raise Exception(f"API call failed: {response.status_code}, {response.text}")
+>
+> # Usage example
+> messages = [
+>     {"role": "user", "content": "Hello, please introduce yourself"}
+> ]
+>
+> result = call_zai_api(messages)
+> print(result['choices'][0]['message']['content'])
+> ```
 
-```python theme={null}
-import requests
-import json
+> [tab] JavaScript
+>
+> ```javascript theme={null}
+> async function callZAPI(messages, model = 'glm-5.4') {
+>     const url = 'https://api.z.ai/api/paas/v4/chat/completions';
+>
+>     const response = await fetch(url, {
+>         method: 'POST',
+>         headers: {
+>             'Authorization': 'Bearer YOUR_API_KEY',
+>             'Content-Type': 'application/json',
+>             'Accept-Language': 'en-US,en'
+>         },
+>         body: JSON.stringify({
+>             model: model,
+>             messages: messages,
+>             temperature: 1.0
+>         })
+>     });
+>
+>     if (!response.ok) {
+>         throw new Error(`API call failed: ${response.status}`);
+>     }
+>
+>     return await response.json();
+> }
+>
+> // Usage example
+> const messages = [
+>     { role: 'user', content: 'Hello, please introduce yourself' }
+> ];
+>
+> callZAPI(messages)
+>     .then(result => {
+>         console.log(result.choices[0].message.content);
+>     })
+>     .catch(error => {
+>         console.error('Error:', error);
+>     });
+> ```
 
-def call_zai_api(messages, model="glm-5.3"):
-    url = "https://api.z.ai/api/paas/v4/chat/completions"
-
-    headers = {
-        "Authorization": "Bearer YOUR_API_KEY",
-        "Content-Type": "application/json",
-        "Accept-Language": "en-US,en"
-    }
-
-    data = {
-        "model": model,
-        "messages": messages,
-        "temperature": 1.0
-    }
-
-    response = requests.post(url, headers=headers, json=data)
-
-    if response.status_code == 200:
-        return response.json()
-    else:
-        raise Exception(f"API call failed: {response.status_code}, {response.text}")
-
-# Usage example
-messages = [
-    {"role": "user", "content": "Hello, please introduce yourself"}
-]
-
-result = call_zai_api(messages)
-print(result['choices'][0]['message']['content'])
-```
-
-**JavaScript**
-
-```javascript theme={null}
-async function callZAPI(messages, model = 'glm-5.3') {
-    const url = 'https://api.z.ai/api/paas/v4/chat/completions';
-
-    const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-            'Authorization': 'Bearer YOUR_API_KEY',
-            'Content-Type': 'application/json',
-            'Accept-Language': 'en-US,en'
-        },
-        body: JSON.stringify({
-            model: model,
-            messages: messages,
-            temperature: 1.0
-        })
-    });
-
-    if (!response.ok) {
-        throw new Error(`API call failed: ${response.status}`);
-    }
-
-    return await response.json();
-}
-
-// Usage example
-const messages = [
-    { role: 'user', content: 'Hello, please introduce yourself' }
-];
-
-callZAPI(messages)
-    .then(result => {
-        console.log(result.choices[0].message.content);
-    })
-    .catch(error => {
-        console.error('Error:', error);
-    });
-```
-
-**Java**
-
-```java theme={null}
-import com.fasterxml.jackson.databind.ObjectMapper;
-import okhttp3.MediaType;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-
-public class AgentExample {
-
-    public static void main(String[] args) throws Exception {
-
-        OkHttpClient client = new OkHttpClient();
-        ObjectMapper mapper = new ObjectMapper();
-        Map<String, String> messages = new HashMap<>(8);
-        messages.put("role", "user");
-        messages.put("content", "Hello, please introduce yourself");
-        Map<String, Object> requestBody = new HashMap<>();
-        requestBody.put("model", "glm-5.3");
-        requestBody.put("messages", Collections.singletonList(messages));
-        requestBody.put("temperature", 1.0);
-
-        String jsonBody = mapper.writeValueAsString(requestBody);
-        MediaType JSON = MediaType.get("application/json; charset=utf-8");
-        RequestBody body = RequestBody.create(JSON, jsonBody);
-        Request request = new Request.Builder()
-            .url("https://api.z.ai/api/paas/v4/chat/completions")
-            .addHeader("Authorization", "Bearer your_api_key")
-            .addHeader("Content-Type", "application/json")
-            .addHeader("Accept-Language", "en-US,en")
-            .post(body)
-            .build();
-        try (Response response = client.newCall(request).execute()) {
-            System.out.println(response.body().string());
-        }
-    }
-}
-```
+> [tab] Java
+>
+> ```java theme={null}
+> import com.fasterxml.jackson.databind.ObjectMapper;
+> import okhttp3.MediaType;
+> import okhttp3.OkHttpClient;
+> import okhttp3.Request;
+> import okhttp3.RequestBody;
+> import okhttp3.Response;
+> import java.util.Collections;
+> import java.util.HashMap;
+> import java.util.Map;
+>
+> public class AgentExample {
+>
+>     public static void main(String[] args) throws Exception {
+>
+>         OkHttpClient client = new OkHttpClient();
+>         ObjectMapper mapper = new ObjectMapper();
+>         Map<String, String> messages = new HashMap<>(8);
+>         messages.put("role", "user");
+>         messages.put("content", "Hello, please introduce yourself");
+>         Map<String, Object> requestBody = new HashMap<>();
+>         requestBody.put("model", "glm-5.4");
+>         requestBody.put("messages", Collections.singletonList(messages));
+>         requestBody.put("temperature", 1.0);
+>
+>         String jsonBody = mapper.writeValueAsString(requestBody);
+>         MediaType JSON = MediaType.get("application/json; charset=utf-8");
+>         RequestBody body = RequestBody.create(JSON, jsonBody);
+>         Request request = new Request.Builder()
+>             .url("https://api.z.ai/api/paas/v4/chat/completions")
+>             .addHeader("Authorization", "Bearer your_api_key")
+>             .addHeader("Content-Type", "application/json")
+>             .addHeader("Accept-Language", "en-US,en")
+>             .post(body)
+>             .build();
+>         try (Response response = client.newCall(request).execute()) {
+>             System.out.println(response.body().string());
+>         }
+>     }
+> }
+> ```
 
 ## Best Practices
 
-> **Security**
+> [card] Security
 >
 > * Properly secure API Keys, do not hard-code them in your code
 > * Use environment variables or configuration files to store sensitive information
 > * Regularly rotate API Keys
 
-> **Performance Optimization**
+> [card] Performance Optimization
 >
 > * Implement connection pooling and session reuse
 > * Set reasonable timeout values
 > * Use asynchronous requests for high-concurrency scenarios
 
-> **Error Handling**
+> [card] Error Handling
 >
 > * Implement exponential backoff retry mechanisms
 > * Log detailed error information
 > * Set reasonable timeout and retry limits
 
-> **Monitoring**
+> [card] Monitoring
 >
 > * Monitor API call frequency and success rates
 > * Track response times and error rates
@@ -7385,11 +7505,11 @@ public class AgentExample {
 
 ## Get More
 
-> **[API Documentation](/api-reference)**
+> [card] [API Documentation](/api-reference)
 >
 > View complete API interface documentation and parameter descriptions
 
-> **[Technical Support](https://z.ai/contact)**
+> [card] [Technical Support](https://z.ai/contact)
 >
 > Get technical support and assistance
 
@@ -7401,25 +7521,23 @@ public class AgentExample {
 # Official Java SDK
 Source: https://docs.z.ai/guides/develop/java/introduction
 
-
-
 Z.AI Java SDK is the official Java development toolkit provided by Z.AI, offering Java developers convenient and efficient AI model integration solutions.
 
 ### Core Advantages
 
-> **Enterprise-grade**
+> [card] Enterprise-grade
 >
 > Designed for enterprise applications, supports high concurrency and high availability
 
-> **Easy Integration**
+> [card] Easy Integration
 >
 > Clean API design, comprehensive documentation, quick integration into existing projects
 
-> **Type Safety**
+> [card] Type Safety
 >
 > Complete type definitions, compile-time error checking, reducing runtime errors
 
-> **High Performance**
+> [card] High Performance
 >
 > Optimized network request handling, supports connection pooling and asynchronous calls
 
@@ -7455,11 +7573,11 @@ The SDK adopts a modular design, allowing you to selectively import functional m
 
 ### Environment Requirements
 
-> **Java Version**
+> [card] Java Version
 >
 > Java 1.8 or higher
 
-> **Build Tools**
+> [card] Build Tools
 >
 > Maven 3.6+ or Gradle 6.0+
 
@@ -7469,21 +7587,21 @@ The SDK adopts a modular design, allowing you to selectively import functional m
 
 ### Add Dependencies
 
-**Maven**
+> [tab] Maven
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>ai.z.openapi</groupId>
+>     <artifactId>zai-sdk</artifactId>
+>     <version>0.3.5</version>
+> </dependency>
+> ```
 
-```xml theme={null}
-<dependency>
-    <groupId>ai.z.openapi</groupId>
-    <artifactId>zai-sdk</artifactId>
-    <version>0.3.5</version>
-</dependency>
-```
-
-**Gradle**
-
-```gradle theme={null}
-implementation 'ai.z.openapi:zai-sdk:0.3.5'
-```
+> [tab] Gradle
+>
+> ```gradle theme={null}
+> implementation 'ai.z.openapi:zai-sdk:0.3.5'
+> ```
 
 ### Get API Key
 
@@ -7503,38 +7621,38 @@ implementation 'ai.z.openapi:zai-sdk:0.3.5'
 
 #### Create Client
 
-**Environment Variable**
+> [tab] Environment Variable
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+>
+> public class QuickStart {
+>     public static void main(String[] args) {
+>         // Read API Key from environment variable
+>         ZaiClient client = ZaiClient.builder().ofZAI()
+>             .apiKey(System.getenv("ZAI_API_KEY"))
+>             .build();
+>
+>         // Or use directly (if environment variable is set)
+>         ZaiClient client2 = ZaiClient.builder().ofZAI().build();
+>     }
+> }
+> ```
 
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-
-public class QuickStart {
-    public static void main(String[] args) {
-        // Read API Key from environment variable
-        ZaiClient client = ZaiClient.builder().ofZAI()
-            .apiKey(System.getenv("ZAI_API_KEY"))
-            .build();
-        
-        // Or use directly (if environment variable is set)
-        ZaiClient client2 = ZaiClient.builder().ofZAI().build();
-    }
-}
-```
-
-**Direct Setting**
-
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-
-public class QuickStart {
-    public static void main(String[] args) {
-        // Set API Key directly
-        ZaiClient client = ZaiClient.builder().ofZAI()
-            .apiKey("YOUR_API_KEY")
-            .build();
-    }
-}
-```
+> [tab] Direct Setting
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+>
+> public class QuickStart {
+>     public static void main(String[] args) {
+>         // Set API Key directly
+>         ZaiClient client = ZaiClient.builder().ofZAI()
+>             .apiKey("YOUR_API_KEY")
+>             .build();
+>     }
+> }
+> ```
 
 #### Basic Conversation
 
@@ -7553,7 +7671,7 @@ public class BasicChat {
         
         // Create chat completion request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
+            .model("glm-5.4")
             .messages(Arrays.asList(
                 ChatMessage.builder()
                     .role(ChatMessageRole.USER.value())
@@ -7592,7 +7710,7 @@ public class StreamingChat {
         
         // Create streaming chat request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
+            .model("glm-5.4")
             .messages(Arrays.asList(
                 ChatMessage.builder()
                     .role(ChatMessageRole.USER.value())
@@ -7658,7 +7776,7 @@ public class ChatBot {
         
         // Create request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
+            .model("glm-5.4")
             .messages(conversation)
             .temperature(0.6f)
             .maxTokens(1000)
@@ -7775,7 +7893,7 @@ public class FunctionCallingExample {
         
         // Create request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-                .model("glm-5.3")
+                .model("glm-5.4")
                 .messages(Collections.singletonList(
                         ChatMessage.builder()
                                 .role(ChatMessageRole.USER.value())
@@ -7813,19 +7931,19 @@ public class FunctionCallingExample {
 
 ## Getting Help
 
-> **[GitHub Repository](https://github.com/zai-org/z-ai-sdk-java)**
+> [card] [GitHub Repository](https://github.com/zai-org/z-ai-sdk-java)
 >
 > View source code, submit issues, contribute
 
-> **[API Reference](/api-reference)**
+> [card] [API Reference](/api-reference)
 >
 > View complete API documentation
 
-> **[Example Projects](https://github.com/zai-org/z-ai-sdk-java/tree/main/samples)**
+> [card] [Example Projects](https://github.com/zai-org/z-ai-sdk-java/tree/main/samples)
 >
 > Browse more practical application examples
 
-> **[Best Practices](https://github.com/zai-org/z-ai-sdk-java)**
+> [card] [Best Practices](https://github.com/zai-org/z-ai-sdk-java)
 >
 > Learn best practices for SDK usage
 
@@ -7837,8 +7955,6 @@ public class FunctionCallingExample {
 # LangChain Integration
 Source: https://docs.z.ai/guides/develop/langchain/introduction
 
-
-
 LangChain is a framework for developing applications powered by language models. Z.AI's integration with LangChain enables you to:
 
 * Use LangChain's chain calling functionality
@@ -7847,35 +7963,35 @@ LangChain is a framework for developing applications powered by language models.
 
 ## Core Advantages
 
-> **Framework Ecosystem**
+> [card] Framework Ecosystem
 >
 > Access to LangChain's rich ecosystem and toolchain
 
-> **Rapid Development**
+> [card] Rapid Development
 >
 > Quickly build complex AI applications using pre-built components
 
-> **Modular Design**
+> [card] Modular Design
 >
 > Flexibly combine different components to meet various needs
 
-> **Community Support**
+> [card] Community Support
 >
 > Enjoy active open source community and rich resources
 
 ## Environment Requirements
 
-> **Python Version**
+> [card] Python Version
 >
 > Python 3.8 or higher
 
-> **LangChain Version**
+> [card] LangChain Version
 >
-> langchain\_community version 0.0.32 or higher
+> langchain_community version 0.0.32 or higher
 
 > [!WARNING]
 >
-> Please ensure langchain\_community version is 0.0.32 or higher for optimal compatibility and feature support.
+> Please ensure langchain_community version is 0.0.32 or higher for optimal compatibility and feature support.
 
 ## Install Dependencies
 
@@ -7920,7 +8036,7 @@ from langchain_openai import ChatOpenAI
 # Create Z.AI LLM instance
 llm = ChatOpenAI(
     temperature=0.6,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -7928,7 +8044,7 @@ llm = ChatOpenAI(
 # Or use environment variables
 llm = ChatOpenAI(
     temperature=0.6,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key=os.getenv("ZAI_API_KEY"),
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -7945,7 +8061,7 @@ from langchain.schema import HumanMessage, SystemMessage
 # Create LLM instance
 llm = ChatOpenAI(
     temperature=0.7,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -7969,7 +8085,7 @@ from langchain_openai import ChatOpenAI
 
 # Create LLM
 llm = ChatOpenAI(
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -8008,7 +8124,7 @@ from langchain.memory import ConversationBufferMemory
 # Create LLM
 llm = ChatOpenAI(
     temperature=1.0,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -8059,7 +8175,7 @@ os.environ["TAVILY_API_KEY"] = "your-tavily-api-key"
 
 # Create LLM
 llm = ChatOpenAI(
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -8088,7 +8204,7 @@ from langchain.schema import HumanMessage
 
 # Create LLM with streaming output
 llm = ChatOpenAI(
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/",
     streaming=True,
@@ -8101,28 +8217,28 @@ response = llm([HumanMessage(content="Write a poem about spring")])
 
 ## Best Practices
 
-> **Performance Optimization**
+> [card] Performance Optimization
 >
 > * Enable LangChain caching mechanism
 > * Use batch processing to reduce API calls
-> * Set reasonable max\_tokens limits
+> * Set reasonable max_tokens limits
 > * Use async processing for better concurrency
 
-> **Error Handling**
+> [card] Error Handling
 >
 > * Implement retry mechanisms and exponential backoff
 > * Set reasonable timeout values
 > * Log detailed error information
 > * Provide fallback solutions
 
-> **Memory Management**
+> [card] Memory Management
 >
 > * Use ConversationBufferWindowMemory to limit history length
 > * Regularly clean unnecessary conversation history
 > * Monitor memory usage
 > * Implement conversation summarization
 
-> **Security**
+> [card] Security
 >
 > * Use environment variables to store API keys
 > * Implement input validation and filtering
@@ -8131,11 +8247,11 @@ response = llm([HumanMessage(content="Write a poem about spring")])
 
 ## Getting Help
 
-> **[Z.AI API Documentation](/api-reference)**
+> [card] [Z.AI API Documentation](/api-reference)
 >
 > View complete Z.AI API documentation
 
-> **[LangChain Official Documentation](https://python.langchain.com/docs/get_started/introduction)**
+> [card] [LangChain Official Documentation](https://python.langchain.com/docs/get_started/introduction)
 >
 > View LangChain official documentation and tutorials
 
@@ -8146,8 +8262,6 @@ response = llm([HumanMessage(content="Write a poem about spring")])
 
 # OpenAI Python SDK
 Source: https://docs.z.ai/guides/develop/openai/python
-
-
 
 Z.AI provides interfaces compatible with OpenAI API, which means you can use existing OpenAI SDK code and seamlessly switch to Z.AI's model services by simply modifying the API key and base URL. This compatibility allows you to:
 
@@ -8162,29 +8276,29 @@ Z.AI provides interfaces compatible with OpenAI API, which means you can use exi
 
 ### Core Advantages
 
-> **Zero Learning Cost**
+> [card] Zero Learning Cost
 >
 > If you are already familiar with OpenAI SDK, you can start using it immediately
 
-> **Quick Migration**
+> [card] Quick Migration
 >
 > Existing OpenAI applications can be quickly migrated to Z.AI platform
 
-> **Ecosystem Compatibility**
+> [card] Ecosystem Compatibility
 >
 > Compatible with various tools and frameworks in the OpenAI ecosystem
 
-> **Continuous Updates**
+> [card] Continuous Updates
 >
 > Follow OpenAI SDK updates to maintain latest feature support
 
 ## Environment Requirements
 
-> **Python Version**
+> [card] Python Version
 >
 > Python 3.7.1 or higher
 
-> **OpenAI SDK**
+> [card] OpenAI SDK
 >
 > OpenAI SDK version 1.0.0 or higher
 
@@ -8224,52 +8338,52 @@ poetry add "openai>=1.0"
 
 ### Create Client
 
-**Basic Configuration**
+> [tab] Basic Configuration
+>
+> ```python theme={null}
+> from openai import OpenAI
+>
+> # Create Z.AI client
+> client = OpenAI(
+>     api_key="your-Z.AI-api-key",
+>     base_url="https://api.z.ai/api/paas/v4/"
+> )
+> ```
 
-```python theme={null}
-from openai import OpenAI
+> [tab] Environment Variables
+>
+> ```python theme={null}
+> from openai import OpenAI
+> import os
+>
+> # Use environment variables
+> client = OpenAI(
+>     api_key=os.getenv("ZAI_API_KEY"),
+>     base_url="https://api.z.ai/api/paas/v4/"
+> )
+> ```
 
-# Create Z.AI client
-client = OpenAI(
-    api_key="your-Z.AI-api-key",
-    base_url="https://api.z.ai/api/paas/v4/"
-)
-```
-
-**Environment Variables**
-
-```python theme={null}
-from openai import OpenAI
-import os
-
-# Use environment variables
-client = OpenAI(
-    api_key=os.getenv("ZAI_API_KEY"),
-    base_url="https://api.z.ai/api/paas/v4/"
-)
-```
-
-**Configuration Class**
-
-```python theme={null}
-from openai import OpenAI
-from dataclasses import dataclass
-
-@dataclass
-class Z.AIConfig:
-    api_key: str
-    base_url: str = "https://api.z.ai/api/paas/v4/"
-    timeout: int = 30
-    max_retries: int = 3
-
-config = Z.AIConfig(api_key="your-api-key")
-client = OpenAI(
-    api_key=config.api_key,
-    base_url=config.base_url,
-    timeout=config.timeout,
-    max_retries=config.max_retries
-)
-```
+> [tab] Configuration Class
+>
+> ```python theme={null}
+> from openai import OpenAI
+> from dataclasses import dataclass
+>
+> @dataclass
+> class Z.AIConfig:
+>     api_key: str
+>     base_url: str = "https://api.z.ai/api/paas/v4/"
+>     timeout: int = 30
+>     max_retries: int = 3
+>
+> config = Z.AIConfig(api_key="your-api-key")
+> client = OpenAI(
+>     api_key=config.api_key,
+>     base_url=config.base_url,
+>     timeout=config.timeout,
+>     max_retries=config.max_retries
+> )
+> ```
 
 ## Quick Start Examples
 
@@ -8284,7 +8398,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[
         {"role": "system", "content": "You are a smart and creative novelist"},
         {"role": "user", "content": "Please write a short fairy tale story as a fairy tale master"}
@@ -8305,7 +8419,7 @@ client = OpenAI(
 )
 
 stream = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[
         {"role": "user", "content": "Write a poem about artificial intelligence"}
     ],
@@ -8341,7 +8455,7 @@ class ChatBot:
         
         # Call API
         response = self.client.chat.completions.create(
-            model="glm-5.3",
+            model="glm-5.4",
             messages=self.conversation,
             temperature=1.0
         )
@@ -8379,7 +8493,7 @@ from openai import OpenAI
 
 client = OpenAI(api_key='your-api-key', base_url='https://api.z.ai/api/paas/v4/')
 response = client.chat.completions.create(
-        model='glm-5.3',
+        model='glm-5.4',
         messages=[
             {"role": "system", "content": "you are a helpful assistant"},
             {"role": "user", "content": "what is the revolution of llm?"}
@@ -8437,7 +8551,7 @@ tools = [
 
 # Call conversation with functions
 response = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[
         {"role": "user", "content": "How's the weather in Beijing today?"}
     ],
@@ -8464,39 +8578,39 @@ if message.tool_calls:
 | model | string | Required | Model name to use |
 | messages | array | Required | List of conversation messages |
 | temperature | float | 0.6 | Controls output randomness (0-1) |
-| top\_p | float | 0.95 | Nucleus sampling parameter (0-1) |
-| max\_tokens | integer | - | Maximum output tokens |
+| top_p | float | 0.95 | Nucleus sampling parameter (0-1) |
+| max_tokens | integer | - | Maximum output tokens |
 | stream | boolean | false | Whether to use streaming output |
 | stop | string/array | - | Stop generation tokens |
 
 > [!NOTE]
 >
-> Note: The temperature parameter range is (0,1), do\_sample = False (temperature = 0) is not applicable in OpenAI calls.
+> Note: The temperature parameter range is (0,1), do_sample = False (temperature = 0) is not applicable in OpenAI calls.
 
 ## Best Practices
 
-> **Performance Optimization**
+> [card] Performance Optimization
 >
 > * Use connection pooling and session reuse
 > * Set reasonable timeout values
 > * Implement async calls for high concurrency
 > * Cache frequently used responses
 
-> **Cost Control**
+> [card] Cost Control
 >
-> * Set reasonable max\_tokens limits
+> * Set reasonable max_tokens limits
 > * Use appropriate models (don't overuse powerful models)
 > * Implement request deduplication
 > * Monitor API usage
 
-> **Security**
+> [card] Security
 >
 > * Use environment variables to store API keys
 > * Implement input validation and filtering
 > * Log and monitor API calls
 > * Rotate API keys regularly
 
-> **Reliability**
+> [card] Reliability
 >
 > * Implement retry mechanisms and error handling
 > * Set reasonable timeout values
@@ -8526,18 +8640,18 @@ client = OpenAI(
 
 # Other code remains unchanged
 response = client.chat.completions.create(
-    model="glm-5.3",  # Use Z.AI model
+    model="glm-5.4",  # Use Z.AI model
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
 
 ## Getting Help
 
-> **[API Documentation](/api-reference)**
+> [card] [API Documentation](/api-reference)
 >
 > View complete API interface documentation
 
-> **[OpenAI Official Documentation](https://platform.openai.com/docs)**
+> [card] [OpenAI Official Documentation](https://platform.openai.com/docs)
 >
 > Refer to OpenAI official documentation for more usage
 
@@ -8549,25 +8663,23 @@ response = client.chat.completions.create(
 # Official Python SDK
 Source: https://docs.z.ai/guides/develop/python/introduction
 
-
-
 Z.AI Python SDK is the official Python development toolkit provided by Z.AI, offering Python developers convenient and efficient AI model integration solutions.
 
 ### Core Advantages
 
-> **Simple and Easy**
+> [card] Simple and Easy
 >
 > Pythonic API design, comprehensive documentation and examples for quick start
 
-> **Complete Features**
+> [card] Complete Features
 >
 > Supports Z.AI's full range of models, including language, vision, image generation, etc.
 
-> **High Performance**
+> [card] High Performance
 >
 > Async support, connection pool management, optimized network request handling
 
-> **Type Safety**
+> [card] Type Safety
 >
 > Complete type hints, IDE-friendly, reducing development errors
 
@@ -8604,11 +8716,11 @@ The SDK adopts a modular design, allowing you to selectively install functional 
 
 ### Environment Requirements
 
-> **Python Version**
+> [card] Python Version
 >
 > Python 3.8 or higher
 
-> **Package Manager**
+> [card] Package Manager
 >
 > poetry (recommended), uv (recommended), pip
 
@@ -8653,29 +8765,29 @@ print(zai.__version__)
 
 #### Create Client
 
-**Environment Variable**
+> [tab] Environment Variable
+>
+> ```python theme={null}
+> from zai import ZaiClient
+> import os
+>
+> # Read API Key from environment variable
+> client = ZaiClient(api_key=os.getenv("ZAI_API_KEY"))
+>
+> # Or use directly (if environment variable is set)
+> client = ZaiClient()
+>
+> ```
 
-```python theme={null}
-from zai import ZaiClient
-import os
-
-# Read API Key from environment variable
-client = ZaiClient(api_key=os.getenv("ZAI_API_KEY"))
-
-# Or use directly (if environment variable is set)
-client = ZaiClient()
-
-```
-
-**Direct Setting**
-
-```python theme={null}
-from zai import ZaiClient, ZaiClient
-
-# Set API Key directly
-client = ZaiClient(api_key="abc123.def456")
-
-```
+> [tab] Direct Setting
+>
+> ```python theme={null}
+> from zai import ZaiClient, ZaiClient
+>
+> # Set API Key directly
+> client = ZaiClient(api_key="abc123.def456")
+>
+> ```
 
 #### Basic Conversation
 
@@ -8687,7 +8799,7 @@ client = ZaiClient(api_key="your-api-key")
 
 # Create chat completion
 response = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[
         {"role": "user", "content": "Hello, please introduce yourself, Z.ai!"}
     ]
@@ -8706,7 +8818,7 @@ client = ZaiClient(api_key="your-api-key")
 
 # Create chat completion
 response = client.chat.completions.create(
-    model='glm-5.3',
+    model='glm-5.4',
     messages=[
         {'role': 'system', 'content': 'You are an AI writer.'},
         {'role': 'user', 'content': 'Tell a story about AI.'},
@@ -8725,7 +8837,7 @@ for chunk in response:
 from zai import ZaiClient
 client = ZaiClient(api_key="your-api-key")
 response = client.chat.completions.create(
-    model="glm-5.3",  # Please fill in the model name you want to call
+    model="glm-5.4",  # Please fill in the model name you want to call
     messages=[
         {"role": "user", "content": "As a marketing expert, please create an attractive slogan for my product"},
         {"role": "assistant", "content": "Of course, to create an attractive slogan, please tell me some information about your product"},
@@ -8767,7 +8879,7 @@ def main():
             
             # Create chat request
             response = client.chat.completions.create(
-                model="glm-5.3",
+                model="glm-5.4",
                 messages=conversation,
                 temperature=1.0,
                 max_tokens=1000
@@ -8800,7 +8912,7 @@ def robust_chat(message):
     
     try:
         response = client.chat.completions.create(
-            model="glm-5.3",
+            model="glm-5.4",
             messages=[{"role": "user", "content": message}]
         )
         return response.choices[0].message.content
@@ -8921,7 +9033,7 @@ tools = [
 client = ZaiClient(api_key="your-api-key")
 
 response = client.chat.completions.create(
-    model='glm-5.3',
+    model='glm-5.4',
     messages=[
         {'role': 'user', 'content': 'How\'s the weather in Beijing today?'}
     ],
@@ -8955,7 +9067,7 @@ client = ZaiClient(api_key="your-api-key")
 
 # Use web search tool
 response = client.chat.completions.create(
-    model='glm-5.3',
+    model='glm-5.4',
     messages=[
         {'role': 'system', 'content': 'You are a helpful assistant.'},
         {'role': 'user', 'content': 'What is artificial intelligence?'},
@@ -8984,7 +9096,7 @@ class StreamProcessor:
         self.client = client
         self.full_response = ""
     
-    def stream_chat(self, messages, model="glm-5.3", callback=None):
+    def stream_chat(self, messages, model="glm-5.4", callback=None):
         """Streaming chat processing"""
         stream = self.client.chat.completions.create(
             model=model,
@@ -9022,19 +9134,19 @@ response = processor.stream_chat(
 
 ## Getting Help
 
-> **[GitHub Repository](https://github.com/zai-org/z-ai-sdk-python)**
+> [card] [GitHub Repository](https://github.com/zai-org/z-ai-sdk-python)
 >
 > View source code, submit issues, contribute
 
-> **[API Reference](/api-reference)**
+> [card] [API Reference](/api-reference)
 >
 > View complete API documentation
 
-> **[Example Projects](https://github.com/zai-org/z-ai-sdk-python/tree/main/examples)**
+> [card] [Example Projects](https://github.com/zai-org/z-ai-sdk-python/tree/main/examples)
 >
 > Browse more practical application examples
 
-> **[Best Practices](https://github.com/zai-org/z-ai-sdk-python)**
+> [card] [Best Practices](https://github.com/zai-org/z-ai-sdk-python)
 >
 > Learn best practices for SDK usage
 
@@ -9046,61 +9158,59 @@ response = processor.stream_chat(
 # GLM-5.2
 Source: https://docs.z.ai/guides/llm/glm-5.2
 
-
-
 ## Overview
 
 **GLM-5.2** is a flagship model built for the era of long-horizon tasks. With truly usable 1M-token context, it has been tested to handle project-scale engineering context, delivering more stable long-task execution, more reliable adherence to engineering standards, and higher success rates in development scenarios. A single task can complete the full development workflow—from requirements to deployable products across multiple platforms.
 
-> **Positioning**
+> [card] Positioning
 >
 > Flagship Foundation Model
 
-> **Input Modalities**
+> [card] Input Modalities
 >
 > Text
 
-> **Output Modalitie**
+> [card] Output Modalitie
 >
 > Text
 
-> **Context Length**
+> [card] Context Length
 >
 > 1M
 
-> **Maximum Output Tokens**
+> [card] Maximum Output Tokens
 >
 > 128K
 
 ## Capability
 
-> **[Thinking Mode](/guides/capabilities/thinking-mode)**
+> [card] [Thinking Mode](/guides/capabilities/thinking-mode)
 >
 > Offering multiple thinking modes for different scenarios
 
-> **[Streaming Output](/guides/capabilities/streaming)**
+> [card] [Streaming Output](/guides/capabilities/streaming)
 >
 > Support real-time streaming responses to enhance user interaction experience
 
-> **[Function Call](/guides/capabilities/function-calling)**
+> [card] [Function Call](/guides/capabilities/function-calling)
 >
 > Powerful tool invocation capabilities, enabling integration with various external toolsets
 
-> **[Context Caching](/guides/capabilities/cache)**
+> [card] [Context Caching](/guides/capabilities/cache)
 >
 > Intelligent caching mechanism to optimize performance in long conversations
 
-> **[Structured Output](/guides/capabilities/struct-output)**
+> [card] [Structured Output](/guides/capabilities/struct-output)
 >
 > Support for structured output formats like JSON, facilitating system integration
 
-> **MCP**
+> [card] MCP
 >
 > Flexibly integrate external MCP tools and data sources to expand application scenarios
 
 ## Usage
 
-> **Project-Level Codebase Takeover: Let the Model Understand an Entire Project in One Go**
+> [accordion] Project-Level Codebase Takeover: Let the Model Understand an Entire Project in One Go
 >
 > This is the best starting point to experience the generational leap of GLM-5.2. It can continuously retain module boundaries, architectural constraints, API contracts, directory structures, and historical decisions, significantly reducing the sense of context fragmentation in the later stages of long-running tasks. For complex projects, the key experience is that the model does not merely read more context—it can carry forward the engineering judgments formed earlier into subsequent execution.
 >
@@ -9108,7 +9218,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.2
 >
 > > Please read the current project and output a system architecture map, core module responsibilities, key API contracts, major data flows, core call chains, potential technical debt, and the engineering constraints that must be followed in future refactoring.
 
-> **Long-Horizon Refactoring: Let It Run a Real Engineering Task End to End**
+> [accordion] Long-Horizon Refactoring: Let It Run a Real Engineering Task End to End
 >
 > GLM-5.2 is more stable in cross-file, multi-step, long-chain tasks. It first breaks down the goal, identifies dependencies and risks, then implements, verifies, and closes the task in stages. This makes it suitable for tasks that require continuous progress, such as module decoupling, API migration, directory restructuring, SDK adaptation, and cross-language refactoring.
 >
@@ -9116,7 +9226,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.2
 >
 > > Please complete the decoupling and refactoring of the current module without changing the business logic, API signatures, or runtime behavior. First provide the execution plan, impact scope, risk boundaries, and verification method. After completion, run the necessary tests and output the verification results.
 
-> **Production-Grade Standards Stress Test: See Whether It Can Hold the Line on Hard Engineering Constraints**
+> [accordion] Production-Grade Standards Stress Test: See Whether It Can Hold the Line on Hard Engineering Constraints
 >
 > GLM-5.2 shows stronger consistency in following engineering standards, especially in long-context and multi-round execution. It is better at adhering to code style, architectural boundaries, dependency constraints, build processes, testing requirements, and commit boundaries, reducing risks such as out-of-scope changes, invalid dependencies, skipped verification, or unauthorized commits.
 >
@@ -9124,7 +9234,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.2
 >
 > > Please strictly follow the engineering standards of the current repository. Do not introduce new dependencies, do not modify API contracts, and do not commit changes proactively. After completing the modification, run the build, lint, and tests, then report the verification results and any uncovered risks.
 
-> **Mobile On-Device Debugging Loop: From Code Implementation to Device Validation**
+> [accordion] Mobile On-Device Debugging Loop: From Code Implementation to Device Validation
 >
 > In mobile development scenarios, GLM-5.2 can cover client-side architecture, streaming messages, long-connection states, local state management, keyboard behavior, scrolling logic, system notifications, permission mechanisms, and background recovery. More importantly, it can use ADB, logcat, screenshots, and runtime logs to locate real-device issues, making it closely aligned with practical mobile engineering workflows.
 >
@@ -9132,7 +9242,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.2
 >
 > > Please implement a native Android client in Kotlin that connects to the existing server-side API and supports multi-session conversations, streaming messages, voice input, notifications, and reconnection after disconnection. After completion, install it on a real device using ADB, and debug it with logcat and screenshots.
 
-> **WeChat Mini Program Development: Migrating from a Web App to a WeChat Mini Program**
+> [accordion] WeChat Mini Program Development: Migrating from a Web App to a WeChat Mini Program
 >
 > GLM-5.2 can handle page subpackages, custom components, page-level components, page stack management, `wx.request` wrapping and API-layer adaptation, authentication and login state maintenance (`wx.login` + custom login state), app/page/component lifecycle management, and exception handling in Mini Program development. It is suitable for testing whether the model can reorganize an existing Web page, official website, or backend capability into a runnable project that complies with Mini Program platform requirements.
 >
@@ -9140,7 +9250,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.2
 >
 > > Please migrate all features of the current Web project into a WeChat Mini Program. Use the \[native/Taro/uni-app] technology stack. First analyze the page structure, core user paths, backend API contracts, and platform constraints, including package size limits, domain allowlists, and HTTPS requirements. Then complete the implementation of pages, components, page navigation, and data flows. After completion, explain how to run the project, which APIs have been integrated, which features remain uncovered, and what can be optimized next.
 
-> **Mini Game Development: From Gameplay Rules to a Playable Loop**
+> [accordion] Mini Game Development: From Gameplay Rules to a Playable Loop
 >
 > GLM-5.2 is well suited for testing rule understanding, state machine design, level structure, scoring logic, resource loading, interaction feedback, and settlement flows in mini game development. Compared with static pages, this type of task better demonstrates the model’s understanding of complex states, user paths, and product completeness.
 >
@@ -9148,7 +9258,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.2
 >
 > > Please develop a lightweight level-based mini game. First design the core gameplay loop, state machine, level structure, scoring rules, failure and settlement logic, then implement basic features including start, pause, resume, settlement, restart, and local save. After completion, explain the project structure, verified features, and possible next-step extensions.
 
-> **Research Reproduction: From Paper and Data to a Runnable Engineering Project**
+> [accordion] Research Reproduction: From Paper and Data to a Runnable Engineering Project
 >
 > GLM-5.2 can turn the model architecture, loss functions, data pipelines, and training/inference scripts described in a paper into runnable code that aligns with the paper. It can correctly set up the model structure in one pass, maintain consistency across multiple files, and autonomously run, debug, and fix code and environment issues. What it delivers is not just code snippets, but an engineering project that can truly reproduce the paper’s reported results.
 >
@@ -9156,7 +9266,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.2
 >
 > > Please reproduce the experiments based on this paper and dataset. Fill in implementation details not explicitly described in the paper. Use PyTorch to build the model architecture and loss functions, construct the data pipeline and training/inference scripts, and ensure the project runs successfully with consistency across multiple files. Autonomously identify and fix runtime issues, verify the paper’s metrics item by item until they are aligned, and explain the reproduction path, key changes, and any remaining gaps.
 
-> **Code-to-Video Loop: From Natural-Language Ideas to a Demo-Ready Video**
+> [accordion] Code-to-Video Loop: From Natural-Language Ideas to a Demo-Ready Video
 >
 > In Code-to-Video scenarios, GLM-5.2 can use the Remotion framework to create videos programmatically with React code, including components, parameters, and animation logic, and then render them into MP4. In simple terms, it treats video creation as writing code. It covers the full workflow from translating natural-language ideas into Remotion React code to rendering video output, enabling code-driven generation of a runnable, demo-ready video.
 >
@@ -9198,328 +9308,326 @@ Before its official release, GLM-5.2 was made available in advance to GLM Coding
 
 The following is a full sample code to help you onboard GLM-5.2 with ease.
 
-**cURL**
+> [tab] cURL
+>
+> **Basic Call**
+>
+> ```bash theme={null}
+> curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
+> -H "Content-Type: application/json" \
+> -H "Authorization: Bearer your-api-key" \
+> -d '{
+>   "model": "glm-5.2",
+>   "messages": [
+>     {
+>       "role": "system",
+>       "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
+>     },
+>     {
+>       "role": "user",
+>       "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
+>     }
+>   ],
+>   "thinking": {
+>     "type": "enabled"
+>   },
+>   "reasoning_effort": "max",
+>   "max_tokens": 4096,
+>   "temperature": 1.0
+> }'
+> ```
+>
+> **Streaming Call**
+>
+> ```bash theme={null}
+> curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
+> -H "Content-Type: application/json" \
+> -H "Authorization: Bearer your-api-key" \
+> -d '{
+>   "model": "glm-5.2",
+>   "messages": [
+>     {
+>       "role": "system",
+>       "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
+>     },
+>     {
+>       "role": "user",
+>       "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
+>     }
+>   ],
+>   "thinking": {
+>     "type": "enabled"
+>   },
+>   "reasoning_effort": "max",
+>   "stream": true,
+>   "max_tokens": 4096,
+>   "temperature": 1.0
+> }'
+> ```
 
-**Basic Call**
+> [tab] Official Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+>
+> print(zai.__version__)
+> ```
+>
+> **Basic Call**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> client = ZaiClient(api_key="your-api-key")  # Your API Key
+>
+> response = client.chat.completions.create(
+>     model="glm-5.2",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
+>         },
+>         {
+>             "role": "user",
+>             "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
+>         },
+>     ],
+>     thinking={
+>         "type": "enabled",
+>     },
+>     reasoning_effort="max",
+>     max_tokens=4096,
+>     temperature=1.0,
+> )
+>
+> # Get complete response
+> print(response.choices[0].message)
+> ```
+>
+> **Streaming Call**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> client = ZaiClient(api_key="your-api-key")  # Your API Key
+>
+> response = client.chat.completions.create(
+>     model="glm-5.2",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
+>         },
+>         {
+>             "role": "user",
+>             "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
+>         },
+>     ],
+>     thinking={
+>         "type": "enabled",  # Optional: "disabled" or "enabled", default is "enabled"
+>     },
+>     reasoning_effort="max",
+>     stream=True,
+>     max_tokens=4096,
+>     temperature=0.6,
+> )
+>
+> # Stream response
+> for chunk in response:
+>     if chunk.choices[0].delta.reasoning_content:
+>         print(chunk.choices[0].delta.reasoning_content, end="", flush=True)
+>
+>     if chunk.choices[0].delta.content:
+>         print(chunk.choices[0].delta.content, end="", flush=True)
+> ```
 
-```bash theme={null}
-curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
--H "Content-Type: application/json" \
--H "Authorization: Bearer your-api-key" \
--d '{
-  "model": "glm-5.2",
-  "messages": [
-    {
-      "role": "system",
-      "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
-    },
-    {
-      "role": "user",
-      "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
-    }
-  ],
-  "thinking": {
-    "type": "enabled"
-  },
-  "reasoning_effort": "max",
-  "max_tokens": 4096,
-  "temperature": 1.0
-}'
-```
+> [tab] Official Java SDK
+>
+> **Install SDK**
+>
+> **Maven**
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>ai.z.openapi</groupId>
+>     <artifactId>zai-sdk</artifactId>
+>     <version>0.3.5</version>
+> </dependency>
+> ```
+>
+> **Gradle (Groovy)**
+>
+> ```groovy theme={null}
+> implementation 'ai.z.openapi:zai-sdk:0.3.5'
+> ```
+>
+> **Basic Call**
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+> import ai.z.openapi.service.model.ChatCompletionCreateParams;
+> import ai.z.openapi.service.model.ChatCompletionResponse;
+> import ai.z.openapi.service.model.ChatMessage;
+> import ai.z.openapi.service.model.ChatMessageRole;
+> import ai.z.openapi.service.model.ChatThinking;
+> import java.util.Arrays;
+>
+> public class BasicChat {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
+>
+>         // Create chat completion request
+>         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
+>             .model("glm-5.2")
+>             .messages(
+>                 Arrays.asList(
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.SYSTEM.value())
+>                         .content(
+>                             "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
+>                         .build(),
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.USER.value())
+>                         .content(
+>                             "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
+>                         .build()))
+>             .thinking(ChatThinking.builder().type("enabled").build())
+>             .reasoningEffort("max")
+>             .maxTokens(4096)
+>             .temperature(1.0f)
+>             .build();
+>
+>         // Send request
+>         ChatCompletionResponse response = client.chat().createChatCompletion(request);
+>
+>         // Get response
+>         if (response.isSuccess()) {
+>             Object reply = response.getData().getChoices().get(0).getMessage();
+>             System.out.println("AI Response: " + reply);
+>         } else {
+>             System.err.println("Error: " + response.getMsg());
+>         }
+>     }
+> }
+> ```
+>
+> **Streaming Call**
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+> import ai.z.openapi.service.model.ChatCompletionCreateParams;
+> import ai.z.openapi.service.model.ChatCompletionResponse;
+> import ai.z.openapi.service.model.ChatMessage;
+> import ai.z.openapi.service.model.ChatMessageRole;
+> import ai.z.openapi.service.model.ChatThinking;
+> import ai.z.openapi.service.model.Delta;
+> import java.util.Arrays;
+>
+> public class StreamingChat {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
+>
+>         // Create streaming chat completion request
+>         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
+>             .model("glm-5.2")
+>             .messages(
+>                 Arrays.asList(
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.SYSTEM.value())
+>                         .content(
+>                             "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
+>                         .build(),
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.USER.value())
+>                         .content(
+>                             "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
+>                         .build()))
+>             .thinking(ChatThinking.builder().type("enabled").build())
+>             .reasoningEffort("max")
+>             .stream(true) // Enable streaming output
+>             .maxTokens(4096)
+>             .temperature(1.0f)
+>             .build();
+>
+>         ChatCompletionResponse response = client.chat().createChatCompletion(request);
+>
+>         if (response.isSuccess()) {
+>             response.getFlowable()
+>                 .subscribe(
+>                     // Process streaming message data
+>                     data -> {
+>                         if (data.getChoices() != null && !data.getChoices().isEmpty()) {
+>                             Delta delta = data.getChoices().get(0).getDelta();
+>                             System.out.print(delta + "\n");
+>                         }
+>                     },
+>                     // Process streaming response error
+>                     error -> System.err.println("\nStream error: " + error.getMessage()),
+>                     // Process streaming response completion event
+>                     () -> System.out.println("\nStreaming response completed"));
+>         } else {
+>             System.err.println("Error: " + response.getMsg());
+>         }
+>     }
+> }
+> ```
 
-**Streaming Call**
-
-```bash theme={null}
-curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
--H "Content-Type: application/json" \
--H "Authorization: Bearer your-api-key" \
--d '{
-  "model": "glm-5.2",
-  "messages": [
-    {
-      "role": "system",
-      "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
-    },
-    {
-      "role": "user",
-      "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
-    }
-  ],
-  "thinking": {
-    "type": "enabled"
-  },
-  "reasoning_effort": "max",
-  "stream": true,
-  "max_tokens": 4096,
-  "temperature": 1.0
-}'
-```
-
-**Official Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
-
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-
-print(zai.__version__)
-```
-
-**Basic Call**
-
-```python theme={null}
-from zai import ZaiClient
-
-client = ZaiClient(api_key="your-api-key")  # Your API Key
-
-response = client.chat.completions.create(
-    model="glm-5.2",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
-        },
-        {
-            "role": "user",
-            "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
-        },
-    ],
-    thinking={
-        "type": "enabled",
-    },
-    reasoning_effort="max",
-    max_tokens=4096,
-    temperature=1.0,
-)
-
-# Get complete response
-print(response.choices[0].message)
-```
-
-**Streaming Call**
-
-```python theme={null}
-from zai import ZaiClient
-
-client = ZaiClient(api_key="your-api-key")  # Your API Key
-
-response = client.chat.completions.create(
-    model="glm-5.2",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
-        },
-        {
-            "role": "user",
-            "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
-        },
-    ],
-    thinking={
-        "type": "enabled",  # Optional: "disabled" or "enabled", default is "enabled"
-    },
-    reasoning_effort="max",
-    stream=True,
-    max_tokens=4096,
-    temperature=0.6,
-)
-
-# Stream response
-for chunk in response:
-    if chunk.choices[0].delta.reasoning_content:
-        print(chunk.choices[0].delta.reasoning_content, end="", flush=True)
-
-    if chunk.choices[0].delta.content:
-        print(chunk.choices[0].delta.content, end="", flush=True)
-```
-
-**Official Java SDK**
-
-**Install SDK**
-
-**Maven**
-
-```xml theme={null}
-<dependency>
-    <groupId>ai.z.openapi</groupId>
-    <artifactId>zai-sdk</artifactId>
-    <version>0.3.5</version>
-</dependency>
-```
-
-**Gradle (Groovy)**
-
-```groovy theme={null}
-implementation 'ai.z.openapi:zai-sdk:0.3.5'
-```
-
-**Basic Call**
-
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-import ai.z.openapi.service.model.ChatCompletionCreateParams;
-import ai.z.openapi.service.model.ChatCompletionResponse;
-import ai.z.openapi.service.model.ChatMessage;
-import ai.z.openapi.service.model.ChatMessageRole;
-import ai.z.openapi.service.model.ChatThinking;
-import java.util.Arrays;
-
-public class BasicChat {
-    public static void main(String[] args) {
-        // Initialize client
-        ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
-
-        // Create chat completion request
-        ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.2")
-            .messages(
-                Arrays.asList(
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.SYSTEM.value())
-                        .content(
-                            "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
-                        .build(),
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.USER.value())
-                        .content(
-                            "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
-                        .build()))
-            .thinking(ChatThinking.builder().type("enabled").build())
-            .reasoningEffort("max")
-            .maxTokens(4096)
-            .temperature(1.0f)
-            .build();
-
-        // Send request
-        ChatCompletionResponse response = client.chat().createChatCompletion(request);
-
-        // Get response
-        if (response.isSuccess()) {
-            Object reply = response.getData().getChoices().get(0).getMessage();
-            System.out.println("AI Response: " + reply);
-        } else {
-            System.err.println("Error: " + response.getMsg());
-        }
-    }
-}
-```
-
-**Streaming Call**
-
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-import ai.z.openapi.service.model.ChatCompletionCreateParams;
-import ai.z.openapi.service.model.ChatCompletionResponse;
-import ai.z.openapi.service.model.ChatMessage;
-import ai.z.openapi.service.model.ChatMessageRole;
-import ai.z.openapi.service.model.ChatThinking;
-import ai.z.openapi.service.model.Delta;
-import java.util.Arrays;
-
-public class StreamingChat {
-    public static void main(String[] args) {
-        // Initialize client
-        ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
-
-        // Create streaming chat completion request
-        ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.2")
-            .messages(
-                Arrays.asList(
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.SYSTEM.value())
-                        .content(
-                            "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
-                        .build(),
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.USER.value())
-                        .content(
-                            "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
-                        .build()))
-            .thinking(ChatThinking.builder().type("enabled").build())
-            .reasoningEffort("max")
-            .stream(true) // Enable streaming output
-            .maxTokens(4096)
-            .temperature(1.0f)
-            .build();
-
-        ChatCompletionResponse response = client.chat().createChatCompletion(request);
-
-        if (response.isSuccess()) {
-            response.getFlowable()
-                .subscribe(
-                    // Process streaming message data
-                    data -> {
-                        if (data.getChoices() != null && !data.getChoices().isEmpty()) {
-                            Delta delta = data.getChoices().get(0).getDelta();
-                            System.out.print(delta + "\n");
-                        }
-                    },
-                    // Process streaming response error
-                    error -> System.err.println("\nStream error: " + error.getMessage()),
-                    // Process streaming response completion event
-                    () -> System.out.println("\nStreaming response completed"));
-        } else {
-            System.err.println("Error: " + response.getMsg());
-        }
-    }
-}
-```
-
-**OpenAI Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install or upgrade to latest version
-pip install --upgrade 'openai>=1.0'
-```
-
-**Verify Installation**
-
-```python theme={null}
-python -c "import openai; print(openai.__version__)"
-```
-
-**Usage Example**
-
-```python theme={null}
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="your-Z.AI-api-key",
-    base_url="https://api.z.ai/api/paas/v4/",
-)
-
-completion = client.chat.completions.create(
-    model="glm-5.2",
-    messages=[
-        {"role": "system", "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."},
-        {
-            "role": "user",
-            "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
-        },
-    ],
-)
-
-print(completion.choices[0].message.content)
-```
+> [tab] OpenAI Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install or upgrade to latest version
+> pip install --upgrade 'openai>=1.0'
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> python -c "import openai; print(openai.__version__)"
+> ```
+>
+> **Usage Example**
+>
+> ```python theme={null}
+> from openai import OpenAI
+>
+> client = OpenAI(
+>     api_key="your-Z.AI-api-key",
+>     base_url="https://api.z.ai/api/paas/v4/",
+> )
+>
+> completion = client.chat.completions.create(
+>     model="glm-5.2",
+>     messages=[
+>         {"role": "system", "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."},
+>         {
+>             "role": "user",
+>             "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
+>         },
+>     ],
+> )
+>
+> print(completion.choices[0].message.content)
+> ```
 
 
 # GLM-5.3
 Source: https://docs.z.ai/guides/llm/glm-5.3
-
-
 
 > [!TIP]
 >
@@ -9527,7 +9635,7 @@ Source: https://docs.z.ai/guides/llm/glm-5.3
 
 ## Overview
 
-**GLM-5.3** is Z.ai's latest flagship model, delivering comprehensive advancements in complex software engineering and agent capabilities. It uses the same base model as GLM-5.2, with all improvements driven by post-training. Compared with GLM-5.2, it delivers significantly stronger performance in complex programming and long-horizon tasks:
+**GLM-5.3** is Z.ai's flagship model, delivering comprehensive advancements in complex software engineering and agent capabilities. It uses the same base model as GLM-5.2, with all improvements driven by post-training. Compared with GLM-5.2, it delivers significantly stronger performance in complex programming and long-horizon tasks:
 
 **Stronger Coding Capability**
 
@@ -9640,328 +9748,471 @@ This work has since grown into an ongoing disclosure effort. We built the Z.ai S
 
 The following is a full sample code to help you onboard GLM-5.3 with ease.
 
-**cURL**
+> [tab] cURL
+>
+> **Basic Call**
+>
+> ```bash theme={null}
+> curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
+> -H "Content-Type: application/json" \
+> -H "Authorization: Bearer your-api-key" \
+> -d '{
+>   "model": "glm-5.3",
+>   "messages": [
+>     {
+>       "role": "system",
+>       "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
+>     },
+>     {
+>       "role": "user",
+>       "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
+>     }
+>   ],
+>   "thinking": {
+>     "type": "enabled"
+>   },
+>   "reasoning_effort": "max",
+>   "max_tokens": 4096,
+>   "temperature": 1.0
+> }'
+> ```
+>
+> **Streaming Call**
+>
+> ```bash theme={null}
+> curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
+> -H "Content-Type: application/json" \
+> -H "Authorization: Bearer your-api-key" \
+> -d '{
+>   "model": "glm-5.3",
+>   "messages": [
+>     {
+>       "role": "system",
+>       "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
+>     },
+>     {
+>       "role": "user",
+>       "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
+>     }
+>   ],
+>   "thinking": {
+>     "type": "enabled"
+>   },
+>   "reasoning_effort": "max",
+>   "stream": true,
+>   "max_tokens": 4096,
+>   "temperature": 1.0
+> }'
+> ```
 
-**Basic Call**
+> [tab] Official Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+>
+> print(zai.__version__)
+> ```
+>
+> **Basic Call**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> client = ZaiClient(api_key="your-api-key")  # Your API Key
+>
+> response = client.chat.completions.create(
+>     model="glm-5.3",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
+>         },
+>         {
+>             "role": "user",
+>             "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
+>         },
+>     ],
+>     thinking={
+>         "type": "enabled",  # Optional: "enabled" only, reasoning is always enabled
+>     },
+>     reasoning_effort="max",
+>     max_tokens=4096,
+>     temperature=1.0,
+> )
+>
+> # Get complete response
+> print(response.choices[0].message)
+> ```
+>
+> **Streaming Call**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> client = ZaiClient(api_key="your-api-key")  # Your API Key
+>
+> response = client.chat.completions.create(
+>     model="glm-5.3",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
+>         },
+>         {
+>             "role": "user",
+>             "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
+>         },
+>     ],
+>     thinking={
+>         "type": "enabled",  # Optional: "enabled" only, reasoning is always enabled
+>     },
+>     reasoning_effort="max",
+>     stream=True,
+>     max_tokens=4096,
+>     temperature=1.0,
+> )
+>
+> # Stream response
+> for chunk in response:
+>     if chunk.choices[0].delta.reasoning_content:
+>         print(chunk.choices[0].delta.reasoning_content, end="", flush=True)
+>
+>     if chunk.choices[0].delta.content:
+>         print(chunk.choices[0].delta.content, end="", flush=True)
+> ```
 
-```bash theme={null}
-curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
--H "Content-Type: application/json" \
--H "Authorization: Bearer your-api-key" \
--d '{
-  "model": "glm-5.3",
-  "messages": [
-    {
-      "role": "system",
-      "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
-    },
-    {
-      "role": "user",
-      "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
-    }
-  ],
-  "thinking": {
-    "type": "enabled"
-  },
-  "reasoning_effort": "max",
-  "max_tokens": 4096,
-  "temperature": 1.0
-}'
-```
+> [tab] Official Java SDK
+>
+> **Install SDK**
+>
+> **Maven**
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>ai.z.openapi</groupId>
+>     <artifactId>zai-sdk</artifactId>
+>     <version>0.3.5</version>
+> </dependency>
+> ```
+>
+> **Gradle (Groovy)**
+>
+> ```groovy theme={null}
+> implementation 'ai.z.openapi:zai-sdk:0.3.5'
+> ```
+>
+> **Basic Call**
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+> import ai.z.openapi.service.model.ChatCompletionCreateParams;
+> import ai.z.openapi.service.model.ChatCompletionResponse;
+> import ai.z.openapi.service.model.ChatMessage;
+> import ai.z.openapi.service.model.ChatMessageRole;
+> import ai.z.openapi.service.model.ChatThinking;
+> import java.util.Arrays;
+>
+> public class BasicChat {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
+>
+>         // Create chat completion request
+>         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
+>             .model("glm-5.3")
+>             .messages(
+>                 Arrays.asList(
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.SYSTEM.value())
+>                         .content(
+>                             "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
+>                         .build(),
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.USER.value())
+>                         .content(
+>                             "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
+>                         .build()))
+>             .thinking(ChatThinking.builder().type("enabled").build())
+>             .reasoningEffort("max")
+>             .maxTokens(4096)
+>             .temperature(1.0f)
+>             .build();
+>
+>         // Send request
+>         ChatCompletionResponse response = client.chat().createChatCompletion(request);
+>
+>         // Get response
+>         if (response.isSuccess()) {
+>             Object reply = response.getData().getChoices().get(0).getMessage();
+>             System.out.println("AI Response: " + reply);
+>         } else {
+>             System.err.println("Error: " + response.getMsg());
+>         }
+>     }
+> }
+> ```
+>
+> **Streaming Call**
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+> import ai.z.openapi.service.model.ChatCompletionCreateParams;
+> import ai.z.openapi.service.model.ChatCompletionResponse;
+> import ai.z.openapi.service.model.ChatMessage;
+> import ai.z.openapi.service.model.ChatMessageRole;
+> import ai.z.openapi.service.model.ChatThinking;
+> import ai.z.openapi.service.model.Delta;
+> import java.util.Arrays;
+>
+> public class StreamingChat {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
+>
+>         // Create streaming chat completion request
+>         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
+>             .model("glm-5.3")
+>             .messages(
+>                 Arrays.asList(
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.SYSTEM.value())
+>                         .content(
+>                             "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
+>                         .build(),
+>                     ChatMessage.builder()
+>                         .role(ChatMessageRole.USER.value())
+>                         .content(
+>                             "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
+>                         .build()))
+>             .thinking(ChatThinking.builder().type("enabled").build())
+>             .reasoningEffort("max")
+>             .stream(true) // Enable streaming output
+>             .maxTokens(4096)
+>             .temperature(1.0f)
+>             .build();
+>
+>         ChatCompletionResponse response = client.chat().createChatCompletion(request);
+>
+>         if (response.isSuccess()) {
+>             response.getFlowable()
+>                 .subscribe(
+>                     // Process streaming message data
+>                     data -> {
+>                         if (data.getChoices() != null && !data.getChoices().isEmpty()) {
+>                             Delta delta = data.getChoices().get(0).getDelta();
+>                             System.out.print(delta + "\n");
+>                         }
+>                     },
+>                     // Process streaming response error
+>                     error -> System.err.println("\nStream error: " + error.getMessage()),
+>                     // Process streaming response completion event
+>                     () -> System.out.println("\nStreaming response completed"));
+>         } else {
+>             System.err.println("Error: " + response.getMsg());
+>         }
+>     }
+> }
+> ```
 
-**Streaming Call**
+> [tab] OpenAI Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install or upgrade to latest version
+> pip install --upgrade 'openai>=1.0'
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> python -c "import openai; print(openai.__version__)"
+> ```
+>
+> **Usage Example**
+>
+> ```python theme={null}
+> from openai import OpenAI
+>
+> client = OpenAI(
+>     api_key="your-Z.AI-api-key",
+>     base_url="https://api.z.ai/api/paas/v4/",
+> )
+>
+> completion = client.chat.completions.create(
+>     model="glm-5.3",
+>     messages=[
+>         {"role": "system", "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."},
+>         {
+>             "role": "user",
+>             "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
+>         },
+>     ],
+> )
+>
+> print(completion.choices[0].message.content)
+> ```
 
-```bash theme={null}
-curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
--H "Content-Type: application/json" \
--H "Authorization: Bearer your-api-key" \
--d '{
-  "model": "glm-5.3",
-  "messages": [
-    {
-      "role": "system",
-      "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."
-    },
-    {
-      "role": "user",
-      "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack."
-    }
-  ],
-  "thinking": {
-    "type": "enabled"
-  },
-  "reasoning_effort": "max",
-  "stream": true,
-  "max_tokens": 4096,
-  "temperature": 1.0
-}'
-```
 
-**Official Python SDK**
+# GLM-5.4
+Source: https://docs.z.ai/guides/llm/glm-5.4
 
-**Install SDK**
+## Overview
 
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
+**GLM-5.4** is Z.ai's latest flagship model and the first built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models. It marks the start of Generalized Coding, where code becomes the foundation for solving a much wider range of tasks and unlocking new capabilities:
 
-# Or specify version
-pip install zai-sdk==0.2.3
-```
+**Loop Transformer Architecture**
 
-**Verify Installation**
+GLM-5.4 introduces a Loop Transformer architecture that reuses 28 layers of the GLM-5 base model across two iterations, enabling deeper reasoning without increasing parameter count. Combined with optimized KV caching and sparse attention, it delivers stronger reasoning performance while keeping deployment costs under control, particularly at 1M context lengths.
 
-```python theme={null}
-import zai
+**Generalized Coding**
 
-print(zai.__version__)
-```
+Driven by improvements in both coding and vision, GLM-5.4 generalizes well beyond traditional software development. It can write code to generate and edit videos, build complete games, and handle 3D modeling and mechanical design.
 
-**Basic Call**
+[↗ Blog](https://z.ai/blog/glm-5.4)
 
-```python theme={null}
-from zai import ZaiClient
+> [card] Input Modality
+>
+> Video / Image / Text / File
 
-client = ZaiClient(api_key="your-api-key")  # Your API Key
+> [card] Output Modality
+>
+> Text
 
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
-        },
-        {
-            "role": "user",
-            "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
-        },
-    ],
-    thinking={
-        "type": "enabled",  # Optional: "enabled" only, reasoning is always enabled
-    },
-    reasoning_effort="max",
-    max_tokens=4096,
-    temperature=1.0,
-)
+> [card] Context Length
+>
+> 1M
 
-# Get complete response
-print(response.choices[0].message)
-```
+> [card] Maximum Output Tokens
+>
+> 128K
 
-**Streaming Call**
+## How to Use
 
-```python theme={null}
-from zai import ZaiClient
+#### **Model API**
 
-client = ZaiClient(api_key="your-api-key")  # Your API Key
+* **Model Code**：`glm-5.4`
+* **API Documentation**：[Chat Completion API](https://docs.z.ai/api-reference/introduction)
+* **Parameter Settings**：Text parameters are consistent with GLM-5.3, with support for a 1M-token context window.
+* **Image Parameters**：Add a content block with `type: image_url` to` messages[].content[]`, and pass the image URL (recommended) or a Base64 Data URL through `image_url.url`. Multiple images can be added by including multiple `image_url` content blocks.
+* **Recommended Settings**： `temperature: 1`, `top_p: 0.95`, and `reasoning_effort: max`. `thinking.type` only supports `enabled`; we recommend setting `thinking.clear_thinking: false`. For streaming requests, we recommend enabling both stream: true and `tool_stream: true`.
 
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.",
-        },
-        {
-            "role": "user",
-            "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
-        },
-    ],
-    thinking={
-        "type": "enabled",  # Optional: "enabled" only, reasoning is always enabled
-    },
-    reasoning_effort="max",
-    stream=True,
-    max_tokens=4096,
-    temperature=1.0,
-)
+#### **GLM Coding Plan**
 
-# Stream response
-for chunk in response:
-    if chunk.choices[0].delta.reasoning_content:
-        print(chunk.choices[0].delta.reasoning_content, end="", flush=True)
+GLM-5.4 is now available to all GLM Coding Plan users and can be accessed through your preferred coding tools. For users on weekly quota plans, the available quota for GLM-5.4 is increased to 1.5× that of GLM-5.3.
 
-    if chunk.choices[0].delta.content:
-        print(chunk.choices[0].delta.content, end="", flush=True)
-```
+Subscribe Now: [Personal Plan](https://z.ai/subscribe?plantype=individual), [Team Plan](https://z.ai/subscribe?plantype=team).
 
-**Official Java SDK**
+## Capability Support
 
-**Install SDK**
+* [Thinking Mode](https://docs.z.ai/guides/capabilities/thinking-mode)：Supports thinking mode for deeper reasoning; with the Loop Transformer, the model reasons more deeply without adding parameters, and part of the reasoning shifts from explicit output tokens into the implicit depth of the loop
+* [Streaming Messages](https://docs.z.ai/guides/capabilities/streaming)：Supports real-time streaming responses for an enhanced user interaction experience, with up to 200 tokens/s during off-peak hours and 70–80 tokens/s at peak load
+* [Function Calling](https://docs.z.ai/guides/capabilities/function-calling)：Provides powerful tool-calling capabilities and supports integration with a wide range of external tools
+* [Context Caching](https://docs.z.ai/guides/capabilities/cache)：Uses an intelligent caching mechanism to optimize performance in long-context conversations
+* [Structured Output](https://docs.z.ai/guides/capabilities/struct-output)：Supports structured output formats such as JSON for seamless system integration
 
-**Maven**
+## Key Advancements
 
-```xml theme={null}
-<dependency>
-    <groupId>ai.z.openapi</groupId>
-    <artifactId>zai-sdk</artifactId>
-    <version>0.3.5</version>
-</dependency>
-```
+Over the past three months, we have aggressively scaled both loop depth and model size in parallel. The first surprise came from the Loop Transformer architecture itself. By executing a shared block of layers across multiple iterations, the model can reason more deeply without adding parameters, effectively matching the performance of much larger models.
 
-**Gradle (Groovy)**
+GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models.
 
-```groovy theme={null}
-implementation 'ai.z.openapi:zai-sdk:0.3.5'
-```
+GLM-5.4 marks the start of Generalized Coding, where code becomes the foundation for solving a much wider range of tasks and unlocking new capabilities.
 
-**Basic Call**
+The model still has some limitations. Most notably, it tends to get caught in overly long "marathon thinking" loops, though this prolonged reflection and self-correction does consistently improve accuracy beyond its parameter count.
 
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-import ai.z.openapi.service.model.ChatCompletionCreateParams;
-import ai.z.openapi.service.model.ChatCompletionResponse;
-import ai.z.openapi.service.model.ChatMessage;
-import ai.z.openapi.service.model.ChatMessageRole;
-import ai.z.openapi.service.model.ChatThinking;
-import java.util.Arrays;
+![GLM-5.4 Win Rate](https://cdn.bigmodel.cn/markdown/feishu-77ddd119d9-1.jpg)
 
-public class BasicChat {
-    public static void main(String[] args) {
-        // Initialize client
-        ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
+#### The Loop Architecture
 
-        // Create chat completion request
-        ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
-            .messages(
-                Arrays.asList(
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.SYSTEM.value())
-                        .content(
-                            "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
-                        .build(),
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.USER.value())
-                        .content(
-                            "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
-                        .build()))
-            .thinking(ChatThinking.builder().type("enabled").build())
-            .reasoningEffort("max")
-            .maxTokens(4096)
-            .temperature(1.0f)
-            .build();
+![](https://cdn.bigmodel.cn/markdown/feishu-fbd39b457f-2.jpg)
 
-        // Send request
-        ChatCompletionResponse response = client.chat().createChatCompletion(request);
+As we noted in our GLM-5.3 technical blog, memory-intensive tasks benefit from more parameters, while reasoning-intensive tasks benefit from more effective compute. Large-scale software engineering, cybersecurity, 3D modeling, and physical control are all ultra-long-chain reasoning tasks. The model must follow multi-step causal chains while maintaining global logical consistency. Stacking parameters and memorizing data cannot solve this.
 
-        // Get response
-        if (response.isSuccess()) {
-            Object reply = response.getData().getChoices().get(0).getMessage();
-            System.out.println("AI Response: " + reply);
-        } else {
-            System.err.println("Error: " + response.getMsg());
-        }
-    }
-}
-```
+##### From Pre-Trained Base to Loop Transformer
 
-**Streaming Call**
+In a standard Transformer, each layer runs once per forward pass. In a Loop Transformer, a group of weight-shared layers runs for multiple iterations, refining the hidden states from the previous pass. This gives us a deeper network without increasing the parameter count.
 
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-import ai.z.openapi.service.model.ChatCompletionCreateParams;
-import ai.z.openapi.service.model.ChatCompletionResponse;
-import ai.z.openapi.service.model.ChatMessage;
-import ai.z.openapi.service.model.ChatMessageRole;
-import ai.z.openapi.service.model.ChatThinking;
-import ai.z.openapi.service.model.Delta;
-import java.util.Arrays;
+The idea is not new. The 2018 Universal Transformer proposed weight-shared depth, and recent work on recurrent depth and looped language models has shown gains at small scales. However, while weight sharing improves parameter efficiency, looped models trained from scratch still lag behind unshared models under the same pre-training compute budget. Instead of pre-training from scratch, we adapted an already pre-trained base model into a Loop Transformer through continued training. This lets us raise the intelligence ceiling with a relatively small compute overhead.
 
-public class StreamingChat {
-    public static void main(String[] args) {
-        // Initialize client
-        ZaiClient client = ZaiClient.builder().ofZAI().apiKey("your-api-key").build();
+##### Architectural Modifications at 750B Scale
 
-        // Create streaming chat completion request
-        ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
-            .messages(
-                Arrays.asList(
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.SYSTEM.value())
-                        .content(
-                            "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks.")
-                        .build(),
-                    ChatMessage.builder()
-                        .role(ChatMessageRole.USER.value())
-                        .content(
-                            "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.")
-                        .build()))
-            .thinking(ChatThinking.builder().type("enabled").build())
-            .reasoningEffort("max")
-            .stream(true) // Enable streaming output
-            .maxTokens(4096)
-            .temperature(1.0f)
-            .build();
+GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations. To balance performance gains with deployment costs at the 750B scale, we made three changes after extensive experimentation:
 
-        ChatCompletionResponse response = client.chat().createChatCompletion(request);
+###### Gated Progressive Updates
 
-        if (response.isSuccess()) {
-            response.getFlowable()
-                .subscribe(
-                    // Process streaming message data
-                    data -> {
-                        if (data.getChoices() != null && !data.getChoices().isEmpty()) {
-                            Delta delta = data.getChoices().get(0).getDelta();
-                            System.out.print(delta + "\n");
-                        }
-                    },
-                    // Process streaming response error
-                    error -> System.err.println("\nStream error: " + error.getMessage()),
-                    // Process streaming response completion event
-                    () -> System.out.println("\nStreaming response completed"));
-        } else {
-            System.err.println("Error: " + response.getMsg());
-        }
-    }
-}
-```
+When converting middle layers of an existing model into a multi-pass loop, directly overwriting hidden states causes activation norms to blow up across iterations. Downstream layers then receive representations outside their expected scale and distribution.
 
-**OpenAI Python SDK**
+GLM-5.4 adds independent per-token gates for each iteration to proportionally write candidate updates back into the residual stream. After training, these gates develop a clear division of labor. The first pass builds global context and writes conservatively with small gate values to keep scales stable. The second pass reuses this state to refine the output, opening the gates to write full updates. The gates also adjust step size dynamically based on token difficulty: on harder tokens, the first pass writes more aggressively so complex predictions benefit more from iterative refinement.
 
-**Install SDK**
+###### Hybrid KV Cache (Global Sharing + Independent Sliding Window)
 
-```bash theme={null}
-# Install or upgrade to latest version
-pip install --upgrade 'openai>=1.0'
-```
+A naive implementation keeps a full KV cache for every loop iteration, multiplying memory usage with the loop count. Instead, we build on cross-loop KV sharing by supplementing it with a local sliding window for the new pass: the second loop reuses the sparse KV selected in the first pass, while retaining its own newly generated KV within the sliding window. These two KV streams can overlap at the same positions, allowing the model to attend to both the first-pass context representations and the updated local representations from the second pass.
 
-**Verify Installation**
+As a result, an extra loop only costs one sliding window of KV cache rather than a full context cache. At 1M context lengths, this keeps GLM-5.4's deployment cost increase over GLM-5.3 well under control.
 
-```python theme={null}
-python -c "import openai; print(openai.__version__)"
-```
+###### Sparse Attention Index Reuse
 
-**Usage Example**
+GLM-5.4's base model uses sparse attention. The second loop directly reuses the attention indices generated by the first loop's indexer, adding zero indexing overhead. Our experiments show this performs nearly identically to recomputing indices on every pass.
 
-```python theme={null}
-from openai import OpenAI
+##### Scaling Correctness & Controlled Iso-Parameter Ablations
 
-client = OpenAI(
-    api_key="your-Z.AI-api-key",
-    base_url="https://api.z.ai/api/paas/v4/",
-)
+Looping is also a strict test of Scaling Correctness: any architectural change must still work at scale. Before committing our flagship model to it, we validated the Loop architecture progressively across 1B, 4B, 30B, and 750B base models.
 
-completion = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {"role": "system", "content": "You are a senior full-stack software engineer, proficient in frontend development, backend architecture design, and modern web technology stacks."},
-        {
-            "role": "user",
-            "content": "Design and build a personal blog website for me, including a homepage, article list page, and article detail page, using React + Node.js technology stack.",
-        },
-    ],
-)
+On a 30B model with the exact same architecture as our 750B base, we ran a controlled iso-parameter comparison. With identical parameter counts and only \~10% more total training compute, the looped version showed clear gains:
 
-print(completion.choices[0].message.content)
-```
+![](https://cdn.bigmodel.cn/markdown/feishu-66636cb34d-3.jpg)
+
+(Evaluated on the 30B model after 200K long-context SFT, with thinking mode enabled.)
+
+Two findings stand out:
+
+* Longer reasoning chains benefit more. The largest gains show up in math, scientific reasoning, and long-context tasks, which are core to Generalized Coding.
+* Fewer tokens spent on thinking. Across most benchmarks like GPQA-Diamond and MMLU-Pro, average output length drops by 10–14%, mostly from shorter chains of thought. In effect, part of the reasoning shifts from explicit output tokens into the implicit depth of the loop.
+
+##### Inference Efficiency
+
+GLM-5.4 reaches up to 200 tokens/s during off-peak hours and maintains 70–80 tokens/s at peak load. Achieving this throughput with a multi-pass Loop architecture required close co-design between the model and our inference infrastructure. Alongside the memory and retrieval savings from our KV cache and sparse index designs, we fused core kernels at the systems level to cut down intermediate memory reads and writes, eliminating the fragmented overhead amplified by looping.
+
+#### Generalized Coding
+
+Coding has become the foundation for extending model capabilities. Since going all-in on coding in early 2025, we have unlocked Agentic Engineering, Long-Horizon Tasks, and Cybersecurity. Now we are pushing toward Generalized Coding. It has a higher ceiling and broader impact, and GLM-5.4 is just the starting point.
+
+Driven by improvements in both coding and vision, GLM-5.4 generalizes well beyond traditional software development. It can write code to generate and edit videos, build complete games, and handle 3D modeling and mechanical design:
+
+**Scaling Coding to Video:** Producing "Hello World," GLM-5.4's self-narrated music video.
+
+<video />
+
+**Scaling Coding to Engineering:** Building a 6-axis robotic arm through engineering-grade CAD modeling in FreeCAD.
+
+<video />
+
+**Scaling Coding to 3D:** Generating an interactive 3D macro bird-watching experience from scratch using pure mathematical geometry and custom GLSL shaders.
+
+<video />
+
+#### Looking Ahead
+
+GLM-5.4 is our first step with looped architectures, and several questions remain open. We are exploring how to achieve adaptive compute so harder tokens dynamically get more iterations, and how the returns of looping behave as both loop count and model size keep growing.
+
+We are not choosing between scaling depth and scaling model size; we are pursuing both. GLM-5.4 validates computational depth, and our next, significantly larger model will carry forward everything we learned here. It will be ready soon.
 
 
 # Core Parameters
 Source: https://docs.z.ai/guides/overview/concept-param
-
-
 
 > [!TIP]
 >
@@ -9971,19 +10222,19 @@ Source: https://docs.z.ai/guides/overview/concept-param
 
 | Parameter | Type | Default Value | Description |
 | :- | :- | :- | :- |
-| [do\_sample](#do_sample) | Boolean | `true` | Whether to sample the output to increase diversity. |
+| [do_sample](#do_sample) | Boolean | `true` | Whether to sample the output to increase diversity. |
 | [temperature](#temperature) | Float | (Model dependent) | Controls the randomness of output, higher values are more random. |
-| [top\_p](#top_p) | Float | (Model dependent) | Controls diversity through nucleus sampling, recommended to use either this or `temperature`. |
-| [max\_tokens](#max_tokens) | Integer | (Model dependent) | Limits the maximum number of tokens generated in a single call. |
+| [top_p](#top_p) | Float | (Model dependent) | Controls diversity through nucleus sampling, recommended to use either this or `temperature`. |
+| [max_tokens](#max_tokens) | Integer | (Model dependent) | Limits the maximum number of tokens generated in a single call. |
 | [stream](#stream) | Boolean | `false` | Whether to return responses in streaming mode. |
 | [thinking](#thinking) | Object | `{"type": "enabled"}` | Whether to enable chain-of-thought deep thinking, only supported by `GLM-4.6` and above. |
-| [reasoning\_effort](#reasoning_effort) | String | `max` `high` `low` | Controls the model's reasoning effort level, only supported by `GLM-5.2` and above. |
+| [reasoning_effort](#reasoning_effort) | String | `max` `high` `low` | Controls the model's reasoning effort level, only supported by `GLM-5.2` and above. |
 
 ***
 
 ## Parameter Details
 
-### do\_sample
+### do_sample
 
 `do_sample` is a boolean value (`true` or `false`) that determines whether to sample the model's output.
 
@@ -10008,7 +10259,7 @@ Best Practices:
 * For scenarios requiring creativity (such as content creation), you can try higher `temperature`.
 * It's recommended to use only one of `temperature` and `top_p`.
 
-### top\_p
+### top_p
 
 `top_p` (nucleus sampling) controls diversity by sampling from the smallest set of tokens whose cumulative probability exceeds the threshold.
 
@@ -10020,9 +10271,9 @@ Best Practices:
 * If you want to achieve some diversity while ensuring content quality, `top_p` is a good choice (recommended values 0.8-0.95).
 * It's generally not recommended to modify both `temperature` and `top_p` simultaneously.
 
-### max\_tokens
+### max_tokens
 
-`max_tokens` is used to limit the maximum number of tokens the model can generate in a single call. GLM-4.6 supports a maximum output length of 128K, and it's recommended to set it to no less than 1024. Tokens are the basic units of text, typically 1 token equals approximately 0.75 English words or 1.5 Chinese characters. Setting an appropriate max\_tokens can control response length and cost, avoiding overly long outputs. If the model completes its answer before reaching the max\_tokens limit, it will naturally end; if it reaches the limit, the output may be truncated.
+`max_tokens` is used to limit the maximum number of tokens the model can generate in a single call. GLM-4.6 supports a maximum output length of 128K, and it's recommended to set it to no less than 1024. Tokens are the basic units of text, typically 1 token equals approximately 0.75 English words or 1.5 Chinese characters. Setting an appropriate max_tokens can control response length and cost, avoiding overly long outputs. If the model completes its answer before reaching the max_tokens limit, it will naturally end; if it reaches the limit, the output may be truncated.
 
 * Purpose: Prevents generating overly long text and controls API call costs.
 * Note: `max_tokens` limits the length of generated content, not including input.
@@ -10033,8 +10284,9 @@ Best Practices:
 
 Default `max_tokens` and maximum supported `max_tokens` for each model:
 
-| Model Code | Default max\_tokens | Maximum max\_tokens |
+| Model Code | Default max_tokens | Maximum max_tokens |
 | :- | :-: | :-: |
+| glm-5.4 | 65536 | 131072 |
 | glm-5.3 | 65536 | 131072 |
 | glm-5.3-flash | 65536 | 131072 |
 | glm-5.2 | 65536 | 131072 |
@@ -10064,7 +10316,7 @@ The `thinking` parameter controls whether the model enables "Chain of Thought" f
 Properties:
 
 * `type` (string):
-  * `enabled` (default): Enable chain of thought. `GLM-5.3` and `GLM-5.3-FLASH` use forced thinking. For other models, `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`, while `GLM-4.7` use forced thinking.
+  * `enabled` (default): Enable chain of thought. `GLM-5.3` and `GLM-5.3-Flash` use forced thinking. For other models, `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`, while `GLM-4.7` use forced thinking.
   * `disabled`: Disable chain of thought.
 
 Best Practices:
@@ -10072,7 +10324,7 @@ Best Practices:
 * It's recommended to enable this when you need the model to perform complex reasoning and planning.
 * For simple tasks, you can disable it to get faster responses.
 
-### reasoning\_effort
+### reasoning_effort
 
 The `reasoning_effort` parameter is used to control the model's reasoning effort level when chain-of-thought thinking is enabled.
 
@@ -10091,13 +10343,13 @@ Notes:
 
 * The `GLM-5.2` model supports `max`, `xhigh`, `high`, `medium`, `low`, `minimal`, `none`; passing `none` or `minimal` will cause the model to skip thinking; `low` and `medium` will be mapped to `high`; `xhigh` will be mapped to `max`.
 * This parameter only takes effect when `thinking.type` is set to `enabled`.
-* The `GLM-5.3` and `GLM-5.3-FLASH` models only support `max`, `high`, `low`.
+* The `GLM-5.3` and `GLM-5.3-Flash` models only support `max`, `high`, `low`.
 
 ***
 
 ## Related Concepts
 
-> **Token Usage Calculation**
+> [accordion] Token Usage Calculation
 >
 > Tokens are the basic units for model text processing. Usage calculation includes both input and output parts.
 >
@@ -10107,20 +10359,20 @@ Notes:
 >
 > You can call the `tokenizer` API to estimate the token count of text.
 
-> **Maximum Output Tokens**
+> [accordion] Maximum Output Tokens
 >
 > Maximum Output Tokens refers to the maximum number of tokens a model can generate in a single request. It's different from the `max_tokens` parameter - `max_tokens` is the upper limit you set in your request, while Maximum Output Tokens is the architectural limitation of the model itself.
 >
 > For example, a model's context window might be 8k tokens, but its maximum output capability might be limited to 4k tokens.
 
-> **Context Window**
+> [accordion] Context Window
 >
 > The Context Window refers to the total number of tokens a model can process in a single interaction, including all tokens from both **input text** and **generated text**.
 >
 > * **Importance:** The context window determines how much historical information the model can "remember". If the total length of input and expected output exceeds the model's context window, the model will be unable to process it.
 > * **Note:** Different models have different context window sizes. When conducting long conversations or processing long documents, special attention should be paid to context window limitations.
 
-> **Concurrency Limits**
+> [accordion] Concurrency Limits
 >
 > Concurrency refers to the number of API requests you can initiate simultaneously. This is set by the platform to ensure service stability and fair resource allocation.
 >
@@ -10130,14 +10382,12 @@ Notes:
 > If your application requires high concurrency processing, please check your account limits or contact platform support.
 
 
-# Migrate to GLM-5.3
+# Migrate to GLM-5.4
 Source: https://docs.z.ai/guides/overview/migrate-to-glm-new
 
+This guide explains how to migrate your calls from GLM-5.2 or other earlier models to our latest flagship model GLM-5.4, covering samminpling parameter differences, streaming tool calls, reasoning_effort parameter, and other key points.
 
-
-This guide explains how to migrate your calls from GLM-5.2 or other earlier models to our latest flagship model GLM-5.3, covering samminpling parameter differences, streaming tool calls, reasoning\_effort parameter, and other key points.
-
-## GLM-5.3 Features
+## GLM-5.4 Features
 
 * Context and output: Maximum context 1M, maximum output 128K.
 * Support for streaming output during tool calling process (`tool_stream=true`), real-time retrieval of tool call parameters.
@@ -10147,25 +10397,25 @@ This guide explains how to migrate your calls from GLM-5.2 or other earlier mode
 
 ## Migration Checklist
 
-* [ ] Update model identifier to `glm-5.3`
+* [ ] Update model identifier to `glm-5.4`
 * [ ] Sampling parameters: `temperature` default value `1.0`, `top_p` default value `0.95`, recommend choosing only one for tuning
 * [ ] Deep thinking: Forced `thinking={ type: "enabled" }` for complex reasoning/coding
 * [ ] Control reasoning effort: Configure `reasoning_effort` to decide between `low` (light thinking), `high` (enhanced thinking), or `max` (deep thinking, default)
 * [ ] Streaming response: Enable `stream=true` and properly handle `delta.reasoning_content` and `delta.content`
 * [ ] Streaming tool calls: Enable `stream=true` and `tool_stream=true` and stream-concatenate `delta.tool_calls[*].function.arguments`
-* [ ] Maximum output and context: Set `max_tokens` appropriately (GLM-5.3 maximum output 128K, context 1M)
+* [ ] Maximum output and context: Set `max_tokens` appropriately (GLM-5.4 maximum output 128K, context 1M)
 * [ ] Development environment verification: Conduct use case testing and regression, focus on randomness, latency, parameter completeness in tool streams
 
 ## Start Migration
 
 ### 1. Update Model Identifier
 
-* Update `model` to `glm-5.3`.
+* Update `model` to `glm-5.4`.
 
 ```python theme={null}
 resp = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[{"role": "user", "content": "Briefly describe the advantages of GLM-5.3"}]
+    model="glm-5.4",
+    messages=[{"role": "user", "content": "Briefly describe the advantages of GLM-5.4"}]
 )
 ```
 
@@ -10178,14 +10428,14 @@ resp = client.chat.completions.create(
 ```python theme={null}
 # Plan A: Use temperature (recommended)
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Write a more creative brand introduction"}],
     temperature=1.0
 )
 
 # Plan B: Use top_p
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Generate more stable technical documentation"}],
     top_p=0.8
 )
@@ -10193,12 +10443,12 @@ resp = client.chat.completions.create(
 
 ### 3. Deep Thinking (Forced)
 
-* GLM-5.3 continues to support deep thinking capability, which is forced on by default and returns an error if disabled.
+* GLM-5.4 continues to support deep thinking capability, which is forced on by default and returns an error if disabled.
 * Recommended to enable for complex reasoning and coding tasks:
 
 ```python theme={null}
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Design a three-tier microservice architecture for me"}],
     thinking={"type": "enabled"}
 )
@@ -10208,7 +10458,7 @@ resp = client.chat.completions.create(
 
 ```python theme={null}
 resp = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "Design a three-tier microservice architecture for me"}],
     thinking={"type": "enabled"},
     reasoning_effort="max"
@@ -10217,13 +10467,13 @@ resp = client.chat.completions.create(
 
 ### 4. Streaming Output and Tool Calls (Optional)
 
-* GLM-5.3 supports real-time streaming construction and output during tool calling process, disabled by default (`False`), requires enabling both:
+* GLM-5.4 supports real-time streaming construction and output during tool calling process, disabled by default (`False`), requires enabling both:
   * `stream=True`: Enable streaming output for responses
   * `tool_stream=True`: Enable streaming output for tool call parameters
 
 ```python theme={null}
 response = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "How's the weather in Beijing"}],
     tools=[
         {
@@ -10305,19 +10555,19 @@ See: [Tool Streaming Output Documentation](/guides/tools/stream-tool)
 
 ## More Resources
 
-> **[Concept Parameters](/guides/overview/concept-param)**
+> [card] [Concept Parameters](/guides/overview/concept-param)
 >
 > Common model parameter concepts and sampling recommendations
 
-> **[Tool Streaming Output](/guides/tools/stream-tool)**
+> [card] [Tool Streaming Output](/guides/tools/stream-tool)
 >
 > View tool streaming output usage details
 
-> **[API Reference](/api-reference/introduction)**
+> [card] [API Reference](/api-reference/introduction)
 >
 > View complete API documentation
 
-> **[Technical Support](https://z.ai/consultation)**
+> [card] [Technical Support](https://z.ai/consultation)
 >
 > Get technical support and help
 
@@ -10325,21 +10575,19 @@ See: [Tool Streaming Output Documentation](/guides/tools/stream-tool)
 # Overview
 Source: https://docs.z.ai/guides/overview/overview
 
-
-
 > [!NOTE]
 >
 > Z.AI offers a variety of models and agents to meet the needs of different scenarios. Choosing the right model can help you complete tasks more efficiently.
 
 ## Latest Models
 
-> **[GLM-5.3](/guides/llm/glm-5.3)**
+> [card] [GLM-5.4](/guides/llm/glm-5.4)
 >
-> **Flagship Model**
+> **Loop Transformer Flagship**
 >
-> * Open-source SOTA coding capabilities, emerging cybersecurity capabilities.
+> * Stronger Generalized Coding with 2–3T-class intelligence.
 
-> **[GLM-5.3-Flash](/guides/vlm/glm-5.3-flash)**
+> [card] [GLM-5.3-Flash](/guides/vlm/glm-5.3-flash)
 >
 > **Native Multimodal Model**
 >
@@ -10351,6 +10599,7 @@ The following are Z.ai’s core models, covering a comprehensive range of use ca
 
 | Model | Strength | Language | Context | Resource |
 | :- | :- | :- | :- | :- |
+| GLM-5.4 | Advanced generalized coding with loop transformer | English & Chinese | 1M | [Guide](/guides/llm/glm-5.4) [API Reference](/api-reference/llm/chat-completion) |
 | GLM-5.3-Flash | Delivering frontier intelligence at radically lower cost | English & Chinese | 1M | [Guide](/guides/vlm/glm-5.3-flash) [API Reference](/api-reference/llm/chat-completion) |
 | GLM-5.3-FlashX | Delivering inference speeds of 200 tokens/s | English & Chinese | 1M | [Guide](/guides/vlm/glm-5.3-flash) [API Reference](/api-reference/llm/chat-completion) |
 | GLM-5.3 | Claude Fable 5-level coding and agent capabilities  Stronger in long-horizon, complex tasks | English & Chinese | 1M | [Guide](/guides/llm/glm-5.3) [API Reference](/api-reference/llm/chat-completion) |
@@ -10359,13 +10608,13 @@ The following are Z.ai’s core models, covering a comprehensive range of use ca
 >
 > If you need to get pricing information, please go directly to [Pricing](/guides/overview/pricing).
 
-> **Other Models, Agents and Tools**
+> [accordion] Other Models, Agents and Tools
 >
 > To help you find the best fit for your use case, we've created a table outlining the core features and strengths of each model in the Z.AI family.
 >
-> ### Text Models
+> ### Language Models
 >
-> Our model matrix includes text models with built-in reasoning capabilities, as well as vision-language models (VLMs) that extend the same reasoning power to multimodal understanding.
+> Our model matrix includes Language Models with built-in reasoning capabilities, as well as vision-language models (VLMs) that extend the same reasoning power to multimodal understanding.
 >
 > | Model | Strength | Language | Context | Resource |
 > | :- | :- | :- | :- | :- |
@@ -10400,7 +10649,7 @@ The following are Z.ai’s core models, covering a comprehensive range of use ca
 > | :- | :- | :- |
 > | GLM Slide/Poster Agent(beta) | Combine content generation with professional design | [Guide](/guides/agents/slide) |
 > | General-Purpose Translation | Support 40+ languages, flexible strategies, and terminology customization | [Guide](/guides/agents/slide) |
-> | Popular Special Effects Video Templates | Special effects video templates like French\_Kiss, BodyShake, and Sexy\_Me | [Guide](/guides/agents/slide) |
+> | Popular Special Effects Video Templates | Special effects video templates like French_Kiss, BodyShake, and Sexy_Me | [Guide](/guides/agents/slide) |
 
 
 # Pricing
@@ -10416,6 +10665,7 @@ Prices per 1M tokens.
 
 | Model | Input | Cached Input | Cached Input Storage | Output |
 | :- | :- | :- | :- | :- |
+| GLM-5.4 | \$1.4 | \$0.26 | Limited-time Free | \$4.4 |
 | GLM-5.3 | \$1.4 | \$0.26 | Limited-time Free | \$4.4 |
 | GLM-5.3-Flash | \$0.15 | \$0.03 | Limited-time Free | \$0.50 |
 | GLM-5.3-FlashX | \$0.37 | \$0.075 | Limited-time Free | \$1.25 |
@@ -10455,7 +10705,7 @@ Prices per image.
 | General-Purpose Translation | \$3 / MTok |
 | Popular Special Effects Video Templates | \$0.2 / video |
 
-> **Other Pricing**
+> [accordion] Other Pricing
 >
 > ### Text Models
 >
@@ -10510,8 +10760,6 @@ Prices per image.
 # Quick Start
 Source: https://docs.z.ai/guides/overview/quick-start
 
-
-
 > [!NOTE]
 >
 > Tired of limits? GLM Coding Plan — monthly access to world-class models for coding and office tasks, compatible with 20+ top agent tools. All from just \$18/month.  [Try it now →](https://z.ai/subscribe?utm_campaign=Platform_Ops&_channel_track_key=DaprgHIc)
@@ -10525,11 +10773,11 @@ Source: https://docs.z.ai/guides/overview/quick-start
 * Create a Standard API Key in the [API Keys](https://z.ai/manage-apikey/apikey-list) management page.
 * Copy your API Key for use.
 
-  > **[Z.AI Open Platform](https://z.ai/model-api)**
+  > [card] [Z.AI Open Platform](https://z.ai/model-api)
   >
   > Access [Z.AI Open Platform](https://z.ai/model-api), Register or Login.
 
-  > **[API Keys Management](https://z.ai/manage-apikey/apikey-list)**
+  > [card] [API Keys Management](https://z.ai/manage-apikey/apikey-list)
   >
   > Create a Standard API Key in the [API Keys](https://z.ai/manage-apikey/apikey-list) management page.
 
@@ -10537,11 +10785,11 @@ Source: https://docs.z.ai/guides/overview/quick-start
 
 > The platform offers multiple models, and you can select the appropriate model based on your needs. For detailed model introductions, please refer to the [Models & Agents](/guides/overview/overview).
 
-> **[GLM-5.3](/guides/llm/glm-5.3)**
+> [card] [GLM-5.4](/guides/llm/glm-5.4)
 >
-> Z.ai’s latest flagship model, delivering comprehensive advancements in software engineering and agent capabilities.
+> Z.ai’s latest flagship model, delivering advanced generalized coding with the Loop Transformer architecture.
 
-> **[GLM-5.3-FLASH](/guides/vlm/glm-5.3-flash)**
+> [card] [GLM-5.3-Flash](/guides/vlm/glm-5.3-flash)
 >
 > Multimodal Coding model, specializing in visual programming.
 
@@ -10549,23 +10797,23 @@ Source: https://docs.z.ai/guides/overview/quick-start
 
 Our platform provides various development approaches; you can select the best fit for your project needs and tech stack.
 
-> **[HTTP API](/guides/develop/http/introduction)**
+> [card] [HTTP API](/guides/develop/http/introduction)
 >
 > Standard RESTful API, compatible with all programming languages.
 
-> **[Z.AI Python SDK](/guides/develop/python/introduction)**
+> [card] [Z.AI Python SDK](/guides/develop/python/introduction)
 >
 > Official Python SDK, featuring full type hints and async support.
 
-> **[Z.AI Java SDK](/guides/develop/java/introduction)**
+> [card] [Z.AI Java SDK](/guides/develop/java/introduction)
 >
 > Official Java SDK, designed for high concurrency and availability.
 
-> **[OpenAI Python SDK](/guides/develop/openai/python)**
+> [card] [OpenAI Python SDK](/guides/develop/openai/python)
 >
 > OpenAI SDK Compatibility, quickly migrating from OpenAI.
 
-> **[API Reference](/api-reference)**
+> [card] [API Reference](/api-reference)
 >
 > Complete API documentation with parameter descriptions.
 
@@ -10577,273 +10825,271 @@ After preparing your `API Key` and selecting a model, you can start making API c
 >
 > When using GLM Coding Plan, please follow the [tutorial](/devpack/quick-start) to configure your dedicated endpoint.
 
-**cURL**
+> [tab] cURL
+>
+> ```bash theme={null}
+> curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
+> -H "Content-Type: application/json" \
+> -H "Accept-Language: en-US,en" \
+> -H "Authorization: Bearer YOUR_API_KEY" \
+> -d '{
+>     "model": "glm-5.4",
+>     "messages": [
+>         {
+>             "role": "system",
+>             "content": "You are a helpful AI assistant."
+>         },
+>         {
+>             "role": "user",
+>             "content": "Hello, please introduce yourself."
+>         }
+>     ]
+> }'
+> ```
 
-```bash theme={null}
-curl -X POST "https://api.z.ai/api/paas/v4/chat/completions" \
--H "Content-Type: application/json" \
--H "Accept-Language: en-US,en" \
--H "Authorization: Bearer YOUR_API_KEY" \
--d '{
-    "model": "glm-5.3",
-    "messages": [
-        {
-            "role": "system",
-            "content": "You are a helpful AI assistant."
-        },
-        {
-            "role": "user",
-            "content": "Hello, please introduce yourself."
-        }
-    ]
-}'
-```
+> [tab] Official Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Usage Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key="YOUR_API_KEY")
+>
+> # Create chat completion request
+> response = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {
+>             "role": "system",
+>             "content": "You are a helpful AI assistant."
+>         },
+>         {
+>             "role": "user",
+>             "content": "Hello, please introduce yourself."
+>         }
+>     ]
+> )
+>
+> # Get response
+> print(response.choices[0].message.content)
+> ```
 
-**Official Python SDK**
+> [tab] Official Java SDK
+>
+> **Install SDK**
+>
+> **Maven**
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>ai.z.openapi</groupId>
+>     <artifactId>zai-sdk</artifactId>
+>     <version>0.3.5</version>
+> </dependency>
+> ```
+>
+> **Gradle (Groovy)**
+>
+> ```groovy theme={null}
+> implementation 'ai.z.openapi:zai-sdk:0.3.5'
+> ```
+>
+> **Usage Example**
+>
+> ```java theme={null}
+> import ai.z.openapi.ZaiClient;
+> import ai.z.openapi.service.model.*;
+> import java.util.Arrays;
+>
+> public class QuickStart {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         ZaiClient client = ZaiClient.builder().ofZAI()
+>             .apiKey("YOUR_API_KEY")
+>             .build();
+>
+>         // Create chat completion request
+>         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
+>             .model("glm-5.4")
+>             .messages(Arrays.asList(
+>                 ChatMessage.builder()
+>                     .role(ChatMessageRole.USER.value())
+>                     .content("Hello, who are you?")
+>                     .build()
+>             ))
+>             .stream(false)
+>             .build();
+>
+>         // Send request
+>         ChatCompletionResponse response = client.chat().createChatCompletion(request);
+>
+>         // Get response
+>         System.out.println(response.getData().getChoices().get(0).getMessage().getContent());
+>     }
+> }
+> ```
 
-**Install SDK**
+> [tab] OpenAI Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install or upgrade to latest version
+> pip install --upgrade 'openai>=1.0'
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> python -c "import openai; print(openai.__version__)"
+> ```
+>
+> **Usage Example**
+>
+> ```python theme={null}
+> from openai import OpenAI
+>
+> client = OpenAI(
+>     api_key="your-Z.AI-api-key",
+>     base_url="https://api.z.ai/api/paas/v4/"
+> )
+>
+> completion = client.chat.completions.create(
+>     model="glm-5.4",
+>     messages=[
+>         {"role": "system", "content": "You are a smart and creative novelist"},
+>         {"role": "user", "content": "Please write a short fairy tale story as a fairy tale master"}
+>     ]
+> )
+>
+> print(completion.choices[0].message.content)
+> ```
 
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
+> [tab] OpenAI NodeJs SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install or upgrade to latest version
+> npm install openai
+>
+> # Or using yarn
+> yarn add openai
+> ```
+>
+> **Usage Example**
+>
+> ```javascript theme={null}
+> import OpenAI from "openai";
+>
+> const client = new OpenAI({
+>     apiKey: "your-Z.AI-api-key",
+>     baseURL: "https://api.z.ai/api/paas/v4/"
+> });
+>
+> async function main() {
+>     const completion = await client.chat.completions.create({
+>         model: "glm-5.4",
+>         messages: [
+>             { role: "system", content: "You are a helpful AI assistant." },
+>             { role: "user", content: "Hello, please introduce yourself." }
+>         ]
+>     });
+>
+>     console.log(completion.choices[0].message.content);
+> }
+>
+> main();
+> ```
 
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Usage Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key="YOUR_API_KEY")
-
-# Create chat completion request
-response = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {
-            "role": "system",
-            "content": "You are a helpful AI assistant."
-        },
-        {
-            "role": "user",
-            "content": "Hello, please introduce yourself."
-        }
-    ]
-)
-
-# Get response
-print(response.choices[0].message.content)
-```
-
-**Official Java SDK**
-
-**Install SDK**
-
-**Maven**
-
-```xml theme={null}
-<dependency>
-    <groupId>ai.z.openapi</groupId>
-    <artifactId>zai-sdk</artifactId>
-    <version>0.3.5</version>
-</dependency>
-```
-
-**Gradle (Groovy)**
-
-```groovy theme={null}
-implementation 'ai.z.openapi:zai-sdk:0.3.5'
-```
-
-**Usage Example**
-
-```java theme={null}
-import ai.z.openapi.ZaiClient;
-import ai.z.openapi.service.model.*;
-import java.util.Arrays;
-
-public class QuickStart {
-    public static void main(String[] args) {
-        // Initialize client
-        ZaiClient client = ZaiClient.builder().ofZAI()
-            .apiKey("YOUR_API_KEY")
-            .build();
-
-        // Create chat completion request
-        ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
-            .messages(Arrays.asList(
-                ChatMessage.builder()
-                    .role(ChatMessageRole.USER.value())
-                    .content("Hello, who are you?")
-                    .build()
-            ))
-            .stream(false)
-            .build();
-
-        // Send request
-        ChatCompletionResponse response = client.chat().createChatCompletion(request);
-
-        // Get response
-        System.out.println(response.getData().getChoices().get(0).getMessage().getContent());
-    }
-}
-```
-
-**OpenAI Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install or upgrade to latest version
-pip install --upgrade 'openai>=1.0'
-```
-
-**Verify Installation**
-
-```python theme={null}
-python -c "import openai; print(openai.__version__)"
-```
-
-**Usage Example**
-
-```python theme={null}
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="your-Z.AI-api-key",
-    base_url="https://api.z.ai/api/paas/v4/"
-)
-
-completion = client.chat.completions.create(
-    model="glm-5.3",
-    messages=[
-        {"role": "system", "content": "You are a smart and creative novelist"},
-        {"role": "user", "content": "Please write a short fairy tale story as a fairy tale master"}
-    ]
-)
-
-print(completion.choices[0].message.content)
-```
-
-**OpenAI NodeJs SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install or upgrade to latest version
-npm install openai
-
-# Or using yarn
-yarn add openai
-```
-
-**Usage Example**
-
-```javascript theme={null}
-import OpenAI from "openai";
-
-const client = new OpenAI({
-    apiKey: "your-Z.AI-api-key",
-    baseURL: "https://api.z.ai/api/paas/v4/"
-});
-
-async function main() {
-    const completion = await client.chat.completions.create({
-        model: "glm-5.3",
-        messages: [
-            { role: "system", content: "You are a helpful AI assistant." },
-            { role: "user", content: "Hello, please introduce yourself." }
-        ]
-    });
-
-    console.log(completion.choices[0].message.content);
-}
-
-main();
-```
-
-**OpenAI Java SDK**
-
-**Install SDK**
-
-**Maven**
-
-```xml theme={null}
-<dependency>
-    <groupId>com.openai</groupId>
-    <artifactId>openai-java</artifactId>
-    <version>2.20.1</version>
-</dependency>
-```
-
-**Gradle (Groovy)**
-
-```groovy theme={null}
-implementation 'com.openai:openai-java:2.20.1'
-```
-
-**Usage Example**
-
-```java theme={null}
-import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.models.chat.completions.ChatCompletion;
-import com.openai.models.chat.completions.ChatCompletionCreateParams;
-
-public class QuickStart {
-    public static void main(String[] args) {
-        // Initialize client
-        OpenAIClient client = OpenAIOkHttpClient.builder()
-            .apiKey("your-Z.AI-api-key")
-            .baseUrl("https://api.z.ai/api/paas/v4/")
-            .build();
-
-        // Create chat completion request
-        ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-            .addSystemMessage("You are a helpful AI assistant.")
-            .addUserMessage("Hello, please introduce yourself.")
-            .model("glm-5.3")
-            .build();
-
-        // Send request and get response
-        ChatCompletion chatCompletion = client.chat().completions().create(params);
-        Object response = chatCompletion.choices().get(0).message().content();
-
-        System.out.println(response);
-    }
-}
-```
+> [tab] OpenAI Java SDK
+>
+> **Install SDK**
+>
+> **Maven**
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>com.openai</groupId>
+>     <artifactId>openai-java</artifactId>
+>     <version>2.20.1</version>
+> </dependency>
+> ```
+>
+> **Gradle (Groovy)**
+>
+> ```groovy theme={null}
+> implementation 'com.openai:openai-java:2.20.1'
+> ```
+>
+> **Usage Example**
+>
+> ```java theme={null}
+> import com.openai.client.OpenAIClient;
+> import com.openai.client.okhttp.OpenAIOkHttpClient;
+> import com.openai.models.chat.completions.ChatCompletion;
+> import com.openai.models.chat.completions.ChatCompletionCreateParams;
+>
+> public class QuickStart {
+>     public static void main(String[] args) {
+>         // Initialize client
+>         OpenAIClient client = OpenAIOkHttpClient.builder()
+>             .apiKey("your-Z.AI-api-key")
+>             .baseUrl("https://api.z.ai/api/paas/v4/")
+>             .build();
+>
+>         // Create chat completion request
+>         ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
+>             .addSystemMessage("You are a helpful AI assistant.")
+>             .addUserMessage("Hello, please introduce yourself.")
+>             .model("glm-5.4")
+>             .build();
+>
+>         // Send request and get response
+>         ChatCompletion chatCompletion = client.chat().completions().create(params);
+>         Object response = chatCompletion.choices().get(0).message().content();
+>
+>         System.out.println(response);
+>     }
+> }
+> ```
 
 ### Get More
 
-> **[API Reference](/api-reference)**
+> [card] [API Reference](/api-reference)
 >
 > Access API Reference.
 
-> **[Python SDK](https://github.com/zai-org/z-ai-sdk-python)**
+> [card] [Python SDK](https://github.com/zai-org/z-ai-sdk-python)
 >
 > Access Python SDK Github
 
-> **[Java SDK](https://github.com/zai-org/z-ai-sdk-java)**
+> [card] [Java SDK](https://github.com/zai-org/z-ai-sdk-java)
 >
 > Access Java SDK Github
 
 
 # Stream Tool Call
 Source: https://docs.z.ai/guides/tools/stream-tool
-
-
 
 Stream Tool Call is a unique feature of Z.ai's latest GLM-4.6 model, allowing real-time access to reasoning processes, response content, and tool call information during tool invocation, providing better user experience and real-time feedback.
 
@@ -10869,117 +11115,117 @@ The `delta` object in streaming responses contains the following fields:
 
 By setting the `tool_stream=True` parameter, you can enable streaming tool call functionality:
 
-**Python SDK**
-
-**Install SDK**
-
-```bash theme={null}
-# Install latest version
-pip install zai-sdk
-
-# Or specify version
-pip install zai-sdk==0.2.3
-```
-
-**Verify Installation**
-
-```python theme={null}
-import zai
-print(zai.__version__)
-```
-
-**Complete Example**
-
-```python theme={null}
-from zai import ZaiClient
-
-# Initialize client
-client = ZaiClient(api_key='Your API key')
-
-# Create streaming tool call request
-response = client.chat.completions.create(
-    model="glm-4.6",  # Use model that supports tool calling
-    messages=[
-        {"role": "user", "content": "How's the weather in Beijing?"},
-    ],
-    tools=[
-        {
-            "type": "function",
-            "function": {
-                "name": "get_weather",
-                "description": "Get current weather conditions for a specified location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {"type": "string", "description": "City, e.g.: Beijing, Shanghai"},
-                        "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
-                    },
-                    "required": ["location"]
-                }
-            }
-        }
-    ],
-    stream=True,        # Enable streaming output
-    tool_stream=True    # Enable tool call streaming output
-)
-
-# Initialize variables to collect streaming data
-reasoning_content = ""      # Reasoning process content
-content = ""               # Response content
-final_tool_calls = {}      # Tool call information
-reasoning_started = False  # Reasoning process start flag
-content_started = False    # Content output start flag
-
-# Process streaming response
-for chunk in response:
-    if not chunk.choices:
-        continue
-
-    delta = chunk.choices[0].delta
-
-    # Handle streaming reasoning process output
-    if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
-        if not reasoning_started and delta.reasoning_content.strip():
-            print("\n🧠 Thinking Process:")
-            reasoning_started = True
-        reasoning_content += delta.reasoning_content
-        print(delta.reasoning_content, end="", flush=True)
-
-    # Handle streaming response content output
-    if hasattr(delta, 'content') and delta.content:
-        if not content_started and delta.content.strip():
-            print("\n\n💬 Response Content:")
-            content_started = True
-        content += delta.content
-        print(delta.content, end="", flush=True)
-
-    # Handle streaming tool call information
-    if delta.tool_calls:
-        for tool_call in delta.tool_calls:
-            index = tool_call.index
-            if index not in final_tool_calls:
-                # New tool call
-                final_tool_calls[index] = tool_call
-                final_tool_calls[index].function.arguments = tool_call.function.arguments
-            else:
-                # Append tool call parameters (streaming construction)
-                final_tool_calls[index].function.arguments += tool_call.function.arguments
-
-# Output final tool call information
-if final_tool_calls:
-    print("\n📋 Function Calls Triggered:")
-    for index, tool_call in final_tool_calls.items():
-        print(f"  {index}: Function Name: {tool_call.function.name}, Parameters: {tool_call.function.arguments}")
-```
+> [tab] Python SDK
+>
+> **Install SDK**
+>
+> ```bash theme={null}
+> # Install latest version
+> pip install zai-sdk
+>
+> # Or specify version
+> pip install zai-sdk==0.2.3
+> ```
+>
+> **Verify Installation**
+>
+> ```python theme={null}
+> import zai
+> print(zai.__version__)
+> ```
+>
+> **Complete Example**
+>
+> ```python theme={null}
+> from zai import ZaiClient
+>
+> # Initialize client
+> client = ZaiClient(api_key='Your API key')
+>
+> # Create streaming tool call request
+> response = client.chat.completions.create(
+>     model="glm-4.6",  # Use model that supports tool calling
+>     messages=[
+>         {"role": "user", "content": "How's the weather in Beijing?"},
+>     ],
+>     tools=[
+>         {
+>             "type": "function",
+>             "function": {
+>                 "name": "get_weather",
+>                 "description": "Get current weather conditions for a specified location",
+>                 "parameters": {
+>                     "type": "object",
+>                     "properties": {
+>                         "location": {"type": "string", "description": "City, e.g.: Beijing, Shanghai"},
+>                         "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+>                     },
+>                     "required": ["location"]
+>                 }
+>             }
+>         }
+>     ],
+>     stream=True,        # Enable streaming output
+>     tool_stream=True    # Enable tool call streaming output
+> )
+>
+> # Initialize variables to collect streaming data
+> reasoning_content = ""      # Reasoning process content
+> content = ""               # Response content
+> final_tool_calls = {}      # Tool call information
+> reasoning_started = False  # Reasoning process start flag
+> content_started = False    # Content output start flag
+>
+> # Process streaming response
+> for chunk in response:
+>     if not chunk.choices:
+>         continue
+>
+>     delta = chunk.choices[0].delta
+>
+>     # Handle streaming reasoning process output
+>     if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
+>         if not reasoning_started and delta.reasoning_content.strip():
+>             print("\n🧠 Thinking Process:")
+>             reasoning_started = True
+>         reasoning_content += delta.reasoning_content
+>         print(delta.reasoning_content, end="", flush=True)
+>
+>     # Handle streaming response content output
+>     if hasattr(delta, 'content') and delta.content:
+>         if not content_started and delta.content.strip():
+>             print("\n\n💬 Response Content:")
+>             content_started = True
+>         content += delta.content
+>         print(delta.content, end="", flush=True)
+>
+>     # Handle streaming tool call information
+>     if delta.tool_calls:
+>         for tool_call in delta.tool_calls:
+>             index = tool_call.index
+>             if index not in final_tool_calls:
+>                 # New tool call
+>                 final_tool_calls[index] = tool_call
+>                 final_tool_calls[index].function.arguments = tool_call.function.arguments
+>             else:
+>                 # Append tool call parameters (streaming construction)
+>                 final_tool_calls[index].function.arguments += tool_call.function.arguments
+>
+> # Output final tool call information
+> if final_tool_calls:
+>     print("\n📋 Function Calls Triggered:")
+>     for index, tool_call in final_tool_calls.items():
+>         print(f"  {index}: Function Name: {tool_call.function.name}, Parameters: {tool_call.function.arguments}")
+> ```
 
 ## Use Cases
 
-> **Intelligent Customer Service System**
+> [card] Intelligent Customer Service System
 >
 > * Real-time display of query progress
 > * Improve waiting experience
 
-> **Code Assistant**
+> [card] Code Assistant
 >
 > * Real-time code analysis process
 > * Display tool call chain
@@ -10987,8 +11233,6 @@ if final_tool_calls:
 
 # Web Search
 Source: https://docs.z.ai/guides/tools/web-search
-
-
 
 Z.AI provides developers with a full suite of AI search tools, covering three core services: **basic search (Web Search API)**, **retrieval-augmented generation (Web Search in Chat)**, and **intelligent search agents (Search Agent)**. Through a unified API, offering end-to-end capabilities—from raw web data retrieval and fusion of search results with LLM output, to multi-turn dialogue context management. This empowers developers to build trustworthy, real-time, and traceable AI applications at **lower cost**.
 
@@ -11234,12 +11478,6 @@ print(response)
 # GLM-5.3-Flash/FlashX
 Source: https://docs.z.ai/guides/vlm/glm-5.3-flash
 
-
-
-> [!TIP]
->
-> GLM-5.3-Flash is now fully available on the [GLM Coding Plan](https://z.ai/subscribe). With native multimodal capabilities and 3× the quota, it delivers a smoother and more cost-effective coding experience.
-
 ## Model Overview
 
 **GLM-5.3-Flash/GLM-5.3-FlashX** is the first native multimodal model in the GLM-5 series, delivering stronger intelligence than GLM-5.2 at an exceptionally low cost.
@@ -11260,19 +11498,19 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 
 [↗ blog](https://z.ai/blog/glm-5.3-flash)
 
-> **Input Modality**
+> [card] Input Modality
 >
 > Video / Image / Text / File
 
-> **Output Modality**
+> [card] Output Modality
 >
 > Text
 
-> **Context Length**
+> [card] Context Length
 >
 > 1M
 
-> **Maximum Output Tokens**
+> [card] Maximum Output Tokens
 >
 > 128K
 
@@ -11303,7 +11541,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 
 ## Best Practices
 
-> **Vision-Driven UI Coding: From Reference Assets to a Complete Application**
+> [accordion] Vision-Driven UI Coding: From Reference Assets to a Complete Application
 >
 > GLM-5.3-Flash can directly transform screenshots, multiple page images, website URLs, or screen recordings into polished, functional applications. It goes beyond reproducing colors and layouts by understanding page relationships, shared components, design systems, interaction states, and animation logic, enabling an end-to-end workflow from visual analysis to a complete frontend project.
 >
@@ -11312,7 +11550,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 >
 > > Based on the page screenshots I provide, fully recreate this product using Next.js and TypeScript. First analyze the design system, page relationships, shared components, navigation structure, interaction states, and animation logic, then build a fully functional project. After implementation, launch the project and compare screenshots of each page against the reference images. Continuously refine differences in layout, typography, spacing, colors, image cropping, and interactions. Finally, explain which pages have been covered, how to run the project, and any remaining discrepancies.
 
-> **Office Deliverables: From Content Organization to Visual Validation**
+> [accordion] Office Deliverables: From Content Organization to Visual Validation
 >
 > GLM-5.3-Flash's Office capabilities go beyond content generation to simultaneously handle information structure, visual styling, charts, image cropping, and page layout. Whether creating PPTX, PDF, DOCX, or XLSX files from scratch or reproducing existing files and reference images, it can proactively identify issues such as overflow, misalignment, overlapping elements, and inconsistent styling through rendering and visual inspection.
 >
@@ -11321,7 +11559,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 >
 > > Using the materials in the current directory, create a 15-page business presentation for management. First extract the key conclusions and narrative structure, then create editable charts, page layouts, image selections, and speaker notes. Do not fabricate any business data; cite the source for all referenced information. After completion, render and inspect each page, fixing text overflow, image cropping, element overlap, alignment issues, and visual inconsistencies. Finally, deliver the PPTX and PDF, and explain what has been verified and what risks remain uncovered.
 
-> **Financial Professional Workflows: From Research Traceability to Models and Reports**
+> [accordion] Financial Professional Workflows: From Research Traceability to Models and Reports
 >
 > GLM-5.3-Flash covers the complete workflow from financial research and analysis to valuation modeling and report generation. It can integrate information from multiple sources, retain the supporting evidence for key conclusions, distinguish disclosed facts from analytical assumptions and derived results, and translate research insights into auditable financial models and formal reports.
 >
@@ -11330,7 +11568,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 >
 > > Based on the company's latest financial statements, announcements, and verifiable public information, conduct a comprehensive earnings analysis. Break down revenue, profit, cash flow, business segments, and key operating metrics, clearly distinguishing between company disclosures, analytical assumptions, and your own conclusions. Update the earnings forecast and valuation model, and verify the consistency of the three financial statements, formula references, and accounting definitions. Finally, deliver a PDF research report with source citations and an editable, formula-driven Excel model, and list the key risks and unverified information.
 
-> **Video Understanding and Editing: From Long-Form Footage to Publish-Ready Videos**
+> [accordion] Video Understanding and Editing: From Long-Form Footage to Publish-Ready Videos
 >
 > In an Agent environment, GLM-5.3-Flash can simultaneously understand visuals, speech, subtitles, relationships between people, and timelines, reorganizing long-form videos or multiple pieces of footage into coherent content. It can also leverage name tags, on-screen appearances, and contextual cues to continuously identify different speakers, handling tasks such as speaker attribution, story structuring, and visual matching that are difficult to accomplish with ASR alone, significantly improving the efficiency of video editing Agents.
 >
@@ -11339,7 +11577,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 >
 > > Edit the videos in the footage directory into a 90-second product launch recap. First create a media inventory, identify people, events, key statements, and usable shots, then design the pacing of the opening, main section, and ending. Distinguish between speakers and generate accurate subtitles, ensuring that the visuals correspond to the spoken content. After completing the editing, music, transitions, and basic color grading, check for typos, speaker attribution, audio-video synchronization, black frames, and duplicate shots. Finally, output the MP4, SRT, and editing notes.
 
-> **3D Scene Creation: From a Single Description to a Complete Blender Project**
+> [accordion] 3D Scene Creation: From a Single Description to a Complete Blender Project
 >
 > GLM-5.3-Flash can transform spatial requirements, visual styles, and functional constraints into editable Blender projects, and continuously develop them from blockout to assets, materials, lighting, camera setup, and final rendering. More importantly, it can repeatedly render from fixed camera positions, inspect the actual visuals, identify issues, and iterate, rather than merely generating a modeling script.
 >
@@ -11348,7 +11586,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 >
 > > Create a complete, editable Blender scene in the current directory depicting a restaurant and bar located on a high floor in a city. First define the artistic direction, spatial layout, asset list, and fixed camera shots, then build the blockout and render previews as early as possible. Perform at least four rounds of "build → fixed-camera render → inspect → refine → re-render," focusing on spatial scale, circulation, materials, lighting, mesh intersections, and camera composition. Finally, reopen the project from a clean environment and render the main shot. Deliver the .blend file, final images, and reproduction instructions.
 
-> **Game Development: From Gameplay Rules to a Fully Playable Loop**
+> [accordion] Game Development: From Gameplay Rules to a Fully Playable Loop
 >
 > GLM-5.3-Flash can extract visual language, core mechanics, state machines, and win/loss conditions from reference images and gameplay descriptions, efficiently adapt them to professional cross-platform game engines such as Godot, and implement them as genuinely playable game prototypes. Rather than simply generating scenes, it is better suited to testing whether movement, collisions, AI, scoring, levels, results, and save systems form a complete gameplay loop.
 >
@@ -11357,7 +11595,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 >
 > > Using the properly licensed assets in the current directory, develop a playable cooperative cooking game prototype with Godot 4. First review the gameplay specifications, asset mappings, and reference screenshots, then implement character movement, item pickup, food preparation, serving, scoring, countdown timers, and the results flow according to milestones. Run tests after each stage and compare the result against the reference images using the same map and camera positions. Finally, ensure that a complete game session can run from start to finish, and deliver the Web build, test logs, runtime instructions, and a list of incomplete items.
 
-> **Computer Use Closed Loop: Operating, Testing, and Refining in Real Interfaces**
+> [accordion] Computer Use Closed Loop: Operating, Testing, and Refining in Real Interfaces
 >
 > GLM-5.3-Flash can visually understand software interfaces and perform clicks, text input, decision-making, and continuous actions even when structured APIs are unavailable. It can test games and websites, observe existing applications, reproduce key functionality, and then operate the reproduced version to identify discrepancies, forming a closed loop of "observe → implement → use → refine."
 >
@@ -11366,7 +11604,7 @@ Beyond coding, GLM-5.3-Flash supports professional workflows such as Office task
 >
 > > `/goal` Use Computer Use to inspect the currently open application, identify its page structure, core functionality, primary user flows, and interaction feedback, and recreate a functional version in the current directory. After completion, operate both the original application and the recreated version, comparing their layouts, functionality, state changes, and interaction paths. Record the differences and continuously improve the implementation. Finally, complete all major workflows except login, and provide the verification results, remaining discrepancies, and instructions for running the application.
 
-> **CAD Visual Reproduction: From Design Blueprints to Editable 3D Models**
+> [accordion] CAD Visual Reproduction: From Design Blueprints to Editable 3D Models
 >
 > GLM-5.3-Flash can understand the main structure, hole positions, fillets, chamfers, surfaces, and assembly relationships from part photographs, sketches, or CAD blueprints, and generate parametric 3D models using code-based tools such as build123d. After generating the model, it can render multiple views, continuously compare them against the reference images, refine discrepancies, and deliver editable project assets for further development.
 >
@@ -11437,8 +11675,6 @@ GLM-5.3-Flash shows that frontier intelligence does not have to come at frontier
 
 **GLM-5.3-FlashX-Legal (GLM-Legal)** is a model optimized for professional legal workflows, with a focus on document understanding, legal reasoning, and task execution. It covers scenarios such as legal research, contract review, and legal document drafting, helping legal professionals work from source material analysis through to initial drafts.
 
-**API access is available to selected enterprise customers by application.** [Apply for Trial Access and Business Collaboration](https://z.ai/consultation/legal)
-
 ### Specialized MCP Integrations
 
 For a more complete legal workflow experience, we recommend using the model in an agent environment connected to specialized MCP services. The model handles document understanding, legal reasoning, and task planning, while MCP services provide external data such as laws, cases, and company information, as well as tools for creating and revising Word documents.
@@ -11481,8 +11717,6 @@ For tasks involving Word files, the Document Drafting and Document Revision MCP 
 # FAQ
 Source: https://docs.z.ai/help/faq
 
-
-
 #### How does cache works in GLM models?
 
 The caching mechanism is currently undergoing open beta testing. Therefore, the underlying logic of the caching mechanism (including but not limited to: how cache hits are triggered, how long cached content is retained, etc.) has not yet been announced. A part of your request content may be cached on our cloud platform, and the storage of cached content is currently completely free. During the request process, if your request triggers a cache hit, the cached content will be calculated at approximately 1/5 of the original price.
@@ -11509,8 +11743,6 @@ When using a credit card to recharge, please ensure that you are not using 3DS v
 # Privacy Policy
 Source: https://docs.z.ai/legal-agreement/privacy-policy
 
-
-
 **Last Update:** September 29, 2025
 
 Thank you for using Z.ai!
@@ -11521,7 +11753,7 @@ This Privacy Policy only applies to individual users and does not apply to conte
 
 ## 1. Data Controller
 
-The Services are provided and controlled by JINGSHENG HENGXING TECHNOLOGY PTE.LTD with its registered address in 10 ANSON ROAD, #26-03, INTERNATIONAL PLAZA, SINGAPORE 0759903. JINGSHENG HENGXING TECHNOLOGY PTE.LTD is the controller and is responsible for the processing of your Personal Data as described in this Privacy Policy. If you have any questions about how we use your personal data, please contact [user\_feedback@z.ai](mailto:user_feedback@z.ai).
+The Services are provided and controlled by JINGSHENG HENGXING TECHNOLOGY PTE.LTD with its registered address in 10 ANSON ROAD, #26-03, INTERNATIONAL PLAZA, SINGAPORE 0759903. JINGSHENG HENGXING TECHNOLOGY PTE.LTD is the controller and is responsible for the processing of your Personal Data as described in this Privacy Policy. If you have any questions about how we use your personal data, please contact [user_feedback@z.ai](mailto:user_feedback@z.ai).
 
 ## 2. What Personal Data We Collect
 
@@ -11650,7 +11882,7 @@ We may update this Privacy Policy from time to time. When we do, we will publish
 
 ## 12. Contact Us
 
-Questions, comments and requests regarding this policy should be addressed to [user\_feedback@z.ai](mailto:user_feedback@z.ai).
+Questions, comments and requests regarding this policy should be addressed to [user_feedback@z.ai](mailto:user_feedback@z.ai).
 
 ## Data Processing Addendum for API Services
 
@@ -11703,8 +11935,6 @@ c) For Customer Data other than those provided under Section 4(b), Company will 
 
 # Subscriptions, Fees, and Payment
 Source: https://docs.z.ai/legal-agreement/subscription-terms
-
-
 
 ## 1. Fees and Billing
 
@@ -11766,8 +11996,6 @@ Z.ai reserves the right to adjust its products and pricing standards due to busi
 
 # Terms of Use
 Source: https://docs.z.ai/legal-agreement/terms-of-use
-
-
 
 **Last Update:** April 14, 2026
 
@@ -11957,7 +12185,7 @@ We have the right to restrict, suspend or terminate your access to or use of the
 
 ## VI. Copyright Protection Statement
 
-1. **Reporting intellectual property or legal rights violations:** We have established measures and procedures to protect the legitimate rights of rights holders. If you believe that any part of Z.ai or its generated content infringes upon your intellectual property rights or other legal rights, you may submit an infringement notice in the form prescribed by and contain the information required under the applicable laws along with supporting evidence via email to [user\_feedback@z.ai](mailto:user_feedback@z.ai). We will take appropriate action, including removing or disabling relevant content that we believe violates these Terms. Additionally, we may terminate the visits of users who repeatedly infringe upon the rights of others, as deemed appropriate.
+1. **Reporting intellectual property or legal rights violations:** We have established measures and procedures to protect the legitimate rights of rights holders. If you believe that any part of Z.ai or its generated content infringes upon your intellectual property rights or other legal rights, you may submit an infringement notice in the form prescribed by and contain the information required under the applicable laws along with supporting evidence via email to [user_feedback@z.ai](mailto:user_feedback@z.ai). We will take appropriate action, including removing or disabling relevant content that we believe violates these Terms. Additionally, we may terminate the visits of users who repeatedly infringe upon the rights of others, as deemed appropriate.
 
 2. **Legal responsibility for false claims.** Please note that if a rights notice contains false statements, the submitter of the notice shall bear full legal responsibility for any resulting consequences, including but not limited to damages incurred by us and associated legal fees. If you are uncertain whether the content in question infringes your rights, we strongly recommend seeking professional legal advice before submitting a notice.
 
@@ -12151,7 +12379,7 @@ TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW:
 
 ## XIV. Contact
 
-You have the right to submit complaints and reports by emailing [user\_feedback@z.ai](mailto:user_feedback@z.ai). We will assess your complaint or report and take appropriate action.
+You have the right to submit complaints and reports by emailing [user_feedback@z.ai](mailto:user_feedback@z.ai). We will assess your complaint or report and take appropriate action.
 
 ***
 
@@ -12241,6 +12469,8 @@ Follow along with updates across Z.AI’s models
 
 **2026-08-26**
 
+GLM-5.3-Flash
+
 * Native visual capabilities enable the model to observe interfaces, rendering results, and interaction feedback—creating a closed loop across code, browsers, and GUIs.
 
 * Efficient hybrid architecture: Combines linear and sparse attention with 320B total parameters and 18B activated, significantly reducing compute and KV-cache requirements.
@@ -12249,11 +12479,15 @@ Follow along with updates across Z.AI’s models
 
 **2026-08-18**
 
+GLM-5.3
+
 * Stronger Coding Capabilities: GLM-5.3 delivers a significant improvement in coding capabilities, achieving a 50% gain over GLM-5.2 on Z.ai Code Bench and reaching state-of-the-art (SOTA) performance among open-source models on public benchmarks, including Terminal Bench 3.0.
 
 * Emergent Cybersecurity Capabilities: GLM-5.3 matches Mythos 5 in white-box code review and vulnerability discovery. In collaboration with multiple cybersecurity teams, it has been tested on real-world targets and has identified a total of 2,436 vulnerabilities, including 1,097 medium- and high-severity vulnerabilities.Learn more in our [documentation](https://docs.z.ai/guides/llm/glm-5.3).\*
 
 **2026-06-16**
+
+GLM-5.2
 
 * Supports 1M lossless context, significantly improving long-horizon task capabilities and reducing context drift and goal forgetting in complex tasks
 
@@ -12263,11 +12497,15 @@ Follow along with updates across Z.AI’s models
 
 **2026-04-07**
 
+GLM-5.1
+
 * Designed for long-horizon tasks, GLM-5.1 can work independently for up to 8 hours in a single run, enabling a full loop from planning and execution to iterative refinement and final delivery.
 
 * It demonstrates stronger engineering intelligence across autonomous planning, sustained execution, bug fixing, and strategy iteration, while achieving comprehensive capability alignment with Claude Opus 4.6. Built with multi-turn SFT, RL, and a process-quality evaluation framework, GLM-5.1 further improves stability, consistency, and tool use over extended tasks. Learn more in our [documentation](/guides/llm/glm-5.1).\*
 
 **2026-02-12**
+
+GLM-5
 
 * Designed for complex system engineering and long-range Agent tasks, GLM-5 shifts the paradigm from coding to engineering, demonstrating strong deep-reasoning performance in backend architecture, complex algorithms, and stubborn bug fixing.
 
@@ -12275,15 +12513,21 @@ Follow along with updates across Z.AI’s models
 
 **2026-01-14**
 
+GLM-Image
+
 * We’ve launched GLM-Image, a state-of-the-art image generation model built on a multimodal architecture and fully trained on domestic chips, combining autoregressive semantic understanding with diffusion-based decoding to deliver high-quality, controllable visual generation.
 * The update significantly enhances performance in knowledge-intensive scenarios, with more stable and accurate text rendering inside images, making GLM-Image especially well suited for commercial design, educational illustrations, and content-rich visual applications.Learn more in our [documentation](/guides/image/glm-image).\*
 
 **2025-12-22**
 
+GLM-4.7
+
 * We’ve released GLM-4.7, our foundation model with significant improvements in coding, reasoning, and agentic capabilities. It delivers more reliable code generation, stronger long-context understanding, and improved end-to-end task execution across real-world development workflows.
 * The update brings open-source SOTA performance on major coding and reasoning benchmarks, enhanced agentic coding for goal-driven, multi-step tasks, and improved front-end and document generation quality. Learn more in our [documentation](/guides/llm/glm-4.7).\*
 
 **2025-09-30**
+
+GLM-4.6
 
 * We’ve launched GLM-4.6, the flagship coding model, showcasing enhanced performance in both public benchmarks and real-world programming tasks, making it the leading coding model in China.
 * The update also expands the context window to 200K, improving its ability to handle longer code and complex agent tasks. Learn more in our [documentation](/guides/llm/glm-4.6).\*

@@ -176,7 +176,7 @@ func TestDefaultChatOptions(t *testing.T) {
 	opts := DefaultChatOptions()
 
 	assert.NotNil(t, opts)
-	assert.Equal(t, 0.6, *opts.Temperature)
-	assert.Equal(t, 8192, *opts.MaxTokens)
-	assert.Equal(t, 0.9, *opts.TopP)
+	assert.Nil(t, opts.Temperature)
+	assert.Nil(t, opts.MaxTokens)
+	assert.Nil(t, opts.TopP)
 }

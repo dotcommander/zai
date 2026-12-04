@@ -56,12 +56,9 @@ type RateLimitConfig struct {
 // DefaultChatOptions returns sensible defaults for CLI usage.
 func DefaultChatOptions() ChatOptions {
 	return ChatOptions{
-		Temperature: Float64Ptr(0.6),
-		MaxTokens:   IntPtr(8192),
-		TopP:        Float64Ptr(0.9),
-		WebEnabled:  BoolPtr(true),
-		WebTimeout:  IntPtr(20),
-		Think:       false, // Legacy field default
+		WebEnabled: BoolPtr(true),
+		WebTimeout: IntPtr(20),
+		Think:      false, // Legacy field default
 	}
 }
 

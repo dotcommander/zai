@@ -1,12 +1,12 @@
 # Z.AI documentation snapshot
 
-Retrieved 2026-10-28T23:53:20+00:00 from the official https://docs.z.ai documentation. These are upstream Markdown copies, not project-authored guidance. Documentation and provider behavior may change after retrieval.
+Retrieved 2026-12-04T01:36:35+00:00 from the official https://docs.z.ai documentation. These are upstream Markdown copies, not project-authored guidance. Documentation and provider behavior may change after retrieval.
 
 - [Full documentation bundle](llms-full.md)
 - [Official Markdown index](llms-index.md)
 - [Source manifest and SHA-256 checksums](manifest.json)
 
-Archived 68 individual pages. Text only; linked images, videos, attachments, and authenticated content are not downloaded. Supplemental integration pages are included even when omitted from the upstream index.
+Archived 69 individual pages. Text only; linked images, videos, attachments, and authenticated content are not downloaded. Supplemental integration pages are included even when omitted from the upstream index. Each file in the manifest has its own retrieval timestamp. Failed refreshes retain the previous snapshot when available.
 
 ## Pages
 
@@ -52,6 +52,7 @@ Archived 68 individual pages. Text only; linked images, videos, attachments, and
 - [Video Effect Template Agent](pages/guides/agents/video-template.md) — [source](https://docs.z.ai/guides/agents/video-template.md)
 - [Context Caching](pages/guides/capabilities/cache.md) — [source](https://docs.z.ai/guides/capabilities/cache.md)
 - [Function Calling](pages/guides/capabilities/function-calling.md) — [source](https://docs.z.ai/guides/capabilities/function-calling.md)
+- [MCP Calling](pages/guides/capabilities/mcp-call.md) — [source](https://docs.z.ai/guides/capabilities/mcp-call.md)
 - [Tool Streaming Output](pages/guides/capabilities/stream-tool.md) — [source](https://docs.z.ai/guides/capabilities/stream-tool.md)
 - [Streaming Messages](pages/guides/capabilities/streaming.md) — [source](https://docs.z.ai/guides/capabilities/streaming.md)
 - [Structured Output](pages/guides/capabilities/struct-output.md) — [source](https://docs.z.ai/guides/capabilities/struct-output.md)
@@ -64,8 +65,9 @@ Archived 68 individual pages. Text only; linked images, videos, attachments, and
 - [Official Python SDK](pages/guides/develop/python/introduction.md) — [source](https://docs.z.ai/guides/develop/python/introduction.md)
 - [GLM-5.2](pages/guides/llm/glm-5.2.md) — [source](https://docs.z.ai/guides/llm/glm-5.2.md)
 - [GLM-5.3](pages/guides/llm/glm-5.3.md) — [source](https://docs.z.ai/guides/llm/glm-5.3.md)
+- [GLM-5.4](pages/guides/llm/glm-5.4.md) — [source](https://docs.z.ai/guides/llm/glm-5.4.md)
 - [Core Parameters](pages/guides/overview/concept-param.md) — [source](https://docs.z.ai/guides/overview/concept-param.md)
-- [Migrate to GLM-5.3](pages/guides/overview/migrate-to-glm-new.md) — [source](https://docs.z.ai/guides/overview/migrate-to-glm-new.md)
+- [Migrate to GLM-5.4](pages/guides/overview/migrate-to-glm-new.md) — [source](https://docs.z.ai/guides/overview/migrate-to-glm-new.md)
 - [Overview](pages/guides/overview/overview.md) — [source](https://docs.z.ai/guides/overview/overview.md)
 - [Pricing](pages/guides/overview/pricing.md) — [source](https://docs.z.ai/guides/overview/pricing.md)
 - [Quick Start](pages/guides/overview/quick-start.md) — [source](https://docs.z.ai/guides/overview/quick-start.md)
@@ -78,9 +80,6 @@ Archived 68 individual pages. Text only; linked images, videos, attachments, and
 - [Terms of Use](pages/legal-agreement/terms-of-use.md) — [source](https://docs.z.ai/legal-agreement/terms-of-use.md)
 - [New Released](pages/release-notes/new-released.md) — [source](https://docs.z.ai/release-notes/new-released.md)
 
-- [MCP Calling](pages/guides/capabilities/mcp-call.md) — [source](https://docs.z.ai/guides/capabilities/mcp-call.md)
-
 ## Retrieval failures
 
 - https://docs.z.ai/api-reference/rate-limit.md: Off-site redirect: https://z.ai/manage-apikey/rate-limits
-

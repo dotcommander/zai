@@ -7,7 +7,7 @@ import (
 	"fmt"
 )
 
-// Vision analyzes an image using Z.AI's vision model (glm-4.6v).
+// Vision analyzes an image using the configured multimodal model.
 // imageBase64 should be a data URI like "data:image/jpeg;base64,<base64-data>" or a raw base64 string.
 func (c *Client) Vision(ctx context.Context, prompt string, imageBase64 string, opts VisionOptions) (string, error) {
 	if err := c.requireAPIKey(); err != nil {
@@ -24,7 +24,7 @@ func (c *Client) Vision(ctx context.Context, prompt string, imageBase64 string, 
 		return "", errors.New("image data is required")
 	}
 
-	model := resolveModel(opts.Model, c.config.VisionModel, "glm-4.6v")
+	model := resolveModel(opts.Model, c.config.VisionModel, "glm-5.3-flash")
 
 	// Build multimodal messages
 	messages := []VisionMessage{
@@ -45,30 +45,31 @@ func (c *Client) Vision(ctx context.Context, prompt string, imageBase64 string, 
 		},
 	}
 
-	// Build request
+	// Use the ordinary chat policy so modern reasoning requirements also apply
+	// to image analysis. Retain the older vision sampling defaults for other models.
+	chatOpts := ChatOptions{
+		Model: model, Temperature: opts.Temperature, MaxTokens: opts.MaxTokens,
+		TopP: opts.TopP, Thinking: opts.Thinking, ReasoningEffort: opts.ReasoningEffort,
+	}
+	if !RequiresThinking(model) {
+		if chatOpts.Temperature == nil {
+			chatOpts.Temperature = Float64Ptr(0.3)
+		}
+		if chatOpts.MaxTokens == nil {
+			chatOpts.MaxTokens = IntPtr(4096)
+		}
+	}
+	if err := ValidateChatOptions(model, chatOpts); err != nil {
+		return "", err
+	}
+	policy := ChatParameters(model, chatOpts)
+	if !RequiresThinking(model) && opts.Thinking == nil && opts.ReasoningEffort == "" {
+		policy.Thinking = nil
+	}
 	reqData := VisionRequest{
-		Model:    model,
-		Messages: messages,
-		Stream:   false,
-	}
-
-	// Apply optional overrides
-	if opts.Temperature != nil {
-		reqData.Temperature = *opts.Temperature
-	} else {
-		reqData.Temperature = 0.3 // Lower temp for vision
-	}
-
-	if opts.MaxTokens != nil {
-		reqData.MaxTokens = *opts.MaxTokens
-	} else {
-		reqData.MaxTokens = 4096
-	}
-
-	if opts.TopP != nil {
-		reqData.TopP = *opts.TopP
-	} else {
-		reqData.TopP = 0.9
+		Model: model, Messages: messages, Stream: false,
+		Temperature: policy.Temperature, MaxTokens: policy.MaxTokens,
+		TopP: policy.TopP, Thinking: policy.Thinking, ReasoningEffort: policy.ReasoningEffort,
 	}
 
 	var chatResp ChatResponse

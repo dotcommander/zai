@@ -22,8 +22,12 @@ func (c *Client) Chat(ctx context.Context, prompt string, opts ChatOptions) (str
 		return "", err
 	}
 
+	if err := ValidateChatOptions(resolveModel(opts.Model, c.config.Model, "glm-5.4"), opts); err != nil {
+		return "", err
+	}
+
 	// Build message content (with optional file)
-	content, err := c.buildContent(ctx, prompt, opts.FilePath)
+	content, err := c.buildContent(ctx, prompt, opts.AttachmentPaths()...)
 	if err != nil {
 		return "", err
 	}
@@ -41,22 +45,28 @@ func (c *Client) Chat(ctx context.Context, prompt string, opts ChatOptions) (str
 	}
 
 	// Save to history (non-blocking, log errors)
-	c.saveToHistory(prompt, response, usage, c.buildChatRequest(nil, opts, false).Model)
+	historyPrompt := opts.HistoryPrompt
+	if historyPrompt == "" {
+		historyPrompt = prompt
+	}
+	c.SaveSessionTurn(opts.SessionID, historyPrompt, response, usage, c.buildChatRequest(nil, opts, false).Model)
 
 	return response, nil
 }
 
 // StreamReader reads SSE chunks from a streaming API response.
 type StreamReader struct {
-	scanner     *bufio.Scanner
-	body        io.ReadCloser
-	usage       Usage
-	fullContent strings.Builder
-	done        bool
-	finished    bool
-	err         error
-	event       string
-	model       string
+	scanner          *bufio.Scanner
+	body             io.ReadCloser
+	usage            Usage
+	fullContent      strings.Builder
+	reasoning        strings.Builder
+	preserveThinking bool
+	done             bool
+	finished         bool
+	err              error
+	event            string
+	model            string
 }
 
 // Next reads the next token from the stream.
@@ -117,6 +127,9 @@ func (sr *StreamReader) Next() (string, error) {
 		if reason := chunk.Choices[0].FinishReason; reason != nil && *reason != "" {
 			sr.finished = true
 		}
+		if sr.preserveThinking {
+			sr.reasoning.WriteString(chunk.Choices[0].Delta.ReasoningContent)
+		}
 		content := chunk.Choices[0].Delta.Content
 		if content != "" {
 			sr.fullContent.WriteString(content)
@@ -149,6 +162,12 @@ func (sr *StreamReader) FullContent() string {
 	return sr.fullContent.String()
 }
 
+// AssistantMessage returns the completed reply for this session. Reasoning is
+// retained only when the request opted into preserved thinking.
+func (sr *StreamReader) AssistantMessage() Message {
+	return Message{Role: "assistant", Content: sr.FullContent(), ReasoningContent: sr.reasoning.String()}
+}
+
 // StreamUsage returns the token usage from the stream (available after completion).
 func (sr *StreamReader) StreamUsage() Usage {
 	return sr.usage
@@ -161,7 +180,10 @@ func (c *Client) StreamChat(ctx context.Context, prompt string, opts ChatOptions
 		return nil, err
 	}
 
-	content, err := c.buildContent(ctx, prompt, opts.FilePath)
+	if err := ValidateChatOptions(resolveModel(opts.Model, c.config.Model, "glm-5.4"), opts); err != nil {
+		return nil, err
+	}
+	content, err := c.buildContent(ctx, prompt, opts.AttachmentPaths()...)
 	if err != nil {
 		return nil, err
 	}
@@ -177,51 +199,11 @@ func (c *Client) SaveStreamToHistory(prompt, response string, usage Usage, model
 	c.saveToHistory(prompt, response, usage, models...)
 }
 
-// buildChatRequest constructs a ChatRequest from messages and options.
-// Handles the legacy Think→Thinking bridge and applies all defaults.
-func (c *Client) buildChatRequest(messages []Message, opts ChatOptions, stream bool) ChatRequest {
-	// Handle legacy Think field
-	if opts.Think && opts.Thinking == nil {
-		opts.Thinking = &opts.Think
-	}
-
-	var thinking *Thinking
-	if opts.Thinking != nil && *opts.Thinking {
-		thinking = &Thinking{Type: "enabled"}
-	} else {
-		thinking = &Thinking{Type: "disabled"}
-	}
-
-	req := ChatRequest{
-		Model:    resolveModel(opts.Model, c.config.Model, "glm-4.7"),
-		Messages: messages,
-		Stream:   stream,
-		Thinking: thinking,
-	}
-
-	if opts.Temperature != nil {
-		req.Temperature = *opts.Temperature
-	} else {
-		req.Temperature = 0.6
-	}
-
-	if opts.MaxTokens != nil {
-		req.MaxTokens = *opts.MaxTokens
-	} else {
-		req.MaxTokens = 8192
-	}
-
-	if opts.TopP != nil {
-		req.TopP = *opts.TopP
-	} else {
-		req.TopP = 0.9
-	}
-
-	return req
-}
-
 // doStreamRequest executes the streaming HTTP request to Z.AI API.
 func (c *Client) doStreamRequest(ctx context.Context, messages []Message, opts ChatOptions) (*StreamReader, error) {
+	if err := ValidateChatOptions(resolveModel(opts.Model, c.config.Model, "glm-5.4"), opts); err != nil {
+		return nil, err
+	}
 	reqData := c.buildChatRequest(messages, opts, true)
 
 	jsonData, err := json.Marshal(reqData)
@@ -261,15 +243,19 @@ func (c *Client) doStreamRequest(ctx context.Context, messages []Message, opts C
 	scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
 
 	return &StreamReader{
-		scanner: scanner,
-		body:    resp.Body,
-		model:   reqData.Model,
+		scanner:          scanner,
+		body:             resp.Body,
+		model:            reqData.Model,
+		preserveThinking: opts.PreserveThinking,
 	}, nil
 }
 
 // doRequest executes the HTTP request to Z.AI API.
 // Single place for all HTTP logic (DRY compliance).
 func (c *Client) doRequest(ctx context.Context, messages []Message, opts ChatOptions) (string, Usage, error) {
+	if err := ValidateChatOptions(resolveModel(opts.Model, c.config.Model, "glm-5.4"), opts); err != nil {
+		return "", Usage{}, err
+	}
 	reqData := c.buildChatRequest(messages, opts, false)
 
 	jsonData, err := json.Marshal(reqData)
@@ -416,48 +402,55 @@ func (c *Client) buildMessagesWithContext(content string, opts ChatOptions) []Me
 	return c.buildMessages(content, opts)
 }
 
-// saveToHistory persists the chat exchange to history storage.
+// saveToHistory preserves the scalar history API used by existing callers.
 func (c *Client) saveToHistory(prompt, response string, usage Usage, models ...string) {
-	if c.history == nil {
-		return
-	}
 	model := c.config.Model
 	if len(models) > 0 && models[0] != "" {
 		model = models[0]
 	}
+	c.SaveSessionTurn("", prompt, response, usage, model)
+}
+
+// SaveSessionTurn persists one completed exchange for offline session replay.
+func (c *Client) SaveSessionTurn(sessionID, prompt, response string, usage Usage, model string) {
+	if c.history == nil {
+		return
+	}
+	if model == "" {
+		model = c.config.Model
+	}
 	entry := NewChatHistoryEntry(time.Now(), prompt, response, model, usage)
+	entry.SessionID = sessionID
 	if err := c.history.Save(entry); err != nil {
 		c.logger.Warn("failed to save to history", "error", err)
 	}
 }
 
-// buildContent combines prompt with optional file contents or URL content.
-func (c *Client) buildContent(ctx context.Context, prompt, filePath string) (string, error) {
-	if filePath == "" {
-		return prompt, nil
-	}
-
-	// Check if it's a URL
-	if strings.HasPrefix(filePath, "http://") || strings.HasPrefix(filePath, "https://") {
-		// Fetch web content
-		webOpts := &WebReaderOptions{
-			ReturnFormat: "markdown",
+// buildContent appends attachments in their selected order, preserving the
+// existing formatting for a single local file or URL.
+func (c *Client) buildContent(ctx context.Context, prompt string, paths ...string) (string, error) {
+	var content strings.Builder
+	content.WriteString(prompt)
+	for _, path := range paths {
+		if path == "" {
+			return "", errors.New("empty attachment path")
 		}
-		resp, err := c.FetchWebContent(ctx, filePath, webOpts)
+		if strings.HasPrefix(path, "http://") || strings.HasPrefix(path, "https://") {
+			resp, err := c.FetchWebContent(ctx, path, &WebReaderOptions{ReturnFormat: "markdown"})
+			if err != nil {
+				return "", fmt.Errorf("failed to fetch URL %s: %w", path, err)
+			}
+			fmt.Fprintf(&content, "\n\n<web_content url=\"%s\" title=\"%s\">\n%s\n</web_content>",
+				path, resp.ReaderResult.Title, resp.ReaderResult.Content)
+			continue
+		}
+		data, err := c.fileReader.ReadFile(path)
 		if err != nil {
-			return "", fmt.Errorf("failed to fetch URL %s: %w", filePath, err)
+			return "", fmt.Errorf("failed to read file %s: %w", path, err)
 		}
-		return fmt.Sprintf("%s\n\n<web_content url=\"%s\" title=\"%s\">\n%s\n</web_content>",
-			prompt, filePath, resp.ReaderResult.Title, resp.ReaderResult.Content), nil
+		fmt.Fprintf(&content, "\n\nFile contents (%s):\n```\n%s\n```", path, string(data))
 	}
-
-	// Local file
-	data, err := c.fileReader.ReadFile(filePath)
-	if err != nil {
-		return "", fmt.Errorf("failed to read file %s: %w", filePath, err)
-	}
-
-	return fmt.Sprintf("%s\n\nFile contents (%s):\n```\n%s\n```", prompt, filePath, string(data)), nil
+	return content.String(), nil
 }
 
 // buildMessages constructs the messages array for the API.

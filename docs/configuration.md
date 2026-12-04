@@ -20,16 +20,16 @@ api:
   base_url: "https://api.z.ai/api/paas/v4"
   coding_base_url: "https://api.z.ai/api/coding/paas/v4"
   coding_plan: false
-  model: "glm-4.7"
-  image_model: "cogview-4-250304"
+  model: "glm-5.4"
+  image_model: "glm-image"
   video_model: "cogvideox-3"
-  vision_model: "glm-4.6v"
+  vision_model: "glm-5.3-flash"
   audio_model: "glm-asr-2512"
   tts_model: "glm-tts"
   embedding_model: "embedding-3"
 ```
 
-Each model can be overridden per-command with the `-m` flag. The `base_url` is the primary API endpoint for chat, search, reader, and most operations. The `coding_base_url` is used exclusively when the `-C` flag is active. See the [chat documentation](/docs/chat#coding-api) for details on the coding endpoint.
+These are the defaults for a fresh installation. Existing config files keep their model selections. Use `--model` for per-command overrides on model-backed commands. The `--coding` flag and `api.coding_plan: true` select the coding base URL for chat. Standard, Personal and Team keys follow their respective billing rules on supported endpoints. Older Compatible keys retain endpoint-dependent billing. [Coding API and supported use](chat.md#coding-api) · [Provider key management](https://docs.z.ai/devpack/notice/api-key-management)
 
 Ordinary API requests use a total request timeout. Chat and audio streaming requests have no total timeout; their default transport retains a 30-second dial timeout, a 10-second TLS handshake timeout, and a 60-second response-header timeout. Streams still stop when their caller context is canceled or its deadline expires.
 

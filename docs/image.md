@@ -1,4 +1,4 @@
-Zai generates images using Z.AI's CogView-4 model. Give it a short description and it enhances your prompt with professional lighting, composition, and style directives before generating the image. The result auto-downloads to your current directory.
+Zai generates images using Z.AI's GLM-Image and CogView models. Give it a short description and it enhances your prompt with professional lighting, composition, and style directives before generating the image. The result auto-downloads to your current directory.
 
 - [Creating an Image](#creating-an-image)
 - [AI Prompt Enhancement](#ai-prompt-enhancement)
@@ -13,7 +13,7 @@ Zai generates images using Z.AI's CogView-4 model. Give it a short description a
 zai image "a wizard casting lightning in a crystal tower"
 ```
 
-Zai enhances your prompt, sends it to CogView-4, and downloads the result to `zai-image-{timestamp}.png` in the current directory. The terminal output shows both the original and enhanced prompts, the image URL, and the local file path.
+Zai enhances your prompt, sends it to the configured model, and downloads the result to `zai-image-{timestamp}.png` in the current directory. The terminal output shows both the original and enhanced prompts, the image URL, and the local file path.
 
 <a name="ai-prompt-enhancement"></a>
 ## AI Prompt Enhancement
@@ -31,7 +31,7 @@ If you want exact control over the prompt, disable enhancement:
 zai image "minimalist black circle on white background" --no-enhance
 ```
 
-This sends your prompt verbatim to CogView-4.
+This sends your prompt verbatim to the configured image model.
 
 <a name="image-sizes"></a>
 ## Image Sizes
@@ -39,13 +39,17 @@ This sends your prompt verbatim to CogView-4.
 Set the output size with `-s`:
 
 ```bash
-zai image "landscape" -s 1024x1024
-zai image "portrait" -s 768x1344
-zai image "panorama" -s 1344x768
-zai image "banner" -s 1024x768
+zai image "landscape" -s 1280x1280
+zai image "portrait" -s 1056x1568
+zai image "panorama" -s 1728x960
+zai image "banner" -m cogview-4-250304 -s 1024x768
 ```
 
-The default is `1024x1024` (square).
+New configurations select `glm-image`, whose default size is `1280x1280`. The provider also lists widescreen presets `1728x960` and `960x1728`. For custom sizes, both dimensions must be between 1024 and 2048, divisible by 32, and the image may contain at most 4,194,304 pixels.
+
+Existing `api.image_model` selections are honored. Other models keep the `1024x1024` default. Their dimensions must be between 512 and 2048, divisible by 16, and contain at most 2,097,152 pixels. For example, a CogView model can still use `512x512`.
+
+The provider [image API reference](https://docs.z.ai/api-reference/image/generate-image) documents model-specific geometry. The lossless `--request-json` interface can supply other provider fields, and `--async` submits an asynchronous request.
 
 <a name="additional-options"></a>
 ## Additional Options

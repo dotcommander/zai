@@ -29,7 +29,8 @@ const (
 var (
 	cfgFile    string
 	verbose    bool
-	filePath   string
+	rootModel  string
+	fileFlags  []string
 	think      bool
 	jsonOutput bool
 	search     bool
@@ -37,10 +38,34 @@ var (
 	system     string
 )
 
+// The old scalar configuration is one literal path, even when it contains spaces.
+func configuredAttachments() []string {
+	if fileFlags != nil {
+		return fileFlags
+	}
+	if path, ok := viper.Get("file").(string); ok {
+		if path == "" {
+			return nil
+		}
+		return []string{path}
+	}
+	return viper.GetStringSlice("file")
+}
+
+func effectiveChatModel(explicit string) string {
+	if explicit != "" {
+		return explicit
+	}
+	if model := os.Getenv("ZAI_MODEL"); model != "" {
+		return model
+	}
+	return getModelWithDefault("api.model", config.DefaultChatModel)
+}
+
 // RunConfig holds runtime configuration collected from flags and config file.
 // Passed to functions instead of accessing globals directly.
 type RunConfig struct {
-	FilePath   string
+	FilePaths  []string
 	Think      bool
 	JSONOutput bool
 	Search     bool
@@ -52,13 +77,13 @@ type RunConfig struct {
 // NewRunConfig creates RunConfig from viper settings (collected after flag parsing).
 func NewRunConfig() RunConfig {
 	return RunConfig{
-		FilePath:   viper.GetString("file"),
+		FilePaths:  configuredAttachments(),
 		Think:      viper.GetBool("think"),
 		JSONOutput: viper.GetBool("json"),
 		Search:     viper.GetBool("search"),
 		Verbose:    viper.GetBool("verbose"),
 		System:     viper.GetString("system"),
-		Model:      viper.GetString("api.model"),
+		Model:      effectiveChatModel(rootModel),
 	}
 }
 
@@ -96,6 +121,13 @@ History:
 				return fmt.Errorf("failed to read stdin: %w", err)
 			}
 			stdinData = data
+		}
+
+		if len(args) == 0 && stdinData == "" {
+			return cmd.Help()
+		}
+		if err := initializeRootInputConfig(cmd, args); err != nil {
+			return err
 		}
 
 		// Handle --system flag: "-", "/dev/stdin", or file paths
@@ -141,15 +173,20 @@ History:
 			return cmd.Help()
 		}
 
-		if err := initializeRootInputConfig(cmd, args); err != nil {
-			return err
-		}
 		return runOneShot(prompt)
 	},
 }
 
 // Execute is the entry point for the CLI. It registers all subcommands and runs the root command.
 func Execute() {
+	registerCommands()
+	if err := rootCmd.Execute(); err != nil {
+		printStyledError(err)
+		os.Exit(1)
+	}
+}
+
+func registerCommands() {
 	rootCmd.Version = version.String()
 	registerRootCmd()
 	registerAudioCmd()
@@ -167,11 +204,7 @@ func Execute() {
 	registerVisionCmd()
 	registerAdvancedCommands()
 	rootCmd.AddCommand(newMCPCommand())
-
-	if err := rootCmd.Execute(); err != nil {
-		printStyledError(err)
-		os.Exit(1)
-	}
+	registerHelpTopics()
 }
 
 // printStyledError displays an error with lipgloss styling.
@@ -222,94 +255,33 @@ func registerRootCmd() {
 
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default $HOME/.config/zai/config.yaml)")
 	rootCmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, "verbose output")
-	rootCmd.PersistentFlags().StringVarP(&filePath, "file", "f", "", "include file contents in prompt")
-	rootCmd.PersistentFlags().BoolVar(&think, "think", false, "enable thinking/reasoning mode")
+	rootCmd.PersistentFlags().StringArrayVarP(&fileFlags, "file", "f", nil, "attach a file or URL (repeatable)")
+	rootCmd.PersistentFlags().BoolVar(&think, "think", false, "enable reasoning on models with optional thinking")
+	rootCmd.PersistentFlags().String("reasoning-effort", "", "reasoning effort for GLM-5.4 and GLM-5.3 models (low, high, max)")
+	rootCmd.PersistentFlags().Int("max-tokens", 0, "override the output token budget")
+	rootCmd.PersistentFlags().Bool("preserve-thinking", false, "replay reasoning across turns in this chat session")
 	rootCmd.PersistentFlags().BoolVar(&jsonOutput, "json", false, "output in JSON format")
 	rootCmd.PersistentFlags().BoolVar(&search, "search", false, "augment prompt with web search results")
-	rootCmd.PersistentFlags().BoolVarP(&coding, "coding", "C", false, "use coding API endpoint")
+	rootCmd.PersistentFlags().BoolVarP(&coding, "coding", "C", false, "route chat to the Coding API endpoint")
 	rootCmd.PersistentFlags().String("model", "", "Override chat model")
+	// Root-only shorthands shadow the inherited long flags. Subcommands
+	// keep their own -s (size), -t (temperature) and -m (model).
+	rootCmd.Flags().BoolP("search", "s", false, rootCmd.PersistentFlags().Lookup("search").Usage)
+	rootCmd.Flags().BoolP("think", "t", false, rootCmd.PersistentFlags().Lookup("think").Usage)
+	rootCmd.Flags().StringVarP(&rootModel, "model", "m", "", rootCmd.PersistentFlags().Lookup("model").Usage)
+	rootCmd.Flags().BoolP("version", "V", false, "print version")
 	_ = viper.BindPFlag("api.model", rootCmd.PersistentFlags().Lookup("model"))
 	rootCmd.PersistentFlags().StringVar(&system, "system", "", "custom system prompt")
 
 	_ = viper.BindPFlag("verbose", rootCmd.PersistentFlags().Lookup("verbose"))
-	_ = viper.BindPFlag("file", rootCmd.PersistentFlags().Lookup("file"))
 	_ = viper.BindPFlag("think", rootCmd.PersistentFlags().Lookup("think"))
+	for _, name := range []string{"reasoning-effort", "max-tokens", "preserve-thinking"} {
+		_ = viper.BindPFlag(name, rootCmd.PersistentFlags().Lookup(name))
+	}
 	_ = viper.BindPFlag("json", rootCmd.PersistentFlags().Lookup("json"))
 	_ = viper.BindPFlag("search", rootCmd.PersistentFlags().Lookup("search"))
 	_ = viper.BindPFlag("coding", rootCmd.PersistentFlags().Lookup("coding"))
 	_ = viper.BindPFlag("system", rootCmd.PersistentFlags().Lookup("system"))
-}
-
-// styledHelp displays the custom styled help output.
-// For subcommands, delegates to default cobra help to show command-specific usage.
-func styledHelp(cmd *cobra.Command, args []string) {
-	// If this is a subcommand (not root), use default cobra help
-	if cmd != rootCmd {
-		rootCmd.SetHelpFunc(nil)        // Temporarily unset to use default
-		cmd.Help()                      //nolint:errcheck // help output
-		rootCmd.SetHelpFunc(styledHelp) // Restore custom help
-		return
-	}
-
-	// Title
-	fmt.Println()
-	fmt.Println(theme.Title.Render(" ZAI ") + " " + theme.Description.Render("Chat with Z.AI models"))
-	fmt.Println()
-
-	// Examples section
-	fmt.Println(theme.Section.Render("Examples"))
-	fmt.Println(theme.Divider.Render(strings.Repeat("-", 50)))
-	examples := []string{
-		`zai "Explain quantum computing"`,
-		`zai -f main.go "Review this code"`,
-		`zai --search "Latest AI news"`,
-		`echo "text" | zai "summarize"`,
-	}
-	for _, ex := range examples {
-		fmt.Printf("  %s\n", theme.Example.Render(ex))
-	}
-	fmt.Println()
-
-	// Commands section
-	fmt.Println(theme.Section.Render("Commands"))
-	fmt.Println(theme.Divider.Render(strings.Repeat("-", 50)))
-	for _, command := range cmd.Commands() {
-		if !command.IsAvailableCommand() || command.Hidden {
-			continue
-		}
-		fmt.Printf("  %s  %s\n", theme.Command.Render(fmt.Sprintf("%-12s", command.Name())), theme.Description.Render(command.Short))
-	}
-	fmt.Println()
-
-	// Flags section
-	fmt.Println(theme.Section.Render("Flags"))
-	fmt.Println(theme.Divider.Render(strings.Repeat("-", 50)))
-	flags := [][]string{
-		{"-f, --file <path>", "Include file or URL in prompt"},
-		{"--search", "Augment with web search results"},
-		{"--think", "Enable reasoning mode"},
-		{"-C, --coding", "Use coding API endpoint"},
-		{"--json", "Output complete API JSON"},
-		{"--request-json <file|->", "Advanced API JSON request"},
-		{"--events", "Lossless SSE events as NDJSON"},
-		{"--tool-stream", "Stream text, reasoning, and tool calls"},
-		{"--model <id>", "Override the selected model"},
-		{"--download <path>", "Save a completed artifact atomically"},
-		{"--system <prompt>", "Custom system prompt (text or file path)"},
-		{"--config <path>", "Config file (default ~/.config/zai/config.yaml)"},
-		{"-v, --verbose", "Show debug info"},
-		{"-h, --help", "Show this help"},
-	}
-	for _, f := range flags {
-		fmt.Printf("  %s  %s\n",
-			theme.Flag.Render(fmt.Sprintf("%-18s", f[0])),
-			theme.Description.Render(f[1]))
-	}
-	fmt.Println()
-
-	// Footer
-	fmt.Println(theme.Description.Render("Use \"zai <command> --help\" for command details"))
-	fmt.Println()
 }
 
 // createContext creates a context with timeout for CLI operations.
@@ -510,25 +482,30 @@ func looksLikeSystemPromptPath(value string) bool {
 func runOneShot(prompt string) error {
 	cfg := NewRunConfig()
 	client, opts := setupOneShotConfig(cfg)
+	if err := app.ValidateChatOptions(opts.Model, opts); err != nil {
+		return err
+	}
 	logConfigDetails(cfg, opts, prompt)
 
 	ctx, cancel := createContext(5 * time.Minute)
 	defer cancel()
 
-	prompt = augmentWithWebSearch(ctx, client, cfg, prompt)
+	opts.SessionID = app.NewSessionID()
+	opts.HistoryPrompt = prompt
+	requestPrompt := augmentWithWebSearch(ctx, client, cfg, prompt)
 
 	// JSON mode: use non-streaming for complete response
 	if cfg.JSONOutput {
-		response, err := client.Chat(ctx, prompt, opts)
+		response, err := client.Chat(ctx, requestPrompt, opts)
 		if err != nil {
 			return fmt.Errorf("failed to get response: %w", err)
 		}
-		formatOutput(response, cfg, prompt, opts)
+		formatOutput(response, cfg, requestPrompt, opts)
 		return nil
 	}
 
 	// Streaming mode (works for both TTY and pipe)
-	reader, err := client.StreamChat(ctx, prompt, opts)
+	reader, err := client.StreamChat(ctx, requestPrompt, opts)
 	if err != nil {
 		return fmt.Errorf("failed to get response: %w", err)
 	}
@@ -547,7 +524,7 @@ func runOneShot(prompt string) error {
 	fmt.Println()
 
 	// Save to history
-	client.SaveStreamToHistory(prompt, reader.FullContent(), reader.StreamUsage(), reader.Model())
+	client.SaveSessionTurn(opts.SessionID, prompt, reader.FullContent(), reader.StreamUsage(), reader.Model())
 
 	return nil
 }
@@ -557,18 +534,33 @@ func setupOneShotConfig(cfg RunConfig) (*app.Client, app.ChatOptions) {
 	client := newClient()
 	opts := app.DefaultChatOptions()
 	opts.Model = cfg.Model
-	opts.FilePath = cfg.FilePath
+	opts.FilePaths = cfg.FilePaths
 	opts.Think = cfg.Think
 	opts.SystemPrompt = cfg.System
+	applyChatSettings(&opts)
 	return client, opts
+}
+
+// applyChatSettings keeps omitted options distinct from explicit zero or false values.
+func applyChatSettings(opts *app.ChatOptions) {
+	opts.ReasoningEffort = viper.GetString("reasoning-effort")
+	opts.PreserveThinking = viper.GetBool("preserve-thinking")
+	if viper.IsSet("max-tokens") {
+		n := viper.GetInt("max-tokens")
+		opts.MaxTokens = &n
+	}
+	if viper.IsSet("think") {
+		enabled := viper.GetBool("think")
+		opts.Thinking = &enabled
+	}
 }
 
 // logConfigDetails logs configuration details if verbose mode is enabled
 func logConfigDetails(cfg RunConfig, opts app.ChatOptions, prompt string) {
 	if cfg.Verbose {
 		fmt.Fprintf(os.Stderr, "Prompt: %s\n", prompt)
-		if opts.FilePath != "" {
-			fmt.Fprintf(os.Stderr, "File: %s\n", opts.FilePath)
+		for _, path := range opts.AttachmentPaths() {
+			fmt.Fprintf(os.Stderr, "File: %s\n", path)
 		}
 		if opts.SystemPrompt != "" {
 			fmt.Fprintf(os.Stderr, "System prompt: %s\n", opts.SystemPrompt)
@@ -621,21 +613,27 @@ func augmentWithWebSearch(ctx context.Context, client *app.Client, cfg RunConfig
 func formatOutput(response string, cfg RunConfig, prompt string, opts app.ChatOptions) {
 	if cfg.JSONOutput {
 		output := struct {
-			Prompt    string `json:"prompt"`
-			Response  string `json:"response"`
-			Model     string `json:"model"`
-			File      string `json:"file,omitempty"`
-			Think     bool   `json:"think"`
-			Search    bool   `json:"search"`
-			Timestamp string `json:"timestamp"`
+			Prompt    string   `json:"prompt"`
+			Response  string   `json:"response"`
+			Model     string   `json:"model"`
+			File      string   `json:"file,omitempty"`
+			Files     []string `json:"files,omitempty"`
+			Think     bool     `json:"think"`
+			Search    bool     `json:"search"`
+			Timestamp string   `json:"timestamp"`
 		}{
 			Prompt:    prompt,
 			Response:  response,
-			Model:     viper.GetString("api.model"),
-			File:      opts.FilePath,
+			Model:     opts.Model,
 			Think:     opts.Think,
 			Search:    cfg.Search,
 			Timestamp: time.Now().Format(time.RFC3339),
+		}
+
+		if paths := opts.AttachmentPaths(); len(paths) == 1 {
+			output.File = paths[0]
+		} else {
+			output.Files = paths
 		}
 
 		data, err := json.MarshalIndent(output, "", "  ")
