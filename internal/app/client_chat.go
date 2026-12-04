@@ -83,11 +83,11 @@ func (sr *StreamReader) Next() (string, error) {
 			continue
 		}
 
-		if !strings.HasPrefix(line, "data:") {
+		data, ok := strings.CutPrefix(line, "data:")
+		if !ok {
 			continue
 		}
-
-		data := strings.TrimPrefix(strings.TrimPrefix(line, "data:"), " ")
+		data = strings.TrimPrefix(data, " ")
 		if data == "[DONE]" && sr.event != "error" {
 			sr.done = true
 			return "", io.EOF
